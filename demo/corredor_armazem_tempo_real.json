@@ -1,0 +1,1319 @@
+{
+  "source": "demo/corredor_armazem.mp4",
+  "recording": "demo/corredor_armazem_tempo_real.mp4",
+  "playback_mode": "realtime",
+  "inference_provider": "local",
+  "device": "cpu",
+  "source_type": "video_file",
+  "recorded_seconds": 12.0004,
+  "source_advance_seconds": 11.98,
+  "encoded_seconds": 12.0,
+  "encoded_fps": 12,
+  "encoded_frames": 144,
+  "median_inference_fps": 8.0,
+  "median_stream_fps": 12.0,
+  "settings": {
+    "CONF_THRESH": 0.5,
+    "INPUT_SIZE_NEAR": 768,
+    "PROCESS_MAX_DIM": 1280,
+    "TORCH_THREADS": 2
+  },
+  "samples": [
+    {
+      "elapsed_seconds": 0.0002,
+      "source_video_seconds": 0.23,
+      "inference_fps": 1,
+      "stream_fps": 2,
+      "analysis_age_seconds": 0.17,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 0.0842,
+      "source_video_seconds": 0.3,
+      "inference_fps": 1,
+      "stream_fps": 2,
+      "analysis_age_seconds": 0.25,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 0.1668,
+      "source_video_seconds": 0.4,
+      "inference_fps": 2,
+      "stream_fps": 4,
+      "analysis_age_seconds": 0.17,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 0.2502,
+      "source_video_seconds": 0.47,
+      "inference_fps": 3,
+      "stream_fps": 5,
+      "analysis_age_seconds": 0.16,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 0.3335,
+      "source_video_seconds": 0.57,
+      "inference_fps": 3,
+      "stream_fps": 5,
+      "analysis_age_seconds": 0.24,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 0.4168,
+      "source_video_seconds": 0.63,
+      "inference_fps": 4,
+      "stream_fps": 7,
+      "analysis_age_seconds": 0.19,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 0.5002,
+      "source_video_seconds": 0.73,
+      "inference_fps": 5,
+      "stream_fps": 8,
+      "analysis_age_seconds": 0.18,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 0.5835,
+      "source_video_seconds": 0.8,
+      "inference_fps": 5,
+      "stream_fps": 9,
+      "analysis_age_seconds": 0.26,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 0.6668,
+      "source_video_seconds": 0.87,
+      "inference_fps": 6,
+      "stream_fps": 9,
+      "analysis_age_seconds": 0.21,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 0.7502,
+      "source_video_seconds": 0.97,
+      "inference_fps": 7,
+      "stream_fps": 11,
+      "analysis_age_seconds": 0.19,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 0.8335,
+      "source_video_seconds": 1.07,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.13,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 0.9169,
+      "source_video_seconds": 1.13,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.21,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 1.0002,
+      "source_video_seconds": 1.23,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.17,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 1.0842,
+      "source_video_seconds": 1.3,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.16,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 1.1668,
+      "source_video_seconds": 1.4,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.24,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 1.2501,
+      "source_video_seconds": 1.47,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.19,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 1.3335,
+      "source_video_seconds": 1.57,
+      "inference_fps": 9,
+      "stream_fps": 13,
+      "analysis_age_seconds": 0.27,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 1.4168,
+      "source_video_seconds": 1.63,
+      "inference_fps": 9,
+      "stream_fps": 13,
+      "analysis_age_seconds": 0.22,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 1.5002,
+      "source_video_seconds": 1.74,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.17,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 1.5836,
+      "source_video_seconds": 1.8,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.25,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 1.667,
+      "source_video_seconds": 1.87,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.24,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 1.7502,
+      "source_video_seconds": 1.97,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.19,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 1.8335,
+      "source_video_seconds": 2.07,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.27,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 1.9169,
+      "source_video_seconds": 2.14,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.22,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 2.0003,
+      "source_video_seconds": 2.24,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.3,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 2.0835,
+      "source_video_seconds": 2.3,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.26,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 2.1668,
+      "source_video_seconds": 2.4,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.18,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 2.2502,
+      "source_video_seconds": 2.47,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.26,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 2.3335,
+      "source_video_seconds": 2.57,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.21,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 2.4168,
+      "source_video_seconds": 2.64,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.16,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 2.5002,
+      "source_video_seconds": 2.74,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.24,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 2.5841,
+      "source_video_seconds": 2.8,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.22,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 2.6669,
+      "source_video_seconds": 2.9,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.17,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 2.7502,
+      "source_video_seconds": 2.97,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.25,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 2.8335,
+      "source_video_seconds": 3.07,
+      "inference_fps": 8,
+      "stream_fps": 11,
+      "analysis_age_seconds": 0.2,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 2.9169,
+      "source_video_seconds": 3.14,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.15,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 3.0002,
+      "source_video_seconds": 3.24,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.13,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 3.0835,
+      "source_video_seconds": 3.3,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.22,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 3.1669,
+      "source_video_seconds": 3.4,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.21,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 3.2502,
+      "source_video_seconds": 3.47,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.12,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 3.3335,
+      "source_video_seconds": 3.57,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.21,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 3.4168,
+      "source_video_seconds": 3.64,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.19,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 3.5003,
+      "source_video_seconds": 3.74,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.13,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 3.5835,
+      "source_video_seconds": 3.8,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.21,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 3.6676,
+      "source_video_seconds": 3.9,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.2,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 3.7502,
+      "source_video_seconds": 3.97,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.15,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 3.8335,
+      "source_video_seconds": 4.07,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.23,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 3.9169,
+      "source_video_seconds": 4.14,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.19,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 4.0002,
+      "source_video_seconds": 4.2,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.17,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 4.0835,
+      "source_video_seconds": 4.3,
+      "inference_fps": 9,
+      "stream_fps": 13,
+      "analysis_age_seconds": 0.26,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 4.1669,
+      "source_video_seconds": 4.4,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.24,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 4.2502,
+      "source_video_seconds": 4.47,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.18,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 4.3336,
+      "source_video_seconds": 4.54,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.27,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 4.4169,
+      "source_video_seconds": 4.64,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.22,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 4.5002,
+      "source_video_seconds": 4.7,
+      "inference_fps": 9,
+      "stream_fps": 13,
+      "analysis_age_seconds": 0.17,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 4.5846,
+      "source_video_seconds": 4.8,
+      "inference_fps": 9,
+      "stream_fps": 13,
+      "analysis_age_seconds": 0.25,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 4.6669,
+      "source_video_seconds": 4.87,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.23,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 4.7502,
+      "source_video_seconds": 4.97,
+      "inference_fps": 9,
+      "stream_fps": 13,
+      "analysis_age_seconds": 0.19,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 4.8335,
+      "source_video_seconds": 5.07,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.13,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 4.9168,
+      "source_video_seconds": 5.14,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.22,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 5.0002,
+      "source_video_seconds": 5.21,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.17,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 5.0835,
+      "source_video_seconds": 5.31,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.15,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 5.1669,
+      "source_video_seconds": 5.41,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.24,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 5.2502,
+      "source_video_seconds": 5.47,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.18,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 5.3335,
+      "source_video_seconds": 5.57,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.17,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 5.4168,
+      "source_video_seconds": 5.64,
+      "inference_fps": 9,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.25,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 5.5002,
+      "source_video_seconds": 5.71,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.2,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 5.5835,
+      "source_video_seconds": 5.81,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.28,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 5.6669,
+      "source_video_seconds": 5.87,
+      "inference_fps": 8,
+      "stream_fps": 13,
+      "analysis_age_seconds": 0.2,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 5.7516,
+      "source_video_seconds": 5.97,
+      "inference_fps": 8,
+      "stream_fps": 11,
+      "analysis_age_seconds": 0.16,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 5.8336,
+      "source_video_seconds": 6.04,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.24,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 5.9169,
+      "source_video_seconds": 6.14,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.18,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 6.0002,
+      "source_video_seconds": 6.21,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.27,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 6.0835,
+      "source_video_seconds": 6.31,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.21,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 6.1669,
+      "source_video_seconds": 6.37,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.16,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 6.2502,
+      "source_video_seconds": 6.47,
+      "inference_fps": 8,
+      "stream_fps": 11,
+      "analysis_age_seconds": 0.25,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 6.3335,
+      "source_video_seconds": 6.57,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.21,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 6.4169,
+      "source_video_seconds": 6.64,
+      "inference_fps": 8,
+      "stream_fps": 13,
+      "analysis_age_seconds": 0.18,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 6.5002,
+      "source_video_seconds": 6.74,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.26,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 6.5835,
+      "source_video_seconds": 6.81,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.22,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 6.6669,
+      "source_video_seconds": 6.91,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.17,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 6.7502,
+      "source_video_seconds": 6.97,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.25,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 6.8336,
+      "source_video_seconds": 7.01,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.2,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 6.9169,
+      "source_video_seconds": 7.14,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.28,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 7.0002,
+      "source_video_seconds": 7.21,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.22,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 7.0835,
+      "source_video_seconds": 7.31,
+      "inference_fps": 8,
+      "stream_fps": 11,
+      "analysis_age_seconds": 0.3,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 7.1669,
+      "source_video_seconds": 7.41,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.2,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 7.2502,
+      "source_video_seconds": 7.47,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.15,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 7.3335,
+      "source_video_seconds": 7.54,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.23,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 7.4168,
+      "source_video_seconds": 7.64,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.18,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 7.5003,
+      "source_video_seconds": 7.71,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.17,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 7.5835,
+      "source_video_seconds": 7.81,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.25,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 7.6669,
+      "source_video_seconds": 7.87,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.2,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 7.7503,
+      "source_video_seconds": 7.97,
+      "inference_fps": 8,
+      "stream_fps": 13,
+      "analysis_age_seconds": 0.12,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 7.8336,
+      "source_video_seconds": 8.04,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.2,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 7.9171,
+      "source_video_seconds": 8.14,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.18,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 8.0002,
+      "source_video_seconds": 8.21,
+      "inference_fps": 8,
+      "stream_fps": 13,
+      "analysis_age_seconds": 0.26,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 8.0835,
+      "source_video_seconds": 8.31,
+      "inference_fps": 8,
+      "stream_fps": 13,
+      "analysis_age_seconds": 0.22,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 8.1669,
+      "source_video_seconds": 8.38,
+      "inference_fps": 8,
+      "stream_fps": 13,
+      "analysis_age_seconds": 0.16,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 8.2502,
+      "source_video_seconds": 8.48,
+      "inference_fps": 8,
+      "stream_fps": 13,
+      "analysis_age_seconds": 0.24,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 8.3335,
+      "source_video_seconds": 8.54,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.23,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 8.4223,
+      "source_video_seconds": 8.64,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.19,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 8.5002,
+      "source_video_seconds": 8.71,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.27,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 8.5836,
+      "source_video_seconds": 8.81,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.18,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 8.6669,
+      "source_video_seconds": 8.88,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.27,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 8.7502,
+      "source_video_seconds": 8.98,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.21,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 8.8336,
+      "source_video_seconds": 9.04,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.29,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 8.9169,
+      "source_video_seconds": 9.14,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.25,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 9.0002,
+      "source_video_seconds": 9.21,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.33,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 9.0836,
+      "source_video_seconds": 9.31,
+      "inference_fps": 8,
+      "stream_fps": 12,
+      "analysis_age_seconds": 0.24,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 9.1669,
+      "source_video_seconds": 9.38,
+      "inference_fps": 8,
+      "stream_fps": 11,
+      "analysis_age_seconds": 0.32,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 9.2503,
+      "source_video_seconds": 9.48,
+      "inference_fps": 7,
+      "stream_fps": 10,
+      "analysis_age_seconds": 0.23,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 9.3336,
+      "source_video_seconds": 9.54,
+      "inference_fps": 7,
+      "stream_fps": 11,
+      "analysis_age_seconds": 0.32,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 9.4172,
+      "source_video_seconds": 9.64,
+      "inference_fps": 7,
+      "stream_fps": 11,
+      "analysis_age_seconds": 0.21,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 9.5002,
+      "source_video_seconds": 9.71,
+      "inference_fps": 7,
+      "stream_fps": 10,
+      "analysis_age_seconds": 0.29,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 9.5844,
+      "source_video_seconds": 9.81,
+      "inference_fps": 6,
+      "stream_fps": 9,
+      "analysis_age_seconds": 0.25,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 9.6669,
+      "source_video_seconds": 9.88,
+      "inference_fps": 6,
+      "stream_fps": 9,
+      "analysis_age_seconds": 0.33,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 9.7502,
+      "source_video_seconds": 9.94,
+      "inference_fps": 6,
+      "stream_fps": 9,
+      "analysis_age_seconds": 0.41,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 9.8335,
+      "source_video_seconds": 10.04,
+      "inference_fps": 6,
+      "stream_fps": 9,
+      "analysis_age_seconds": 0.28,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 9.9172,
+      "source_video_seconds": 10.14,
+      "inference_fps": 6,
+      "stream_fps": 8,
+      "analysis_age_seconds": 0.37,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 10.0003,
+      "source_video_seconds": 10.21,
+      "inference_fps": 6,
+      "stream_fps": 8,
+      "analysis_age_seconds": 0.22,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 10.0835,
+      "source_video_seconds": 10.31,
+      "inference_fps": 6,
+      "stream_fps": 9,
+      "analysis_age_seconds": 0.3,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 10.1678,
+      "source_video_seconds": 10.38,
+      "inference_fps": 6,
+      "stream_fps": 9,
+      "analysis_age_seconds": 0.22,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 10.2502,
+      "source_video_seconds": 10.48,
+      "inference_fps": 6,
+      "stream_fps": 8,
+      "analysis_age_seconds": 0.3,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 10.3336,
+      "source_video_seconds": 10.54,
+      "inference_fps": 6,
+      "stream_fps": 8,
+      "analysis_age_seconds": 0.22,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 10.4169,
+      "source_video_seconds": 10.64,
+      "inference_fps": 6,
+      "stream_fps": 8,
+      "analysis_age_seconds": 0.31,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 10.5002,
+      "source_video_seconds": 10.71,
+      "inference_fps": 6,
+      "stream_fps": 9,
+      "analysis_age_seconds": 0.22,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 10.5835,
+      "source_video_seconds": 10.81,
+      "inference_fps": 6,
+      "stream_fps": 9,
+      "analysis_age_seconds": 0.3,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 10.6673,
+      "source_video_seconds": 10.88,
+      "inference_fps": 6,
+      "stream_fps": 9,
+      "analysis_age_seconds": 0.23,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 10.7502,
+      "source_video_seconds": 10.98,
+      "inference_fps": 6,
+      "stream_fps": 9,
+      "analysis_age_seconds": 0.31,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 10.8335,
+      "source_video_seconds": 11.04,
+      "inference_fps": 6,
+      "stream_fps": 9,
+      "analysis_age_seconds": 0.23,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 10.9169,
+      "source_video_seconds": 11.14,
+      "inference_fps": 6,
+      "stream_fps": 9,
+      "analysis_age_seconds": 0.31,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 11.0002,
+      "source_video_seconds": 11.21,
+      "inference_fps": 6,
+      "stream_fps": 10,
+      "analysis_age_seconds": 0.19,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 11.0835,
+      "source_video_seconds": 11.31,
+      "inference_fps": 6,
+      "stream_fps": 10,
+      "analysis_age_seconds": 0.27,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 11.1669,
+      "source_video_seconds": 11.38,
+      "inference_fps": 6,
+      "stream_fps": 10,
+      "analysis_age_seconds": 0.18,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 11.2502,
+      "source_video_seconds": 11.48,
+      "inference_fps": 6,
+      "stream_fps": 10,
+      "analysis_age_seconds": 0.27,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 11.3335,
+      "source_video_seconds": 11.54,
+      "inference_fps": 6,
+      "stream_fps": 10,
+      "analysis_age_seconds": 0.19,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 11.4169,
+      "source_video_seconds": 11.64,
+      "inference_fps": 6,
+      "stream_fps": 10,
+      "analysis_age_seconds": 0.27,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 11.5002,
+      "source_video_seconds": 11.71,
+      "inference_fps": 6,
+      "stream_fps": 10,
+      "analysis_age_seconds": 0.2,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 11.5835,
+      "source_video_seconds": 11.81,
+      "inference_fps": 6,
+      "stream_fps": 10,
+      "analysis_age_seconds": 0.28,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 11.6669,
+      "source_video_seconds": 11.88,
+      "inference_fps": 6,
+      "stream_fps": 10,
+      "analysis_age_seconds": 0.36,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 11.7502,
+      "source_video_seconds": 11.98,
+      "inference_fps": 6,
+      "stream_fps": 11,
+      "analysis_age_seconds": 0.28,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 11.8335,
+      "source_video_seconds": 12.05,
+      "inference_fps": 6,
+      "stream_fps": 11,
+      "analysis_age_seconds": 0.36,
+      "people": 2,
+      "playback_mode": "realtime"
+    },
+    {
+      "elapsed_seconds": 11.9169,
+      "source_video_seconds": 12.15,
+      "inference_fps": 6,
+      "stream_fps": 11,
+      "analysis_age_seconds": 0.27,
+      "people": 2,
+      "playback_mode": "realtime"
+    }
+  ]
+}

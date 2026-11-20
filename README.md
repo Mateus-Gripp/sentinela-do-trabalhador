@@ -486,12 +486,25 @@ O vídeo de demonstração é o clipe do corredor do armazém escolhido para a c
 
 | Arquivo | Cena |
 |---|---|
+| [`corredor_armazem_tempo_real.mp4`](demo/corredor_armazem_tempo_real.mp4) | Gravação de 12 segundos do modo tempo real na CPU, com tempos e FPS na tela |
 | [`corredor_armazem_identificado.mp4`](demo/corredor_armazem_identificado.mp4) | Vídeo processado, com marcações de EPI, esqueleto e painel de resultados |
 | [`corredor_armazem.mp4`](demo/corredor_armazem.mp4) | Vídeo original usado como entrada do detector |
 
 A [capa animada](docs/images/capa-corredor-armazem.gif) mostra um trecho da versão
 identificada. Clique na capa para abrir o vídeo processado completo.
 Para executar a análise do vídeo original, use `./iniciar.sh demo`.
+
+#### Tempo real na CPU
+
+[![Gravação do modo tempo real na CPU](docs/images/tempo-real-preview.png)](demo/corredor_armazem_tempo_real.mp4)
+
+A gravação captura o modo `realtime` do sistema durante 12 segundos. A fonte é o
+arquivo original, reproduzido no seu ritmo normal. O rodapé mostra o tempo da
+gravação, a posição no vídeo e as taxas medidas de análise e exibição.
+As marcações acompanham o movimento entre as análises da IA.
+
+As [medições da captura](demo/corredor_armazem_tempo_real.json) registram a
+progressão do vídeo e o desempenho observado nesta execução.
 
 ---
 

@@ -1,10 +1,11 @@
-# Vídeo de demonstração
+# Vídeos de demonstração
 
 O clipe escolhido mostra duas pessoas caminhando pelo corredor de um armazém,
 com aproximadamente 14 segundos.
 
 | Arquivo | Conteúdo |
 |---|---|
+| [`corredor_armazem_tempo_real.mp4`](corredor_armazem_tempo_real.mp4) | Captura de 12 segundos do pipeline em modo tempo real, com CPU local |
 | [`corredor_armazem_identificado.mp4`](corredor_armazem_identificado.mp4) | Versão processada, com marcações de EPI, esqueleto e painel de resultados |
 | [`corredor_armazem.mp4`](corredor_armazem.mp4) | Vídeo original, em 1920 × 1080, usado como entrada do detector |
 
@@ -17,6 +18,22 @@ filtrar detecções de baixa confiança nesta cena. Esse limiar pode ser definid
 `settings_local.json` para reproduzir a configuração.
 
 As marcações são resultados do detector; a avaliação de luvas é experimental.
+
+## Gravação em tempo real
+
+A versão `corredor_armazem_tempo_real.mp4` registra a saída do pipeline enquanto
+o vídeo original avança no ritmo normal. O rodapé identifica a fonte como arquivo
+e mostra o tempo da gravação, a posição no vídeo, os FPS da IA e os FPS da exibição.
+
+A captura usa CPU local, inferência em 768, imagem limitada a 1280 pixels no maior
+lado, `CONF_THRESH=0.50` e exibição configurada para 12 FPS. As marcações acompanham
+o movimento entre análises. O desempenho observado está registrado em
+[`corredor_armazem_tempo_real.json`](corredor_armazem_tempo_real.json).
+
+A duração da gravação e o avanço da fonte são medidos pelo relógio durante a
+captura. O MP4 preserva esse ritmo e usa H.264 para reprodução em navegadores.
+
+## Executar a demonstração
 
 Para abrir o original com análise de EPI ao vivo:
 
