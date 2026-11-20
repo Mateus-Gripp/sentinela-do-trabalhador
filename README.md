@@ -8,7 +8,7 @@ usando estimativa de pose para saber **onde** cada equipamento deveria estar.
 [![License](https://img.shields.io/badge/License-AGPL--3.0-blue)](LICENSE)
 [![CI](https://img.shields.io/badge/tests-15%20passing-brightgreen)](.github/workflows/ci.yml)
 
-![Detecção em galpão logístico](docs/images/demo-armazem.gif)
+![Detecção de EPI na cabine da empilhadeira](docs/images/demo-cabine.gif)
 
 Roda em **CPU comum**, sem placa de vídeo dedicada. Funciona com webcam,
 arquivo de vídeo ou câmera IP via RTSP.
@@ -493,7 +493,7 @@ Os vídeos em `demo/` mostram o sistema em duas situações:
 | `cabine_empilhadeira.mp4` | Câmera de cabine, operador de colete e sem capacete |
 | `sentinela_do_trabalhador_demo.mp4` | Os dois em sequência |
 
-![Painel de monitoramento](docs/images/demo-cabine.gif)
+![Painel de monitoramento em galpão logístico](docs/images/demo-armazem.gif)
 
 > As pessoas nesses vídeos são **sintéticas**, geradas por IA. Nenhuma
 > pessoa real foi filmada, o que evita qualquer questão de direito de
