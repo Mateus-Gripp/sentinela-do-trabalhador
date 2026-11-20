@@ -8,7 +8,7 @@ usando estimativa de pose para saber **onde** cada equipamento deveria estar.
 [![License](https://img.shields.io/badge/License-AGPL--3.0-blue)](LICENSE)
 [![CI](https://img.shields.io/badge/tests-15%20passing-brightgreen)](.github/workflows/ci.yml)
 
-![Corredor de armazém com trabalhadores usando capacetes e colete](docs/images/capa-corredor-armazem.gif)
+[![Identificação de EPI no corredor do armazém](docs/images/capa-corredor-armazem.gif)](demo/corredor_armazem_identificado.mp4)
 
 Roda em **CPU comum**, sem placa de vídeo dedicada. Funciona com webcam,
 arquivo de vídeo ou câmera IP via RTSP.
@@ -486,11 +486,12 @@ O vídeo de demonstração é o clipe do corredor do armazém escolhido para a c
 
 | Arquivo | Cena |
 |---|---|
-| [`corredor_armazem.mp4`](demo/corredor_armazem.mp4) | Duas pessoas caminhando pelo corredor de um armazém |
+| [`corredor_armazem_identificado.mp4`](demo/corredor_armazem_identificado.mp4) | Vídeo processado, com marcações de EPI, esqueleto e painel de resultados |
+| [`corredor_armazem.mp4`](demo/corredor_armazem.mp4) | Vídeo original usado como entrada do detector |
 
-A [capa animada](docs/images/capa-corredor-armazem.gif) usa um trecho desse vídeo.
-O MP4 é o vídeo de entrada, sem as anotações do detector. Para executá-lo com a
-análise de EPI, use `./iniciar.sh demo`.
+A [capa animada](docs/images/capa-corredor-armazem.gif) mostra um trecho da versão
+identificada. Clique na capa para abrir o vídeo processado completo.
+Para executar a análise do vídeo original, use `./iniciar.sh demo`.
 
 ---
 
