@@ -1,39 +1,89 @@
-# Contribuindo
+[Projeto](README.md) / Contribuição
 
-## Ambiente
+# Contribua com o Sentinela
 
-```bash
+Correções, melhorias de interface e exemplos reproduzíveis ajudam a evoluir o
+projeto. Para relatar um problema, informe o comportamento esperado, o observado
+e como reproduzi-lo.
+
+## Prepare o ambiente
+
+Os comandos partem da raiz do repositório. Use um ambiente virtual e instale as
+dependências de desenvolvimento, que incluem as dependências do aplicativo.
+
+<details>
+<summary><strong>Windows · PowerShell</strong></summary>
+
+```powershell
 python -m venv .venv
-source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
 
-## Antes de abrir um pull request
+</details>
+
+<details>
+<summary><strong>Linux ou macOS · Terminal</strong></summary>
 
 ```bash
-ruff check .
-pytest -q
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements-dev.txt
 ```
 
-## Mexendo nos limites de detecção
+</details>
 
-Os valores em `config.py` foram calibrados medindo vídeo real. Se você
-mudar algum, **meça o efeito** em vez de ajustar por tentativa.
+## Valide a alteração
 
-O padrão que funcionou durante o desenvolvimento foi instrumentar a
-função de análise e imprimir os valores intermediários por quadro:
-cobertura antes e depois de cada máscara, desvio padrão do brilho, e o
-HSV médio dentro do recorte. Foi assim que se descobriu que um falso
-positivo de capacete vinha do recorte cair no piso, e não de um limite
-mal escolhido — o HSV médio dentro dele era cinza dessaturado, e a
-cobertura bruta era zero antes de qualquer filtro.
+<details>
+<summary><strong>Windows · PowerShell</strong></summary>
 
-Um teste de regressão em dois vídeos com características opostas (plano
-aberto e plano fechado) pega a maioria dos problemas. Corrigir um caso
-e quebrar o outro aconteceu várias vezes.
+```powershell
+.\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe -m pytest -q
+```
 
-## Estilo
+</details>
 
-- Comentário explica **por quê**, não o que a linha faz.
-- Valor numérico calibrado leva junto a medição que o justifica.
-- Nome de função e variável em inglês; comentário e docstring em português.
+<details>
+<summary><strong>Linux ou macOS · Terminal</strong></summary>
+
+```bash
+.venv/bin/python -m ruff check .
+.venv/bin/python -m pytest -q
+```
+
+</details>
+
+O [CI](.github/workflows/ci.yml) executa lint e testes em Python 3.10 e 3.12.
+Para testar a operação, use o vídeo incluído e siga o [guia de execução](COMO_RODAR.md).
+
+## Ajustes no detector
+
+Ao alterar faixas de cor ou limites, registre a cena, a configuração e o efeito
+observado. Separe vídeos de ajuste e de verificação e inclua situações de distância,
+iluminação e oclusão diferentes.
+
+Um resultado de demonstração não substitui uma avaliação de precisão. Os critérios
+estão no [guia de detecção](docs/deteccao.md), e os parâmetros estão no
+[guia de configuração](docs/configuracao.md).
+
+## Alterações no painel
+
+Confira abertura de vídeo, reprodução, configurações, zonas e tela cheia. Verifique
+também a leitura em telas pequenas, o foco de teclado e os estados de carregamento,
+conexão interrompida e ausência de pessoas.
+
+A [direção visual](docs/design.md) reúne os critérios adotados. Distribua os avisos
+de licença junto de novos recursos de terceiros.
+
+## Apresente o resultado
+
+No pull request, descreva o problema, a mudança de comportamento e a validação.
+Inclua uma captura quando a alteração afetar a interface. Atualize os guias quando
+mudar um comando, controle ou requisito.
+
+Use nomes de funções e variáveis em inglês e comentários em português. Os
+comentários devem explicar as decisões e medições relevantes para manter o código.
+
+[Arquitetura](docs/arquitetura.md) · [API HTTP](docs/api.md) · [Segurança](SECURITY.md)

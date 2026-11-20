@@ -1,55 +1,122 @@
-# Vídeos de demonstração
+[Projeto](../README.md) / [Documentação](../docs/README.md) / Demonstrações
 
-O clipe escolhido mostra duas pessoas caminhando pelo corredor de um armazém,
-com aproximadamente 14 segundos.
+# Veja o sistema em ação
 
-| Arquivo | Conteúdo |
+As versões abaixo usam o mesmo clipe: duas pessoas caminhando pelo corredor de um
+armazém. Você pode assistir ao resultado ou usar o original para executar a análise.
+
+[![Demonstração em tempo real com marcações de EPI e taxas na tela](../docs/images/tempo-real-preview.png)](corredor_armazem_tempo_real.mp4)
+
+**Clique na imagem para abrir a gravação em tempo real.**
+
+## Escolha a versão
+
+| Arquivo | Conteúdo | Duração |
+|---|---|---|
+| [Tempo real](corredor_armazem_tempo_real.mp4) | Captura do pipeline na CPU, com tempo de gravação, posição da fonte e FPS na tela | 12 s |
+| [Identificado](corredor_armazem_identificado.mp4) | Vídeo processado com marcações de EPI, esqueleto e painel | Cerca de 14 s |
+| [Original](corredor_armazem.mp4) | Entrada para reproduzir a análise, em 1920 × 1080 | Cerca de 14 s |
+
+O original é uma cópia do arquivo `10817415-hd_1920_1080_30fps.mp4`, escolhido para a
+capa. A [prévia animada do README](../docs/images/capa-corredor-armazem.gif) mostra um
+trecho da versão identificada. Os dois resultados distribuídos usam H.264.
+
+## Sobre a captura em tempo real
+
+A gravação acompanha o ritmo do arquivo durante a execução do pipeline. O rodapé
+identifica a fonte como arquivo e mostra as taxas medidas de análise e exibição.
+As marcações acompanham o movimento entre as análises da IA.
+
+| Medida | Resultado registrado |
 |---|---|
-| [`corredor_armazem_tempo_real.mp4`](corredor_armazem_tempo_real.mp4) | Captura de 12 segundos do pipeline em modo tempo real, com CPU local |
-| [`corredor_armazem_identificado.mp4`](corredor_armazem_identificado.mp4) | Versão processada, com marcações de EPI, esqueleto e painel de resultados |
-| [`corredor_armazem.mp4`](corredor_armazem.mp4) | Vídeo original, em 1920 × 1080, usado como entrada do detector |
+| Tempo de captura | 12,0004 s |
+| Avanço do arquivo | 11,98 s |
+| Mediana de análise | 8 análises/s |
+| Mediana de exibição | 12 quadros/s |
 
-O original é uma cópia de `10817415-hd_1920_1080_30fps.mp4`, escolhido para a capa.
-A [prévia animada](../docs/images/capa-corredor-armazem.gif) usa um trecho da versão
-identificada. O MP4 processado usa H.264 para reprodução em navegadores.
+As [amostras e configurações](corredor_armazem_tempo_real.json) acompanham o MP4.
+Consulte [modos e desempenho](../docs/desempenho.md) para interpretar os indicadores.
 
-A exportação incluída usa resolução de inferência 1280 e `CONF_THRESH=0.50` para
-filtrar detecções de baixa confiança nesta cena. Esse limiar pode ser definido em
-`settings_local.json` para reproduzir a configuração.
+## Reproduzir a análise
 
-As marcações são resultados do detector; a avaliação de luvas é experimental.
+Prepare o ambiente seguindo o [início rápido](../README.md#inicio-rapido).
+Os comandos a seguir partem da raiz do repositório.
 
-## Gravação em tempo real
+<details>
+<summary><strong>Windows · PowerShell</strong></summary>
 
-A versão `corredor_armazem_tempo_real.mp4` registra a saída do pipeline enquanto
-o vídeo original avança no ritmo normal. O rodapé identifica a fonte como arquivo
-e mostra o tempo da gravação, a posição no vídeo, os FPS da IA e os FPS da exibição.
-
-A captura usa CPU local, inferência em 768, imagem limitada a 1280 pixels no maior
-lado, `CONF_THRESH=0.50` e exibição configurada para 12 FPS. As marcações acompanham
-o movimento entre análises. O desempenho observado está registrado em
-[`corredor_armazem_tempo_real.json`](corredor_armazem_tempo_real.json).
-
-A duração da gravação e o avanço da fonte são medidos pelo relógio durante a
-captura. O MP4 preserva esse ritmo e usa H.264 para reprodução em navegadores.
-
-## Executar a demonstração
-
-Para abrir o original com análise de EPI ao vivo:
-
-```bash
-./iniciar.sh demo
+```powershell
+.\.venv\Scripts\python.exe server.py --host 127.0.0.1 --source demo/corredor_armazem.mp4
 ```
 
-Para gerar novamente o resultado anotado, basta usar a CPU local:
+</details>
+
+<details>
+<summary><strong>Linux ou macOS · Terminal</strong></summary>
+
+```bash
+.venv/bin/python server.py --host 127.0.0.1 --source demo/corredor_armazem.mp4
+```
+
+No Linux, o atalho é `./iniciar.sh demo`.
+
+</details>
+
+Abra **[localhost:5000](http://localhost:5000)**. A demonstração usa o arquivo original
+para fazer novas análises durante a execução.
+
+## Gerar um vídeo identificado
+
+A exportação incluída usa inferência em 1280 e `CONF_THRESH=0.50`. Para reproduzir
+esse limiar, defina `"CONF_THRESH": 0.50` em `settings_local.json`, preservando seus
+outros ajustes. A [configuração](../docs/configuracao.md) explica esse arquivo.
+
+<details>
+<summary><strong>Windows · PowerShell</strong></summary>
+
+```powershell
+New-Item -ItemType Directory -Force output | Out-Null
+.\.venv\Scripts\python.exe render.py demo/corredor_armazem.mp4 output/corredor_armazem_epi.mp4 --imgsz 1280
+```
+
+</details>
+
+<details>
+<summary><strong>Linux ou macOS · Terminal</strong></summary>
 
 ```bash
 mkdir -p output
-python render.py demo/corredor_armazem.mp4 output/corredor_armazem_epi.mp4 --imgsz 1280
+.venv/bin/python render.py demo/corredor_armazem.mp4 output/corredor_armazem_epi.mp4 --imgsz 1280
 ```
 
-Para converter o resultado para H.264 com FFmpeg:
+</details>
+
+O `render.py` executa a análise local e grava o resultado em `output/`. O tempo de
+processamento pode ser maior que a duração do vídeo.
+
+<details>
+<summary><strong>Compartilhar o resultado em H.264</strong></summary>
+
+Com FFmpeg disponível no terminal, converta a saída para reprodução em navegadores:
 
 ```bash
-ffmpeg -i output/corredor_armazem_epi.mp4 -an -c:v libx264 -crf 23 -pix_fmt yuv420p -movflags +faststart demo/corredor_armazem_identificado.mp4
+ffmpeg -i output/corredor_armazem_epi.mp4 -an -c:v libx264 -crf 23 -pix_fmt yuv420p -movflags +faststart output/corredor_armazem_identificado.mp4
 ```
+
+</details>
+
+## Abrir uma janela local
+
+Para exibir o vídeo em uma janela do sistema, use o Python de `.venv` para executar
+`detect.py --source demo/corredor_armazem.mp4`.
+
+| Tecla | Ação |
+|---|---|
+| `Q` ou `Esc` | Encerrar |
+| `Espaço` | Pausar ou continuar |
+| `Z` | Alternar as regiões de análise |
+
+As marcações são resultados do detector; a avaliação de luvas é experimental.
+Os exemplos demonstram o funcionamento e não medem a precisão em campo.
+
+[Guia de execução](../COMO_RODAR.md) · [Critérios de detecção](../docs/deteccao.md)

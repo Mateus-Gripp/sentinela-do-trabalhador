@@ -1,3 +1,5 @@
+[Projeto](../README.md) / [Documentação](README.md) / API HTTP
+
 # API do servidor web
 
 O `server.py` expõe uma interface HTTP para consumir o vídeo anotado e as

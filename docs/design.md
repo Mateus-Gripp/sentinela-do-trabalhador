@@ -1,3 +1,5 @@
+[Projeto](../README.md) / [Documentação](README.md) / Direção visual
+
 # Direção visual do painel
 
 Pesquisa realizada em 20 de novembro de 2026 para melhorar a apresentação dos

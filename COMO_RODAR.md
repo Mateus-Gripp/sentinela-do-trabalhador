@@ -1,158 +1,201 @@
-# Executar o Sentinela do Trabalhador no Linux
+[Projeto](README.md) / [Documentação](docs/README.md) / Guia de execução
 
-O ambiente desta máquina foi preparado em `.venv`, com Python 3.12 e PyTorch para CPU.
+# Do ambiente ao primeiro vídeo
 
-## Demonstração sem webcam
+Instale as dependências, abra a demonstração e escolha como quer analisar as imagens.
+Este guia atende Windows, Linux e macOS.
+
+| Sua situação | Próximo passo |
+|---|---|
+| Vou instalar pela primeira vez | [Preparar o ambiente](#preparar-o-ambiente) |
+| Já tenho o ambiente instalado | [Abrir o painel](#abrir-o-painel) |
+| Quero trocar a câmera ou o vídeo | [Escolher a fonte](#escolher-a-fonte) |
+| Algo não funcionou | [Problemas comuns](#problemas-comuns) |
+
+## Preparar o ambiente
+
+Tenha **Git**, **Python 3.10 ou superior** e internet para a instalação e o primeiro
+download do modelo. Python 3.12 é a versão usada no ambiente de desenvolvimento.
+Uma GPU é opcional.
+
+### Baixe o código
 
 ```bash
-cd /home/mateus/projetos/sentinela-do-trabalhador
+git clone https://github.com/Mateus-Gripp/sentinela-do-trabalhador.git
+cd sentinela-do-trabalhador
+```
+
+Execute os comandos seguintes nessa pasta. Se o repositório estiver privado, a
+conta autenticada no Git precisa ter acesso.
+
+### Instale as dependências
+
+<details>
+<summary><strong>Windows · PowerShell</strong></summary>
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+O menu `iniciar.bat` também prepara o ambiente na primeira execução e oferece
+acesso à webcam, ao painel e à exportação de vídeos.
+
+</details>
+
+<details>
+<summary><strong>Linux ou macOS · Terminal</strong></summary>
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+Se a distribuição não disponibilizar o módulo `venv`, instale o suporte a ambientes
+virtuais do Python antes de criar `.venv`.
+
+</details>
+
+Os exemplos usam o executável de `.venv` diretamente. A ativação do ambiente no
+terminal é opcional.
+
+## Abrir o painel
+
+Comece pelo vídeo incluído; ele permite conhecer o sistema sem conectar uma câmera.
+
+<details>
+<summary><strong>Windows · PowerShell</strong></summary>
+
+```powershell
+.\.venv\Scripts\python.exe server.py --host 127.0.0.1 --source demo/corredor_armazem.mp4
+```
+
+</details>
+
+<details>
+<summary><strong>Linux ou macOS · Terminal</strong></summary>
+
+```bash
+.venv/bin/python server.py --host 127.0.0.1 --source demo/corredor_armazem.mp4
+```
+
+No Linux, o atalho equivalente é:
+
+```bash
 ./iniciar.sh demo
 ```
 
-Abra http://localhost:5000. O vídeo de demonstração reinicia ao chegar ao fim.
-A primeira execução baixa `yolov8n-pose.pt`. Encerre com Ctrl+C no terminal.
+</details>
 
-## Selecionar vídeo pela interface
+1. Abra **[localhost:5000](http://localhost:5000)**.
+2. Aguarde a preparação do modelo e a primeira análise.
+3. Confira o vídeo anotado e os indicadores do painel.
+4. Use `Ctrl+C` no terminal para encerrar o servidor.
 
-Com o servidor iniciado, abra http://localhost:5000 e clique em **Abrir vídeo**,
-na parte inferior da imagem. Selecione um arquivo do computador e aguarde o envio.
-A análise troca para o vídeo escolhido sem reiniciar o servidor. Você pode usar o
-mesmo botão para trocar de vídeo novamente.
+O modelo `yolov8n-pose.pt` é baixado automaticamente quando ainda não está na
+instalação. O primeiro início pode demorar; observe o terminal para acompanhar.
+Se escolher outra porta, use o endereço correspondente mostrado no terminal.
 
-Aceita MP4, AVI, MOV, MKV, WebM e M4V, com limite de 1 GB e codecs compatíveis
-com o OpenCV instalado. Arquivos inválidos não substituem a fonte atual.
-Os arquivos enviados ficam em uma pasta temporária até o servidor ser encerrado;
-a seleção não é salva como fonte para a próxima execução.
+## Escolher a fonte
 
-## GPU do Kaggle na interface ao vivo
+### Outro vídeo do computador
 
-Abra **⚙ Configurações → Processamento → GPU do Kaggle**. Baixe o notebook e o
-pacote ZIP pelos links do painel. Execute o notebook na sua conta Kaggle com GPU
-e Internet ativadas; depois copie a URL e o token gerados, use **Testar conexão**
-e **Aplicar processamento** na interface local.
+Clique em **Abrir vídeo**, no topo do painel. Selecione o arquivo e aguarde o envio.
+A fonte muda sem reiniciar o servidor.
 
-Também é possível preparar os arquivos com `./iniciar.sh kaggle`, ou criar o dataset
-e o notebook direto na sua conta com `./iniciar.sh kaggle-publicar` (requer token
-de API do Kaggle). O passo a passo
-está em [integrations/kaggle/README.md](integrations/kaggle/README.md).
-A sessão Kaggle precisa permanecer ativa. Para voltar à CPU, selecione **Este
-computador** e aplique o processamento.
+O painel aceita MP4, AVI, MOV, MKV, WebM e M4V, com limite de 1 GB e codecs
+compatíveis com o OpenCV instalado. O arquivo enviado fica temporariamente no
+servidor; essa seleção não substitui a fonte da próxima inicialização.
 
-## Webcam no navegador
+### Webcam no navegador
+
+<details>
+<summary><strong>Windows · PowerShell</strong></summary>
+
+```powershell
+.\.venv\Scripts\python.exe server.py --host 127.0.0.1 --source 0
+```
+
+</details>
+
+<details>
+<summary><strong>Linux ou macOS · Terminal</strong></summary>
 
 ```bash
-./iniciar.sh web --source 0
+.venv/bin/python server.py --host 127.0.0.1 --source 0
 ```
 
-A câmera precisa estar disponível no Linux. Em WSL, a webcam do Windows pode
-não estar exposta ao ambiente; nesse caso use um arquivo de vídeo ou uma câmera RTSP.
+</details>
 
-## Janela local
+Use `1`, `2` e outros índices para selecionar outra webcam. Em WSL, a câmera do
+Windows pode não estar disponível para o Linux; o vídeo de demonstração ou uma
+câmera IP permitem continuar a avaliação.
 
-```bash
-./iniciar.sh webcam --source 0
-```
+### Câmera IP e configuração salva
 
-Também aceita `--source caminho/video.mp4`. Requer interface gráfica.
-Q/Esc encerra, Espaço pausa e Z alterna as regiões de análise.
+O argumento `--source` também aceita uma URL RTSP. Use o endereço indicado pelo
+fabricante da câmera, por exemplo `rtsp://192.168.0.50:554/stream1`.
 
-## Salvar vídeo anotado
+Você também pode salvar a fonte em **Ajustes → Câmera**. Para usar o valor salvo,
+inicie `server.py --host 127.0.0.1` sem `--source`: o argumento da linha de comando
+tem prioridade sobre a configuração local.
 
-```bash
-mkdir -p output
-./iniciar.sh render demo/corredor_armazem.mp4 output/corredor_armazem_epi.mp4
-```
+## Conhecer os controles
 
-## Instalar em outra máquina
+| Controle | Resultado |
+|---|---|
+| **Tempo real** | Mantém o ritmo do arquivo e acompanha as marcações entre análises |
+| **Quadro a quadro** | Aguarda a análise de cada imagem; pode reproduzir mais devagar na CPU |
+| **Zonas** | Permite desenhar áreas e escolher os equipamentos exigidos em cada uma |
+| **Ajustes** | Reúne fonte, processamento, desempenho e limites de detecção |
+| **Ampliar vídeo** | Abre a área de vídeo em tela cheia; `Esc` retorna |
 
-Com Python 3.12 e suporte a venv instalados:
+O seletor de reprodução fica abaixo do vídeo. Os botões **Zonas** e **Ajustes** ficam
+acima dele. Os dialogs podem ser fechados com `Esc`.
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -r requirements.txt
-```
+Os contadores gerais seguem as exigências globais. Os resultados específicos das
+zonas aparecem em cada pessoa. A avaliação experimental de luvas distingue presença,
+ausência provável e falta de informação; consulte o [guia de detecção](docs/deteccao.md).
 
-Alternativamente, com `uv` instalado:
+## Janela local e exportação
 
-```bash
-uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python torch torchvision --index-url https://download.pytorch.org/whl/cpu
-uv pip install --python .venv/bin/python -r requirements.txt
-```
+O `detect.py` abre uma janela do sistema, e o `render.py` grava um arquivo anotado.
+Os exemplos completos para cada sistema estão no [guia dos vídeos](demo/README.md).
 
-Use `settings_local.json` para ajustes locais; não é necessário criar `.env`.
-O código lê variáveis de ambiente exportadas, mas não carrega arquivos `.env` automaticamente.
-Para reduzir o custo de CPU em cenas próximas, experimente `INPUT_SIZE: 768`.
-Pessoas pequenas/distantes podem exigir resolução maior.
+Na janela local, `Q` ou `Esc` encerram, `Espaço` pausa e `Z` alterna as regiões de
+análise. A janela requer uma sessão gráfica disponível no computador.
 
-O editor de zonas permite registrar requisitos por área. Os contadores gerais
-continuam avaliando colete e capacete em todo o quadro, além de luvas quando a
-exigência global está ativada. Os resultados por zona aparecem em cada pessoa.
+## GPU do Kaggle
 
+A demonstração inicial pode ser executada na CPU. Para usar a análise remota:
 
-## Avaliar luvas
+1. Abra **Ajustes → Processamento** e selecione **GPU do Kaggle**.
+2. Baixe o notebook e o pacote ZIP pelos links apresentados.
+3. Prepare a sessão na sua conta seguindo o [guia do Kaggle](integrations/kaggle/README.md).
+4. Informe a URL e o token do notebook, teste a conexão e aplique o processamento.
 
-```bash
-./iniciar.sh web --source 0
-```
+Para retornar à análise local, selecione **Este computador** e clique em
+**Aplicar processamento**. A sessão do Kaggle precisa permanecer ativa durante
+seu uso.
 
-Use uma câmera próxima, com os cotovelos, punhos e as duas mãos visíveis.
-O protótipo procura luvas azuis por padrão. O painel mostra o total com par
-detectado, ausência provável de luva e luvas não avaliadas, além das leituras
-instantâneas de cada mão (esquerda/direita anatômicas).
+## Problemas comuns
 
-- **Par detectado:** as duas regiões das mãos têm a cor configurada.
-- **Ausência provável:** pelo menos uma região tem aparência de pele exposta.
-- **Não avaliado:** falta informação para decidir; isso não conta como ausência.
+| Situação | O que conferir |
+|---|---|
+| `python` não é encontrado | Confira a instalação do Python e sua disponibilidade no terminal; no Linux/macOS, use `python3` para criar o ambiente |
+| `ModuleNotFoundError` | Instale `requirements.txt` com o mesmo Python de `.venv` usado para iniciar o programa |
+| O navegador não abre o painel | Mantenha o terminal do servidor aberto, aguarde a inicialização e confira o endereço e a porta exibidos |
+| A porta 5000 está ocupada | Acrescente `--port 5001` ao comando do servidor e abra `http://localhost:5001` |
+| A webcam não abre | Confira o índice, a disponibilidade da câmera e se outro aplicativo a está usando |
+| O vídeo parece lento | Confira o modo de reprodução e compare as taxas de exibição e análise no painel |
+| A sessão do Kaggle terminou | Abra **Ajustes → Processamento**, selecione **Este computador** e aplique |
+| As mãos aparecem como não avaliadas | Confira visibilidade, tamanho das mãos e cor da luva; esse estado é esperado quando falta informação |
+| O novo visual não aparece após uma atualização | Reinicie o servidor e recarregue a página no navegador |
 
-O resultado do par é estabilizado entre quadros; as leituras de cada mão são
-instantâneas. Quando o par fica não avaliado, o histórico é limpo imediatamente.
+## Próximos passos
 
-Em Configurações, marque **Exigir luvas na conformidade geral** se elas forem
-obrigatórias. Também é possível exigir luvas apenas nas zonas. Um resultado
-pendente na zona aparece como “não avaliado”, sem virar ausência confirmada.
-
-Para mudar a cor ou os limites, adicione estas chaves a `settings_local.json`,
-preservando seus outros ajustes, e reinicie:
-
-```json
-{
-  "GLOVE_HSV": [[[90, 80, 50], [135, 255, 255]]],
-  "GLOVE_THRESH": 0.35,
-  "GLOVE_BARE_SKIN_THRESH": 0.45,
-  "GLOVE_KEYPOINT_CONF": 0.50,
-  "GLOVE_MIN_RADIUS": 6,
-  "REQUIRE_GLOVES": false
-}
-```
-
-Cada faixa é um par `[limite_inferior, limite_superior]` em HSV do OpenCV:
-H de 0 a 179, S e V de 0 a 255. Pode haver várias faixas. Os limites são iniciais,
-ainda sem calibração em vídeos reais. Uma luva de outra cor pode ficar não avaliada.
-
-A pose não fornece contorno dos dedos nem comprova que a mão está visível.
-Objetos, mangas e fundos da cor-alvo podem confundir a análise, assim como a
-máscara de pele. Para avaliar a precisão, grave exemplos com e sem luvas, varie
-iluminação e posição e compare com rótulos manuais em vídeos distintos dos usados
-para ajustar os limites. Os vídeos de demonstração existentes não validam luvas.
-
-## Sincronização e desempenho do vídeo
-
-O modo padrão **Tempo real** mantém o ritmo do arquivo sem esperar a IA analisar
-cada quadro. Entre análises, o fluxo óptico acompanha os pontos do esqueleto.
-Esse acompanhamento estima o movimento; os vereditos de EPI só mudam quando a IA
-faz uma nova análise. O modo usa uma entrada menor no modelo (até 768 pixels),
-podendo perder pessoas pequenas/distantes em relação ao modo Quadro a quadro.
-Desenhos sem acompanhamento confiável ou muito antigos são
-ocultados até uma nova detecção.
-
-O seletor ao lado de **Abrir vídeo** também oferece **Quadro a quadro**: analisa
-todos os quadros e desenha os resultados exatos daquela imagem, podendo reproduzir
-em câmera lenta na CPU. A troca de modo é imediata, sem reiniciar o servidor.
-
-O maior lado da imagem é limitado a 1280 pixels antes da análise e transmissão,
-preservando a proporção. Isso reduz o custo de vídeos em 4K. Para cenas com pessoas
-muito pequenas, é possível aumentar `PROCESS_MAX_DIM` em `settings_local.json`
-e reiniciar o servidor; isso aumenta o custo de processamento.
+[Personalizar a instalação](docs/configuracao.md) ·
+[Entender o desempenho](docs/desempenho.md) ·
+[Explorar a documentação](docs/README.md)

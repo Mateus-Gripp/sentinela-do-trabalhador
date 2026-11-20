@@ -1,49 +1,21 @@
+[Projeto](../README.md) / [Documentação](README.md) / Arquitetura
+
 # Arquitetura
 
 ## Fluxo por quadro
 
+```mermaid
+flowchart TD
+    A[Quadro capturado] --> B[YOLOv8-pose: caixas e pontos do corpo]
+    B --> C[Filtros de proporção e coerência da pose]
+    C --> D[Regiões de análise dos equipamentos]
+    D --> E[Cor, forma e cobertura]
+    E --> F[Tracker: associação e estabilização]
+    F --> G[Esqueleto, rótulos e painel]
 ```
-   quadro
-     │
-     ▼
-┌─────────────────┐
-│ YOLOv8-pose     │  caixa + 17 keypoints por pessoa
-└────────┬────────┘  ~99% do custo por quadro
-         │
-         ▼
-┌─────────────────┐
-│ filtros         │  proporção (reflexo de piso)
-│                 │  coerência da pose (detecção fantasma)
-│                 │  coincidência facial (caixa duplicada)
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ recortes        │  vest_roi:   ombros → bacia
-│ (keypoints)     │  helmet_roi: crânio → meio da cabeça
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ análise         │  colete:   cobertura HSV
-│ (~5 ms total)   │  capacete: forma + uniformidade em elipse
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ tracker         │  identidade por IoU
-│                 │  voto de maioria na janela
-│                 │  duração da violação
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ overlay         │  esqueleto por zona, rótulos, painel
-└────────┬────────┘
-         │
-         ▼
-   quadro anotado
-```
+
+As [medições de desempenho](desempenho.md) explicam as taxas de análise e exibição.
+Os [critérios de EPI](deteccao.md) detalham o que acontece em cada região.
 
 ## Módulos
 
@@ -75,14 +47,30 @@ relógio de câmera.
 
 ### `core/capture.py`
 
-Leitura em thread separada, com descarte de quadros antigos. Necessário
-para RTSP: se a leitura fosse síncrona, o buffer da câmera acumularia e a
-latência cresceria sem parar.
+Encapsula a leitura da fonte. Para webcam, uma thread mantém o quadro mais
+recente disponível. Arquivos usam leitura direta; o pipeline do servidor controla
+o avanço conforme o modo de reprodução. Captura, análise e codificação ficam
+separadas no `server.py`.
 
 ### `core/zones.py`
 
 Zonas de risco como polígonos em coordenadas normalizadas (0.0 a 1.0),
 então funcionam em qualquer resolução de câmera.
+
+## Monitoramento no navegador
+
+| Parte | Responsabilidade |
+|---|---|
+| `server.Pipeline` | Coordenar captura, análise e codificação do vídeo |
+| `core/playback.py` | Associar os resultados aos quadros e acompanhar a apresentação |
+| `core/motion.py` | Propagar as marcações entre análises no modo Tempo real |
+| `templates/index.html` | Estruturar widgets e dialogs do painel |
+| `static/dashboard.css` | Definir a apresentação e o comportamento responsivo |
+| `static/dashboard.js` | Atualizar indicadores e acionar as APIs |
+
+As respostas da IA podem chegar em instantes diferentes. O pipeline verifica a
+origem e a sequência dos quadros para descartar resultados antigos. A API expõe
+os resultados em [endpoints HTTP](api.md).
 
 ## Decisões de projeto
 

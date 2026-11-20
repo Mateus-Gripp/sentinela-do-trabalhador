@@ -1,3 +1,5 @@
+[Projeto](../../README.md) / [Documentação](../../docs/README.md) / GPU do Kaggle
+
 # Usar a GPU do Kaggle na interface local
 
 A interface continua em http://localhost:5000, com seleção de vídeo, zonas e
@@ -8,7 +10,7 @@ processados em memória, sem gravar cópias do vídeo no Kaggle.
 
 ## Preparar os arquivos
 
-Na interface, abra **⚙ Configurações → Processamento**, selecione **GPU do Kaggle**
+Na interface, abra **Ajustes → Processamento**, selecione **GPU do Kaggle**
 e use **baixar notebook** e **baixar pacote ZIP**.
 
 Também é possível gerar os dois arquivos pelo terminal:
@@ -71,7 +73,7 @@ local dentro do notebook.
 
 ## Conectar pela interface
 
-1. Volte a http://localhost:5000 e abra **⚙ Configurações → Processamento**.
+1. Volte a http://localhost:5000 e abra **Ajustes → Processamento**.
 2. Escolha **GPU do Kaggle**, cole a **URL do notebook** e o **Token do notebook**.
 3. Clique em **Testar conexão**. A mensagem deve identificar a GPU.
 4. Clique em **Aplicar processamento**. A troca acontece sem reiniciar o servidor
@@ -117,8 +119,8 @@ detalhe das mãos, então luvas pequenas ficam mais vezes como "não avaliadas".
 
 Para ajustar, adicione `"REMOTE_PARALLEL": 2` (de 1 a 8) a `settings_local.json` e
 reinicie. Valores maiores só ajudam enquanto a GPU e o seu upload tiverem folga;
-com a CPU local o paralelismo não é usado. Compare os indicadores **Detecção FPS**
-e **Stream FPS** na interface; não há garantia de 25/30 FPS pela rede.
+com a CPU local o paralelismo não é usado. Compare os indicadores **Análises de IA**
+e **Exibição do vídeo** na interface; não há garantia de 25/30 FPS pela rede.
 O stream usa o alvo configurado em `STREAM_FPS` (padrão 12).
 
 Os vereditos e as zonas são processados com os ajustes locais enviados a cada
