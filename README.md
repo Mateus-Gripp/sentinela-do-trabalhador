@@ -32,7 +32,6 @@ arquivo de vídeo ou câmera IP via RTSP.
 >
 > O histórico completo, com os erros que precisaram ser corrigidos e a
 > medição por trás de cada decisão, está no [CHANGELOG](CHANGELOG.md).
-> Versão anterior: [Reinattos/EPI-Detect](https://github.com/Reinattos/EPI-Detect).
 
 ---
 

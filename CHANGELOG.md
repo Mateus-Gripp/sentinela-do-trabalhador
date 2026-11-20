@@ -213,8 +213,7 @@ nada, o que só ficou claro depois de medir.
 
 ## [1.0.0]
 
-Primeira versão pública
-([Reinattos/EPI-Detect](https://github.com/Reinattos/EPI-Detect)).
+Versão inicial do sistema de detecção de EPI.
 
 ### Adicionado
 

@@ -113,9 +113,7 @@ segundo e evita errar nas duas pontas.
 
 ## Migrando da v1
 
-Se você usava a versão anterior
-([Reinattos/EPI-Detect](https://github.com/Reinattos/EPI-Detect)), o que
-muda na prática:
+Ao atualizar da versão 1 para a versão 2, estas são as principais mudanças:
 
 ### Configuração
 
