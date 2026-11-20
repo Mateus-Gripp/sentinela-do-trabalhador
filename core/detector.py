@@ -1,5 +1,5 @@
 """
-Deteccao de EPI (colete refletivo e capacete) sobre YOLOv8-pose.
+Deteccao de EPI (colete, capacete e prototipo de luvas azuis) sobre YOLOv8-pose.
 
 A pose nao serve so para desenhar o esqueleto: os keypoints delimitam
 onde cada EPI deve estar. Sem isso a analise de cor cai em regioes
@@ -36,6 +36,8 @@ import config
 # indices de keypoint COCO-17
 NOSE, EYE_L, EYE_R, EAR_L, EAR_R = 0, 1, 2, 3, 4
 SHOULDER_L, SHOULDER_R = 5, 6
+ELBOW_L, ELBOW_R = 7, 8
+WRIST_L, WRIST_R = 9, 10
 HIP_L, HIP_R = 11, 12
 
 # Colete laranja/amarelo refletivo sob luz fluorescente de galpao. A faixa e
@@ -68,14 +70,35 @@ class Detection:
     vest_roi: tuple[int, int, int, int] | None = None
     helmet_roi: tuple[int, int, int, int] | None = None
 
+    has_gloves: bool | None = None  # None = nao foi possivel avaliar o par
+    # Esquerda e direita anatomicas, nessa ordem. Leituras instantaneas.
+    glove_states: list[bool | None] = field(default_factory=lambda: [None, None])
+    glove_scores: list[float | None] = field(default_factory=lambda: [None, None])
+    glove_rois: list[tuple[int, int, int, int] | None] = field(
+        default_factory=lambda: [None, None])
+
     track_id: int = -1
     violation_frames: int = 0
-    zones: list[str] = field(default_factory=list)
+    zones: list[dict] = field(default_factory=list)
+
+    @property
+    def compliance_status(self) -> bool | None:
+        """Ausencia confirmada prevalece; luvas obrigatorias ocultas ficam pendentes."""
+        if not self.has_vest or not self.has_helmet:
+            return False
+        return self.has_gloves if config.REQUIRE_GLOVES else True
 
     @property
     def compliant(self) -> bool:
-        """Conformidade exige as duas pecas."""
-        return self.has_vest and self.has_helmet
+        """So confirma conformidade quando todos os EPIs exigidos foram avaliados."""
+        return self.compliance_status is True
+
+
+def glove_pair_status(states: list[bool | None]) -> bool | None:
+    """Uma mao descoberta confirma ausencia; o par exige duas luvas detectadas."""
+    if any(state is False for state in states):
+        return False
+    return True if len(states) == 2 and all(state is True for state in states) else None
 
 
 def keypoint(kps, index: int, min_conf: float | None = None):
@@ -202,6 +225,82 @@ def _skin_mask(hsv):
     return low | high
 
 
+def glove_roi(box, kps, elbow_index: int, wrist_index: int,
+              frame_w: int, frame_h: int):
+    """Estima a mao prolongando o antebraco. Recorte truncado ou pequeno e desconhecido.
+
+    Confianca da pose nao garante visibilidade: este e apenas um filtro inicial.
+    O YOLO COCO-17 nao fornece contorno da mao nem pontos dos dedos.
+    """
+    elbow = keypoint(kps, elbow_index, config.GLOVE_KEYPOINT_CONF)
+    wrist = keypoint(kps, wrist_index, config.GLOVE_KEYPOINT_CONF)
+    if elbow is None or wrist is None:
+        return None
+    x1, y1, x2, y2 = box
+    if any(not (x1 <= x <= x2 and y1 <= y <= y2) for x, y in (elbow, wrist)):
+        return None
+    direction = np.array(wrist, dtype=float) - np.array(elbow, dtype=float)
+    length = float(np.linalg.norm(direction))
+    height = box[3] - box[1]
+    if not height * 0.03 <= length <= height * 0.30:
+        return None
+    radius = int(min(length * 0.40, height * 0.06))
+    if radius < config.GLOVE_MIN_RADIUS:
+        return None
+    cx, cy = np.rint(np.array(wrist) + direction * 0.28).astype(int)
+    roi = (int(cx - radius), int(cy - radius),
+           int(cx + radius + 1), int(cy + radius + 1))
+    if roi[0] < 0 or roi[1] < 0 or roi[2] > frame_w or roi[3] > frame_h:
+        return None
+    return roi
+
+
+def glove_coverage(frame, roi) -> tuple[bool | None, float | None]:
+    """Cor de luva confirma presenca; pele visivel confirma ausencia.
+
+    Cor inconclusiva (objeto, sombra, outra luva) retorna None, nunca ausencia.
+    A mascara central reduz a influencia do fundo e da manga no recorte.
+    """
+    if roi is None:
+        return None, None
+    x1, y1, x2, y2 = roi
+    h, w = frame.shape[:2]
+    if (x1 < 0 or y1 < 0 or x2 > w or y2 > h
+            or min(x2 - x1, y2 - y1) < 2 * config.GLOVE_MIN_RADIUS):
+        return None, None
+    patch = frame[y1:y2, x1:x2]
+    hsv = cv2.cvtColor(cv2.GaussianBlur(patch, (3, 3), 0), cv2.COLOR_BGR2HSV)
+    ph, pw = patch.shape[:2]
+    hand_mask = np.zeros((ph, pw), np.uint8)
+    cv2.ellipse(hand_mask, (pw // 2, ph // 2),
+                (int(pw * 0.36), int(ph * 0.36)), 0, 0, 360, 255, -1)
+    area = np.count_nonzero(hand_mask)
+    mask = np.zeros_like(hand_mask)
+    for low, high in config.GLOVE_HSV:
+        mask |= cv2.inRange(hsv, np.array(low), np.array(high))
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
+    score = float(np.count_nonzero(mask & hand_mask) / area)
+    skin_score = float(np.count_nonzero(_skin_mask(hsv) & hand_mask) / area)
+    # Pele e cor-alvo simultaneas tornam a leitura ambigua.
+    if score >= config.GLOVE_THRESH and skin_score < config.GLOVE_BARE_SKIN_THRESH:
+        return True, score
+    if skin_score >= config.GLOVE_BARE_SKIN_THRESH and score < config.GLOVE_THRESH:
+        return False, score
+    return None, score
+
+
+def assess_gloves(frame, box, kps):
+    """Avalia as duas maos sem inventar recortes quando a pose esta ausente."""
+    h, w = frame.shape[:2]
+    rois = [glove_roi(box, kps, elbow, wrist, w, h)
+            for elbow, wrist in ((ELBOW_L, WRIST_L), (ELBOW_R, WRIST_R))]
+    readings = [glove_coverage(frame, roi) for roi in rois]
+    states = [state for state, _ in readings]
+    scores = [score for _, score in readings]
+    return glove_pair_status(states), states, scores, rois
+
+
 def vest_coverage(frame, roi) -> float:
     """Fracao do tronco coberta por cor de colete refletivo."""
     x1, y1, x2, y2 = roi
@@ -291,17 +390,33 @@ def helmet_coverage(frame, roi) -> float:
     return best
 
 
-class EPIDetector:
+class SentinelaDetector:
     """Envolve o YOLO e a analise de EPI numa chamada por frame."""
 
-    def __init__(self, model_path: str | None = None, imgsz: int | None = None):
-        self.model = YOLO(model_path or config.MODEL_PATH)
+    def __init__(self, model_path: str | None = None, imgsz: int | None = None,
+                 device: str | None = None):
+        if config.TORCH_THREADS:
+            import torch
+            torch.set_num_threads(config.TORCH_THREADS)
+        path = model_path or config.MODEL_PATH
+        if config.USE_OPENVINO and model_path is None:
+            from pathlib import Path
+            path = str(Path(path).with_suffix("")) + "_openvino_model"
+            if not Path(path).is_dir():
+                raise FileNotFoundError(f"Modelo OpenVINO ausente: {path}. Exporte o modelo primeiro.")
+        self.model = YOLO(path, task="pose")
         self.imgsz = imgsz or config.INPUT_SIZE
+        self.device = device
 
-    def detect(self, frame: np.ndarray) -> list[Detection]:
+    def detect(self, frame: np.ndarray, imgsz: int | None = None) -> list[Detection]:
         h, w = frame.shape[:2]
         result = self.model(frame, conf=config.CONF_THRESH,
-                            imgsz=self.imgsz, verbose=False)[0]
+                            imgsz=imgsz or self.imgsz, device=self.device, verbose=False)[0]
+        # A inicialização do backend pode redefinir o pool de threads da CPU.
+        if config.TORCH_THREADS:
+            import torch
+            if torch.get_num_threads() != config.TORCH_THREADS:
+                torch.set_num_threads(config.TORCH_THREADS)
 
         if result.boxes is None or not len(result.boxes):
             return []
@@ -348,13 +463,16 @@ class EPIDetector:
             h_roi = helmet_roi(box, kps, w, h)
             v_score = vest_coverage(frame, v_roi)
             h_score = helmet_coverage(frame, h_roi)
+            gloves, glove_states, glove_scores, glove_rois = assess_gloves(frame, box, kps)
 
             found.append(Detection(
                 box=box, keypoints=kps, confidence=float(confs[i]),
-                has_vest=v_score >= config.VEST_THRESH,
-                has_helmet=h_score >= config.HELMET_THRESH,
-                vest_score=v_score, helmet_score=h_score,
+                has_vest=bool(v_score >= config.VEST_THRESH),
+                has_helmet=bool(h_score >= config.HELMET_THRESH),
+                vest_score=float(v_score), helmet_score=float(h_score),
                 vest_roi=v_roi, helmet_roi=h_roi,
+                has_gloves=gloves, glove_states=glove_states,
+                glove_scores=glove_scores, glove_rois=glove_rois,
             ))
 
         return _drop_duplicates(found)

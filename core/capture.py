@@ -67,6 +67,10 @@ class VideoCapture:
         # vídeo arquivo — leitura direta
         return self._cap.read()
 
+    def grab(self):
+        """Avança um quadro de arquivo sem fazer a conversão para BGR."""
+        return self._cap.grab()
+
     # --- metadados ---
     @property
     def is_webcam(self):

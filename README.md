@@ -1,4 +1,4 @@
-# EPI Detect
+# Sentinela do Trabalhador
 
 Detecção automática de colete refletivo e capacete de segurança em vídeo,
 usando estimativa de pose para saber **onde** cada equipamento deveria estar.
@@ -122,8 +122,8 @@ baixado sozinho na primeira execução.
 ### 1. Baixe o projeto
 
 ```bash
-git clone https://github.com/SEU-USUARIO/epi-detect.git
-cd epi-detect
+git clone https://github.com/Mateus-Gripp/sentinela-do-trabalhador.git
+cd sentinela-do-trabalhador
 ```
 
 ### 2. Crie um ambiente virtual
@@ -252,6 +252,32 @@ Abra `http://localhost:5000`. A interface web acrescenta o desenho de
 equipamento é obrigatório, e a checagem passa a valer só ali.
 
 ---
+
+## Luvas: extensão experimental
+
+A extensão local também avalia **luvas azuis**, usando recortes das mãos estimados
+pelos punhos e cotovelos do YOLOv8-pose. Ela segmenta a cor configurada e aplica
+fechamento morfológico. Não foi treinado um novo modelo YOLO de luvas.
+
+O resultado é **par detectado**, **ausência provável de pelo menos uma luva**
+(pele visível) ou **não avaliado** (mão pequena, fora do quadro, pose de baixa
+confiança ou aparência inconclusiva). Uma mão com luva e outra oculta não
+confirma o par. Ao perder a avaliação, o histórico de luvas é limpo, evitando
+reutilizar um resultado antigo.
+
+Por padrão, luvas são opcionais na conformidade geral. O painel permite torná-las
+obrigatórias globalmente, e o editor de zonas permite exigir `gloves` em uma área.
+Resultados desconhecidos ficam pendentes e não geram alerta de ausência de luva.
+Os contadores gerais usam a exigência global; os requisitos por zona aparecem nas
+avaliações de cada pessoa.
+
+Esta extensão é um **protótipo por cor**. Objetos e mangas da cor-alvo podem gerar
+falsos positivos; a máscara de pele também pode confundir materiais e não cobre
+todos os tons de pele e condições de iluminação. Os limites iniciais não foram
+calibrados em vídeos reais de luvas. Os testes verificam a lógica com imagens
+sintéticas; eles não medem a precisão em campo. Os vídeos incluídos não constituem
+um conjunto de avaliação de luvas. Consulte [COMO_RODAR.md](COMO_RODAR.md) para
+configuração e uso.
 
 ## Como funciona
 
@@ -437,7 +463,7 @@ export EPI_USE_OPENVINO=1
 ## Estrutura do projeto
 
 ```
-epi-detect/
+sentinela-do-trabalhador/
 ├── detect.py              Detecção ao vivo em janela (webcam, arquivo, RTSP)
 ├── render.py              Processa arquivo e grava MP4 anotado
 ├── server.py              Interface web com zonas de risco
@@ -465,7 +491,7 @@ Os vídeos em `demo/` mostram o sistema em duas situações:
 |---|---|
 | `armazem_cftv.mp4` | CFTV de galpão, cinco pessoas, uma sem capacete |
 | `cabine_empilhadeira.mp4` | Câmera de cabine, operador de colete e sem capacete |
-| `epi_detect_demo.mp4` | Os dois em sequência |
+| `sentinela_do_trabalhador_demo.mp4` | Os dois em sequência |
 
 ![Painel de monitoramento](docs/images/demo-cabine.gif)
 

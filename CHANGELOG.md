@@ -169,7 +169,7 @@ aberto. Agora acompanha a altura da caixa.
 
 #### Detector sem estado, histórico isolado no rastreador
 
-`EPIDetector.detect()` não guarda histórico; todo acúmulo fica no
+`SentinelaDetector.detect()` não guarda histórico; todo acúmulo fica no
 `Tracker`. Isso permite testar a decisão de um quadro isolado e
 compartilhar um único detector entre várias câmeras.
 

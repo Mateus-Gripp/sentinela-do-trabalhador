@@ -1,5 +1,5 @@
 [project]
-name = "epi-detect"
+name = "sentinela-do-trabalhador"
 version = "2.0.0"
 description = "Deteccao de EPI (colete refletivo e capacete) em video com YOLOv8-pose"
 readme = "README.md"
@@ -14,6 +14,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0.0", "ruff>=0.6.0"]
+kaggle = ["kaggle>=2.2"]
 
 [tool.ruff]
 line-length = 100

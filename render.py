@@ -23,7 +23,7 @@ import cv2
 import numpy as np
 
 import config
-from core.detector import EPIDetector, pick_input_size
+from core.detector import SentinelaDetector, pick_input_size
 from core.overlay import (
     blur_region,
     draw_detections,
@@ -111,7 +111,7 @@ def main() -> int:
     height = max(64, src_height - top - max(0, args.crop_bottom))
 
     print("Carregando modelo (a primeira execucao baixa os pesos)...")
-    detector = EPIDetector(imgsz=args.imgsz)
+    detector = SentinelaDetector(imgsz=args.imgsz)
 
     if args.imgsz:
         imgsz, median = args.imgsz, 0.0

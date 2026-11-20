@@ -80,4 +80,6 @@ def test_resumo_conta_violacao_parcial_em_separado():
         make((0, 0, 1, 1), vest=True, helmet=False),
         make((0, 0, 1, 1), vest=False, helmet=True),
     ])
-    assert counts == {"ok": 1, "no_vest": 1, "no_helmet": 1, "total": 3}
+    assert counts == {"ok": 1, "non_compliant": 2, "unknown": 0,
+                      "no_vest": 1, "no_helmet": 1, "total": 3,
+                      "with_gloves": 0, "no_gloves": 0, "gloves_unknown": 3}

@@ -7,8 +7,28 @@ __pycache__/
 venv/
 env/
 
+# Credenciais e variaveis locais
+.env
+.env.*
+!.env.example
+.aws/
+.kaggle/
+kaggle.json
+access_token
+credentials.json
+*service-account*.json
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Configuracao local de agentes
+.agents/
+.codex/
+
 # Configuracao especifica da maquina (cada instalacao tem a sua)
 settings_local.json
+.settings_local.*.tmp
 
 # Zonas desenhadas na interface web
 zones.json

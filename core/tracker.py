@@ -35,13 +35,14 @@ def iou(a, b) -> float:
 class Track:
     """Historico de uma pessoa entre frames."""
 
-    __slots__ = ("id", "box", "vest", "helmet", "missing", "violation_frames")
+    __slots__ = ("id", "box", "vest", "helmet", "gloves", "missing", "violation_frames")
 
     def __init__(self, track_id: int, box):
         self.id = track_id
         self.box = box
         self.vest = deque(maxlen=config.STABILIZE_WINDOW)
         self.helmet = deque(maxlen=config.STABILIZE_WINDOW)
+        self.gloves = deque(maxlen=config.STABILIZE_WINDOW)
         self.missing = 0
         self.violation_frames = 0
 
@@ -52,8 +53,15 @@ class Track:
         ratio = config.STABILIZE_RATIO
         vest = sum(self.vest) > len(self.vest) * ratio
         helmet = sum(self.helmet) > len(self.helmet) * ratio
-        self.violation_frames = 0 if (vest and helmet) else self.violation_frames + 1
         return vest, helmet
+
+    def vote_gloves(self, state: bool | None) -> bool | None:
+        """Uma leitura desconhecida invalida o historico, sem manter um OK antigo."""
+        if state is None:
+            self.gloves.clear()
+            return None
+        self.gloves.append(state)
+        return sum(self.gloves) > len(self.gloves) * config.STABILIZE_RATIO
 
 
 class Tracker:
@@ -93,6 +101,9 @@ class Tracker:
             track.box = det.box
             track.missing = 0
             det.has_vest, det.has_helmet = track.vote(det.has_vest, det.has_helmet)
+            det.has_gloves = track.vote_gloves(det.has_gloves)
+            track.violation_frames = (track.violation_frames + 1
+                                      if det.compliance_status is False else 0)
             det.track_id = track.id
             det.violation_frames = track.violation_frames
             assigned[track.id] = det
@@ -119,7 +130,9 @@ def summarize(detections) -> dict[str, int]:
     (com colete, sem capacete) e o caso mais comum na pratica e sumiria
     num unico contador de conformes.
     """
-    counts = {"ok": 0, "no_vest": 0, "no_helmet": 0, "total": 0}
+    counts = {"ok": 0, "non_compliant": 0, "unknown": 0,
+              "no_vest": 0, "no_helmet": 0, "total": 0,
+              "with_gloves": 0, "no_gloves": 0, "gloves_unknown": 0}
     for det in detections:
         counts["total"] += 1
         if not det.has_vest:
@@ -128,4 +141,14 @@ def summarize(detections) -> dict[str, int]:
             counts["no_helmet"] += 1
         if det.compliant:
             counts["ok"] += 1
+        elif det.compliance_status is False:
+            counts["non_compliant"] += 1
+        else:
+            counts["unknown"] += 1
+        if det.has_gloves is True:
+            counts["with_gloves"] += 1
+        elif det.has_gloves is False:
+            counts["no_gloves"] += 1
+        else:
+            counts["gloves_unknown"] += 1
     return counts

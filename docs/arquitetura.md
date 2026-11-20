@@ -99,7 +99,7 @@ está registrado nas limitações do README.
 
 ### Por que o detector é sem estado
 
-`EPIDetector.detect()` não guarda histórico. Todo acúmulo fica no
+`SentinelaDetector.detect()` não guarda histórico. Todo acúmulo fica no
 `Tracker`. Isso permite testar a decisão de um quadro isolado e torna
 possível compartilhar um único detector entre várias câmeras.
 
@@ -140,16 +140,16 @@ Se você importava do projeto:
 |---|---|
 | `from core.display import Renderer` | `from core.overlay import draw_detections, draw_sidebar, ...` |
 | `Renderer().render(frame, dets, zones)` | `make_canvas()` + as funções de desenho |
-| `detector.detect()` já estabilizava | `EPIDetector.detect()` + `Tracker.update()` |
+| `detector.detect()` já estabilizava | `SentinelaDetector.detect()` + `Tracker.update()` |
 
 O detector agora é sem estado. Se você dependia da estabilização embutida,
 passe as detecções pelo `Tracker`:
 
 ```python
-from core.detector import EPIDetector
+from core.detector import SentinelaDetector
 from core.tracker import Tracker, summarize
 
-detector = EPIDetector()
+detector = SentinelaDetector()
 tracker = Tracker()
 
 detections = tracker.update(detector.detect(frame))

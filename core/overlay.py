@@ -145,7 +145,10 @@ def draw_detections(img, detections, fps: float, video_width: int):
 
         head_color = YELLOW if det.has_helmet else RED
         torso_color = GREEN if det.has_vest else RED
-        box_color = GREEN if det.compliant else RED
+        box_color = (GREEN if det.compliant else
+                     NEUTRAL if det.compliance_status is None else RED)
+        glove_color = (GREEN if det.has_gloves is True else
+                       RED if det.has_gloves is False else NEUTRAL)
         scale = float(np.clip((y2 - y1) / 220.0, 0.7, 2.2))
 
         if config.SHOW_ANALYSIS_ZONES:
@@ -153,6 +156,10 @@ def draw_detections(img, detections, fps: float, video_width: int):
                 draw_dashed_box(img, det.vest_roi, torso_color)
             if det.helmet_roi:
                 draw_dashed_box(img, det.helmet_roi, head_color)
+            for roi, state in zip(det.glove_rois, det.glove_states, strict=True):
+                if roi:
+                    color = GREEN if state is True else RED if state is False else NEUTRAL
+                    draw_dashed_box(img, roi, color)
 
         if not det.has_helmet and det.helmet_roi:
             draw_missing_helmet(img, det.helmet_roi, scale)
@@ -176,6 +183,10 @@ def draw_detections(img, detections, fps: float, video_width: int):
         draw_label(img, "COLETE OK" if det.has_vest else "SEM COLETE" + suffix,
                    lx, ly, GREEN if det.has_vest else RED,
                    BLACK if det.has_vest else WHITE)
+        glove_label = ("LUVAS DETECTADAS" if det.has_gloves is True else
+                       "SEM LUVA (PROVAVEL)" if det.has_gloves is False else "LUVAS: NAO AVALIADAS")
+        draw_label(img, glove_label, lx, min(img.shape[0] - 6, ly + 21),
+                   glove_color, WHITE)
 
 
 def draw_header(img, camera_name: str, clock: str, progress: float = 0.0):
@@ -213,70 +224,60 @@ def draw_sidebar(img, counts, fps: float, pulse: float = 0.0):
     def text(value, y, color=WHITE, size=0.38, bold=False):
         cv2.putText(img, value, (x, y), FONT, size, color, 2 if bold else 1, cv2.LINE_AA)
 
-    text("EPI DETECT", 32, ACCENT, 0.58, True)
-    text("MONITORAMENTO DE SEGURANCA", 50, (95, 115, 135), 0.30)
+    text("SENTINELA", 27, ACCENT, 0.58, True)
+    text("DO TRABALHADOR", 45, ACCENT, 0.38, True)
+    text("MONITORAMENTO DE SEGURANCA", 58, (95, 115, 135), 0.30)
     cv2.line(img, (x, 62), (w - 16, 62), LINE, 1)
 
-    # numero grande a esquerda, rotulo a direita: le mais rapido que
-    # rotulo em cima e numero embaixo
-    y = 96
-    for label, value, color in (("CONFORMES", counts["ok"], GREEN),
-                                ("SEM COLETE", counts["no_vest"], RED),
-                                ("SEM CAPACETE", counts["no_helmet"], RED),
-                                ("TOTAL", counts["total"], WHITE)):
-        cv2.putText(img, str(value), (x, y), FONT, 1.05,
+    rows = (
+        ("CONFORMES", counts["ok"], GREEN),
+        ("SEM COLETE", counts["no_vest"], RED),
+        ("SEM CAPACETE", counts["no_helmet"], RED),
+        ("COM LUVAS", counts["with_gloves"], GREEN),
+        ("SEM LUVA*", counts["no_gloves"], RED),
+        ("LUVAS: ?", counts["gloves_unknown"], NEUTRAL),
+        ("TOTAL", counts["total"], WHITE),
+    )
+    y = 84
+    step = max(18, min(38, (h - 200) // len(rows)))
+    for label, value, color in rows:
+        cv2.putText(img, str(value), (x, y), FONT, min(0.85, step / 42),
                     color if value else (58, 68, 80), 2, cv2.LINE_AA)
-        cv2.putText(img, label, (x + 46, y - 6), FONT, 0.34,
+        cv2.putText(img, label, (x + 40, y - 3), FONT, 0.32,
                     (140, 158, 175), 1, cv2.LINE_AA)
-        y += 48
-
-    cv2.line(img, (x, y - 14), (w - 16, y - 14), LINE, 1)
+        y += step
 
     total = counts["total"]
     percent = int(counts["ok"] / total * 100) if total else 0
     bar_color = GREEN if percent >= 80 else YELLOW if percent >= 50 else RED
-    text("CONFORMIDADE", y + 8, (140, 158, 175), 0.34)
-    cv2.putText(img, f"{percent}%", (w - 70, y + 9), FONT, 0.50,
+    cv2.line(img, (x, y - 12), (w - 16, y - 12), LINE, 1)
+    text("CONFORMIDADE", y + 4, (140, 158, 175), 0.32)
+    cv2.putText(img, f"{percent}%", (w - 67, y + 5), FONT, 0.45,
                 bar_color, 1, cv2.LINE_AA)
-    y += 20
+    y += 15
     bar_w = width - 32
-    cv2.rectangle(img, (x, y), (x + bar_w, y + 9), (30, 38, 50), -1)
-    cv2.rectangle(img, (x, y), (x + int(bar_w * percent / 100), y + 9), bar_color, -1)
-    y += 34
-
-    cv2.line(img, (x, y - 14), (w - 16, y - 14), LINE, 1)
-    text("LEGENDA", y + 4, (110, 130, 150), 0.32)
+    cv2.rectangle(img, (x, y), (x + bar_w, y + 7), (30, 38, 50), -1)
+    cv2.rectangle(img, (x, y), (x + int(bar_w * percent / 100), y + 7), bar_color, -1)
     y += 24
-    for color, label in ((YELLOW, "capacete detectado"),
-                         (GREEN, "colete detectado"),
-                         (RED, "EPI ausente"),
-                         (NEUTRAL, "nao monitorado")):
-        cv2.line(img, (x, y - 4), (x + 20, y - 4), color, 4, cv2.LINE_AA)
-        cv2.putText(img, label, (x + 28, y), FONT, 0.33,
-                    (150, 168, 185), 1, cv2.LINE_AA)
-        y += 23
+    text("LUVAS " + ("OBRIGATORIAS" if config.REQUIRE_GLOVES else "OPCIONAIS"),
+         y, NEUTRAL, 0.30)
+    text("* ausencia provavel; ? nao avaliada", y + 16, NEUTRAL, 0.27)
+    if counts["unknown"]:
+        text(f"{counts['unknown']} conformidade pendente", y + 32, NEUTRAL, 0.30)
 
-    alert = counts["no_vest"] > 0 or counts["no_helmet"] > 0
-    footer_y = h - 74 if alert else h - 16
-    cv2.line(img, (x, footer_y - 24), (w - 16, footer_y - 24), LINE, 1)
-    cv2.circle(img, (x + 4, footer_y - 8), 3, GREEN, -1, cv2.LINE_AA)
-    cv2.putText(img, f"YOLOv8n-pose  {fps:.0f} fps", (x + 14, footer_y - 4),
-                FONT, 0.31, (105, 125, 150), 1, cv2.LINE_AA)
-
+    alert = counts["non_compliant"] > 0
+    footer_y = h - 65 if alert else h - 12
+    cv2.putText(img, f"YOLOv8n-pose  {fps:.0f} fps", (x, footer_y),
+                FONT, 0.30, (105, 125, 150), 1, cv2.LINE_AA)
     if alert:
-        ay = h - 62
+        ay = h - 53
         cv2.rectangle(img, (px + 1, ay), (w - 1, h), (28, 28, 120), -1)
         cv2.rectangle(img, (px + 1, ay), (w - 1, h),
                       (60, 60, int(190 + 60 * pulse)), 1)
-        missing = []
-        if counts["no_vest"]:
-            missing.append(f"{counts['no_vest']} sem colete")
-        if counts["no_helmet"]:
-            missing.append(f"{counts['no_helmet']} sem capacete")
-        cv2.putText(img, "ALERTA", (x, ay + 24), FONT, 0.44,
+        cv2.putText(img, "ALERTA", (x, ay + 20), FONT, 0.40,
                     (120, 120, 255), 1, cv2.LINE_AA)
-        cv2.putText(img, "  ".join(missing) or "violacao", (x, ay + 46),
-                    FONT, 0.33, (165, 165, 255), 1, cv2.LINE_AA)
+        cv2.putText(img, f"{counts['non_compliant']} pessoa(s) com EPI ausente", (x, ay + 40),
+                    FONT, 0.29, (165, 165, 255), 1, cv2.LINE_AA)
 
 
 def make_canvas(frame):

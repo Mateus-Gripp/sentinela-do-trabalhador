@@ -28,12 +28,23 @@ GET /stats
   "no_helmet": 1,
   "total": 5,
   "compliance": 80,
-  "fps": 3.2,
+  "det_fps": 3.2,
+  "stream_fps": 12,
+  "non_compliant": 1,
+  "unknown": 0,
+  "with_gloves": 0,
+  "no_gloves": 0,
+  "gloves_unknown": 5,
+  "require_gloves": false,
   "people": [
     {
       "track_id": 3,
       "has_vest": true,
       "has_helmet": false,
+      "has_gloves": null,
+      "glove_states": [null, null],
+      "glove_scores": [null, null],
+      "zones": [],
       "vest_score": 0.62,
       "helmet_score": 0.00,
       "violation_seconds": 4.2
@@ -70,7 +81,7 @@ Corpo do POST:
   "action": "add",
   "zone": {
     "name": "Área de carga",
-    "require": ["vest", "helmet"],
+    "requires": ["vest", "helmet", "gloves"],
     "points": [[0.1, 0.2], [0.6, 0.2], [0.6, 0.9], [0.1, 0.9]]
   }
 }
@@ -79,3 +90,69 @@ Corpo do POST:
 Coordenadas são normalizadas entre 0.0 e 1.0, então a zona continua
 válida se a resolução da câmera mudar. Ações aceitas: `add`, `update`,
 `delete` e `replace_all`.
+
+
+## Estados e exigência de luvas
+
+`has_gloves` é o estado estabilizado do par: `true` quando ambas foram detectadas,
+`false` quando há ausência provável em pelo menos uma mão, e `null` quando não há
+informação suficiente. `glove_states` e `glove_scores` são leituras instantâneas,
+na ordem esquerda/direita anatômicas. A pontuação é cobertura de cor, não uma
+probabilidade de acerto. Uma região visível inconclusiva pode ter pontuação numérica
+e estado `null`; uma região indisponível tem ambos `null`.
+
+`non_compliant` conta ausências entre os EPIs exigidos globalmente. `unknown`
+conta pessoas sem ausência conhecida, mas cuja conformidade não pôde ser confirmada.
+Portanto `ok + non_compliant + unknown = total`. Os contadores de luvas são
+independentes da exigência: `with_gloves + no_gloves + gloves_unknown = total`.
+
+Se `REQUIRE_GLOVES` for falso, somente colete e capacete determinam a conformidade
+geral. Nas zonas com `requires: ["gloves"]`, o campo `people[].zones` registra
+`missing: ["LUVAS"]` para ausência provável ou `unknown: ["LUVAS"]` para avaliação
+pendente. Uma zona sem ausência nem pendência não aparece nessa lista.
+
+## Configuração de luvas
+
+`GET /api/settings` inclui `GLOVE_THRESH`, `GLOVE_HSV` e `REQUIRE_GLOVES`.
+`POST /api/settings` aceita as mesmas chaves e persiste em `settings_local.json`.
+
+```json
+{
+  "REQUIRE_GLOVES": true,
+  "GLOVE_THRESH": 0.35,
+  "GLOVE_HSV": [[[90, 80, 50], [135, 255, 255]]]
+}
+```
+
+Valores inválidos para essas chaves retornam HTTP 400. Luvas são um protótipo por
+cor, sem validação de precisão em campo. Consulte `COMO_RODAR.md` para limitações.
+
+## Modo de reprodução
+
+`GET /api/playback` retorna `{"mode": "realtime"}` ou `{"mode": "analysis"}`.
+Para trocar sem reiniciar, envie `POST /api/playback` com esse mesmo formato.
+
+`realtime` é o padrão: o arquivo acompanha seu relógio, pulando quadros em caso de
+atraso. As poses são acompanhadas por fluxo óptico entre análises, sem alterar os
+vereditos de EPI. Desenhos sem acompanhamento confiável são ocultados.
+`analysis` aguarda a análise de cada quadro, podendo reproduzir mais devagar.
+`GET /stats` inclui `playback_mode` e `video_time` (posição do arquivo em segundos).
+
+## Processamento local ou GPU do Kaggle
+
+`GET /api/inference` retorna o provedor ativo (`local` ou `kaggle`), a URL e
+`token_configured`, sem retornar a credencial. `connected` indica que um detector
+foi preparado; use o teste abaixo para confirmar a conexão remota naquele momento.
+
+`POST /api/inference/test` recebe `{"url": "https://…", "token": "…"}` e verifica
+a autenticação e o dispositivo CUDA sem ativar o provedor nem enviar vídeo.
+`POST /api/inference` recebe os mesmos campos mais `"provider": "kaggle"` para
+ativar e persistir a configuração sem reiniciar. Com `{"provider": "local"}`,
+volta ao detector deste computador. Falhas no teste preservam o provedor atual.
+
+`GET /api/kaggle/notebook` baixa o notebook e `GET /api/kaggle/bundle` gera e baixa
+o ZIP com o código atual. O serviço remoto usa `GET /health` e `POST /detect`,
+ambos com `Authorization: Bearer <token-do-notebook>`. Detecções retornam no
+sistema de coordenadas do JPEG enviado. Zonas e tracker são locais.
+
+Veja [o guia do Kaggle](../integrations/kaggle/README.md) para iniciar o serviço.

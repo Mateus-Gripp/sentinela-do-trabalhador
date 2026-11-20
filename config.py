@@ -1,5 +1,5 @@
 """
-Configuracao central do EPI Detect.
+Configuracao central do Sentinela do Trabalhador.
 
 Todos os limites aqui foram calibrados em video real, nao escolhidos por
 intuicao. Os comentarios registram a medicao que justifica cada valor,
@@ -26,6 +26,8 @@ SOURCE = 0
 FRAME_WIDTH = 640
 FRAME_HEIGHT = 480
 TARGET_FPS = 30
+# Limita o maior lado antes da análise e transmissão, preservando a proporção.
+PROCESS_MAX_DIM = 1280
 
 # ── modelo ────────────────────────────────────────────────────────────────────
 # yolov8n-pose e o menor da familia. Baixa sozinho na primeira execucao.
@@ -66,6 +68,15 @@ VEST_THRESH = 0.09
 # 0.00 depois de excluir pele e cabelo. O corte em 0.24 separa com folga.
 HELMET_THRESH = 0.24
 
+# Prototipo de luvas azuis: limites iniciais, ainda sem calibracao em video real.
+# A pose apenas estima a mao; nao identifica o equipamento diretamente.
+GLOVE_HSV = [[[90, 80, 50], [135, 255, 255]]]
+GLOVE_THRESH = 0.35
+GLOVE_BARE_SKIN_THRESH = 0.45
+GLOVE_KEYPOINT_CONF = 0.50
+GLOVE_MIN_RADIUS = 6  # pixels nativos; ampliar uma mao pequena nao cria detalhe
+REQUIRE_GLOVES = False  # zonas podem exigir luvas independentemente deste valor
+
 # ── estabilizacao temporal ────────────────────────────────────────────────────
 # Voto de maioria numa janela de frames evita que o rotulo pisque quando a
 # pessoa cruza sombra ou vira de lado.
@@ -76,7 +87,7 @@ TRACK_IOU = 0.20
 TRACK_MAX_MISSING = 18  # frames de tolerancia antes de esquecer a pessoa
 
 # ── interface ─────────────────────────────────────────────────────────────────
-SYSTEM_TITLE = "SISTEMA DE DETECCAO DE EPI"
+SYSTEM_TITLE = "SENTINELA DO TRABALHADOR"
 SIDEBAR_WIDTH = 235
 
 # Caixas tracejadas mostrando onde a IA mede cada EPI. Bom para demonstrar
@@ -96,16 +107,30 @@ USE_OPENVINO = os.getenv("EPI_USE_OPENVINO", "0") == "1"
 TORCH_THREADS = int(os.getenv("EPI_TORCH_THREADS", "0")) or None
 
 
+# GPU remota: a URL e o token vêm do notebook, não da API de conta do Kaggle.
+INFERENCE_PROVIDER = os.getenv("EPI_INFERENCE_PROVIDER", "local")
+KAGGLE_REMOTE_URL = os.getenv("EPI_KAGGLE_REMOTE_URL", "")
+KAGGLE_REMOTE_TOKEN = os.getenv("EPI_KAGGLE_REMOTE_TOKEN", "")
+REMOTE_TIMEOUT = 10.0
+# Análises simultâneas com a GPU remota. A latência do túnel (~250 ms) domina o
+# tempo; com 4 pedidos em voo a T4 passou de ~2 para ~11 análises/s em teste.
+REMOTE_PARALLEL = int(os.getenv("EPI_REMOTE_PARALLEL", "4"))
+
+
 # ── sobrescrita local ─────────────────────────────────────────────────────────
 _OVERRIDABLE = {
-    "SOURCE", "FRAME_WIDTH", "FRAME_HEIGHT", "TARGET_FPS",
+    "SOURCE", "FRAME_WIDTH", "FRAME_HEIGHT", "TARGET_FPS", "PROCESS_MAX_DIM",
     "INPUT_SIZE", "INPUT_SIZE_NEAR", "NEAR_SCENE_RATIO",
     "CONF_THRESH", "MAX_ASPECT", "MIN_KEYPOINTS", "KEYPOINT_MIN_CONF",
     "VEST_THRESH", "HELMET_THRESH",
+    "GLOVE_HSV", "GLOVE_THRESH", "GLOVE_BARE_SKIN_THRESH",
+    "GLOVE_KEYPOINT_CONF", "GLOVE_MIN_RADIUS", "REQUIRE_GLOVES",
     "STABILIZE_WINDOW", "STABILIZE_RATIO", "TRACK_IOU", "TRACK_MAX_MISSING",
     "SYSTEM_TITLE", "SIDEBAR_WIDTH", "SHOW_ANALYSIS_ZONES",
     "HOST", "PORT", "STREAM_FPS", "JPEG_QUALITY",
     "USE_OPENVINO", "TORCH_THREADS", "MODEL_PATH",
+    "INFERENCE_PROVIDER", "KAGGLE_REMOTE_URL", "KAGGLE_REMOTE_TOKEN", "REMOTE_TIMEOUT",
+    "REMOTE_PARALLEL",
 }
 
 LOCAL_SETTINGS = ROOT / "settings_local.json"

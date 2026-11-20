@@ -22,7 +22,7 @@ from datetime import datetime
 import cv2
 
 import config
-from core.detector import EPIDetector
+from core.detector import SentinelaDetector
 from core.overlay import draw_detections, draw_header, draw_live_badge, draw_sidebar, make_canvas
 from core.tracker import Tracker, summarize
 
@@ -69,10 +69,10 @@ def main() -> int:
         cap.set(cv2.CAP_PROP_FPS, config.TARGET_FPS)
 
     print("Carregando modelo (a primeira execucao baixa os pesos)...")
-    detector = EPIDetector(imgsz=args.imgsz)
+    detector = SentinelaDetector(imgsz=args.imgsz)
     tracker = Tracker()
 
-    window = "EPI Detect  |  Q para sair"
+    window = "Sentinela do Trabalhador  |  Q para sair"
     cv2.namedWindow(window, cv2.WINDOW_NORMAL)
 
     fps_estimate = 0.0

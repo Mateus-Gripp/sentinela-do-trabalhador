@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 > nul 2>&1
-title EPI Detect
+title Sentinela do Trabalhador
 setlocal enabledelayedexpansion
 
 rem ---------------------------------------------------------------------------
@@ -68,7 +68,7 @@ cls
 color 0A
 echo.
 echo   ===============================================
-echo                    EPI DETECT
+echo                    SENTINELA DO TRABALHADOR
 echo      Deteccao de colete refletivo e capacete
 echo   ===============================================
 echo.

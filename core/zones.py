@@ -39,11 +39,12 @@ def next_color(zones: list) -> list:
 
 def person_zone_violations(detection, zones: list, frame_w: int, frame_h: int) -> list:
     """
-    Retorna zonas onde esta pessoa está presente e está faltando algum EPI requerido.
+    Retorna zonas com EPI ausente ou avaliação de luvas pendente.
     Usa o ponto médio dos pés (bottom-center da bounding box) como posição da pessoa.
     """
-    cx = (detection.x1 + detection.x2) // 2
-    cy = detection.y2  # pés
+    x1, _, x2, y2 = detection.box
+    cx = (x1 + x2) // 2
+    cy = y2  # pés
 
     violations = []
     for zone in zones:
@@ -57,13 +58,19 @@ def person_zone_violations(detection, zones: list, frame_w: int, frame_h: int) -
             continue
         if cv2.pointPolygonTest(pts, (float(cx), float(cy)), False) >= 0:
             missing = []
+            unknown = []
             requires = zone.get("requires", [])
             if "vest" in requires and not detection.has_vest:
                 missing.append("COLETE")
             if "helmet" in requires and not getattr(detection, "has_helmet", False):
                 missing.append("CAPACETE")
-            if missing:
-                violations.append({**zone, "missing": missing})
+            if "gloves" in requires:
+                if detection.has_gloves is False:
+                    missing.append("LUVAS")
+                elif detection.has_gloves is None:
+                    unknown.append("LUVAS")
+            if missing or unknown:
+                violations.append({**zone, "missing": missing, "unknown": unknown})
     return violations
 
 
@@ -115,6 +122,8 @@ def draw_zones(img: np.ndarray, zones: list) -> None:
             req_icons.append("COLETE")
         if "helmet" in requires:
             req_icons.append("CAPACETE")
+        if "gloves" in requires:
+            req_icons.append("LUVAS")
 
         font = cv2.FONT_HERSHEY_DUPLEX
         label_lines = [name] + ([" + ".join(req_icons)] if req_icons else [])
