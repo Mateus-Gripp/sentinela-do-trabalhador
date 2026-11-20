@@ -108,6 +108,16 @@ permitindo identificar a violação diretamente na imagem.
 | **Fontes de vídeo** | Webcam, arquivo local ou câmera IP (RTSP) |
 | **Interface web** | Servidor Flask opcional, com zonas de risco desenháveis |
 
+### Painel de monitoramento
+
+![Interface web com indicadores de EPI e vídeo de monitoramento](docs/images/painel-monitoramento.png)
+
+O painel reúne pessoas monitoradas, conformidade, alertas, desempenho e avaliação
+experimental de luvas. Os controles de vídeo, configurações e zonas usam ícones
+com rótulos, e o layout se adapta ao computador e ao celular.
+
+Consulte as [dez referências de design e as decisões de implementação](docs/design.md).
+
 ---
 
 ## Instalação
