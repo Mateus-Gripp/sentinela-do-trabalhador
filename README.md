@@ -8,7 +8,7 @@ usando estimativa de pose para saber **onde** cada equipamento deveria estar.
 [![License](https://img.shields.io/badge/License-AGPL--3.0-blue)](LICENSE)
 [![CI](https://img.shields.io/badge/tests-15%20passing-brightgreen)](.github/workflows/ci.yml)
 
-![Detecção de EPI na cabine da empilhadeira](docs/images/demo-cabine.gif)
+![Corredor de armazém com trabalhadores usando capacetes e colete](docs/images/capa-corredor-armazem.gif)
 
 Roda em **CPU comum**, sem placa de vídeo dedicada. Funciona com webcam,
 arquivo de vídeo ou câmera IP via RTSP.
