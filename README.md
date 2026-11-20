@@ -92,12 +92,9 @@ nenhum equipamento — é a violação **parcial**. Alguém de colete que subiu
 na empilhadeira sem capacete. Um contador único de "conformes" esconde
 esse caso; aqui ele aparece.
 
-![Violação parcial: colete detectado, capacete ausente](docs/images/detail-violacao-parcial.png)
-
-No quadro acima o operador está de colete (tronco verde) e sem capacete
-(cabeça vermelha, arco tracejado marcando o equipamento ausente). O
-esqueleto é colorido **por zona de equipamento**, não por pessoa, então dá
-para ler o diagnóstico sem ler texto nenhum.
+O esqueleto é colorido **por zona de equipamento**, não por pessoa.
+Quando um equipamento está ausente, a região correspondente fica vermelha,
+permitindo identificar a violação diretamente na imagem.
 
 ### Recursos
 
@@ -485,19 +482,15 @@ sentinela-do-trabalhador/
 
 ### Demonstrações
 
-Os vídeos em `demo/` mostram o sistema em duas situações:
+O vídeo de demonstração é o clipe do corredor do armazém escolhido para a capa:
 
 | Arquivo | Cena |
 |---|---|
-| `armazem_cftv.mp4` | CFTV de galpão, cinco pessoas, uma sem capacete |
-| `cabine_empilhadeira.mp4` | Câmera de cabine, operador de colete e sem capacete |
-| `sentinela_do_trabalhador_demo.mp4` | Os dois em sequência |
+| [`corredor_armazem.mp4`](demo/corredor_armazem.mp4) | Duas pessoas caminhando pelo corredor de um armazém |
 
-![Painel de monitoramento em galpão logístico](docs/images/demo-armazem.gif)
-
-> As pessoas nesses vídeos são **sintéticas**, geradas por IA. Nenhuma
-> pessoa real foi filmada, o que evita qualquer questão de direito de
-> imagem ou proteção de dados nas demonstrações.
+A [capa animada](docs/images/capa-corredor-armazem.gif) usa um trecho desse vídeo.
+O MP4 é o vídeo de entrada, sem as anotações do detector. Para executá-lo com a
+análise de EPI, use `./iniciar.sh demo`.
 
 ---
 

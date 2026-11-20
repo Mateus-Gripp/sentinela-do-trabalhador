@@ -9,7 +9,7 @@ fi
 modo="${1:-demo}"
 if [[ $# -gt 0 ]]; then shift; fi
 case "$modo" in
-  demo) exec "$python_epi" server.py --host 127.0.0.1 --source demo/armazem_cftv.mp4 "$@" ;;
+  demo) exec "$python_epi" server.py --host 127.0.0.1 --source demo/corredor_armazem.mp4 "$@" ;;
   web) exec "$python_epi" server.py --host 127.0.0.1 "$@" ;;
   webcam) exec "$python_epi" detect.py "$@" ;;
   render) exec "$python_epi" render.py "$@" ;;

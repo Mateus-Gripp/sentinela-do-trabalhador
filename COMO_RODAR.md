@@ -60,7 +60,7 @@ Q/Esc encerra, Espaço pausa e Z alterna as regiões de análise.
 
 ```bash
 mkdir -p output
-./iniciar.sh render demo/armazem_cftv.mp4 output/armazem_epi.mp4
+./iniciar.sh render demo/corredor_armazem.mp4 output/corredor_armazem_epi.mp4
 ```
 
 ## Instalar em outra máquina
