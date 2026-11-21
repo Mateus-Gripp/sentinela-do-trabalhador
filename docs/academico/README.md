@@ -6,15 +6,12 @@ leitura ou impressão. Os PDFs na mesma pasta são exportações dessas fontes.
 `output/` contém cópias geradas e continua ignorado pelo Git.
 
 Para a atividade **Submissão de relatório com programas fontes**, envie
-[relatorio.pdf](relatorio.pdf): descrição, resultados e discussão, com os programas
-fontes referenciados no Apêndice B e na referência [10] pelo repositório, na tag
-`entrega-eel7815` (https://github.com/Mateus-Gripp/sentinela-do-trabalhador/tree/entrega-eel7815). O repositório precisa estar
-acessível ao professor (público ou com acesso concedido) e a tag precisa estar no
-GitHub. O prazo informado na atividade é **04/12/2026 às 23:57 (America/Sao_Paulo)**.
+[relatorio-com-fontes.pdf](relatorio-com-fontes.pdf): descrição, resultados,
+discussão e, no Apêndice C, o código do núcleo do processamento. Os demais
+programas ficam no repositório (privado), relacionados no Apêndice B. O prazo
+informado na atividade é **04/12/2026 às 23:57 (America/Sao_Paulo)**.
 
-Reserva: se o professor exigir o código dentro do PDF, use
-[relatorio-com-fontes.pdf](relatorio-com-fontes.pdf), que acrescenta o código do
-núcleo do processamento como Apêndice C.
+O [relatorio.pdf](relatorio.pdf) é a versão compacta, sem o Apêndice C.
 
 O [plano de ensino](../../EEL7815_Disciplina_2026.2%20_Adap.pdf) enquadra o trabalho
 no tema 3, de monitoramento de áreas. A conexão técnica está na aquisição,

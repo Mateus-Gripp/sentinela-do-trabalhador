@@ -33,6 +33,17 @@ FIXED_SOURCES = (
     )),
 )
 PATTERN_SOURCES = ()
+REPOSITORY = "https://github.com/Mateus-Gripp/sentinela-do-trabalhador"
+# Na versão com fontes, a Introdução aponta para o Apêndice C deste PDF.
+INTRO_REPOSITORY = (
+    "O código-fonte completo está disponível no repositório do projeto [10], na versão "
+    "marcada para esta entrega (<code>entrega-eel7815</code>); o Apêndice B relaciona os "
+    "arquivos com seus endereços.")
+INTRO_APPENDIX = (
+    "O Apêndice C transcreve o código do núcleo do processamento de imagens "
+    "(<code>config.py</code> e módulos de <code>core/</code>); os demais programas, como "
+    "interface web, servidor, GPU remota, avaliação e testes, estão no repositório do "
+    "projeto [10], relacionados no Apêndice B.")
 
 
 @dataclass(frozen=True)
@@ -166,6 +177,12 @@ def build_document(report, sources, metadata):
                         '<title>Relatório com programas fontes – Sentinela do Trabalhador</title>')
     for source in sources:
         text = text.replace(f'href="../../{source.path}"', f'href="#{source.anchor}"')
+        # Links do relatório para o GitHub também levam à listagem deste PDF.
+        text = re.sub(rf'href="{re.escape(REPOSITORY)}/blob/[^/"]+/{re.escape(source.path)}"',
+                      f'href="#{source.anchor}"', text)
+    if INTRO_REPOSITORY not in text:
+        raise ValueError("Frase da Introdução sobre o repositório não encontrada no relatório.")
+    text = text.replace(INTRO_REPOSITORY, INTRO_APPENDIX, 1)
     # Arquivos fora do apêndice não existem no PDF: o link vira texto simples.
     text = re.sub(r'<a href="\.\./\.\./[^"]*">(.*?)</a>', r'\1', text, flags=re.S)
     introduction = (

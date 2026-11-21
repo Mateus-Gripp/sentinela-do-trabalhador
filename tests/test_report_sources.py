@@ -64,3 +64,27 @@ def test_document_without_placeholder_is_unchanged():
     from apresentacao.exportar_pdf import with_toc
 
     assert with_toc("<h2>1. Sem sumário</h2>") == "<h2>1. Sem sumário</h2>"
+
+
+def test_submission_points_intro_and_github_links_to_appendix():
+    import pytest
+
+    from apresentacao.gerar_relatorio_fontes import (
+        INTRO_APPENDIX,
+        INTRO_REPOSITORY,
+        REPOSITORY,
+        build_document,
+    )
+
+    source = Source('core/detector.py', 'Núcleo', b'x = 1\n')
+    metadata = {"git_head": "abc", "snapshot_sha256": "0" * 64, "generated_at": "agora",
+                "tracked_worktree_modified": False, "environment_at_export": {}}
+    report = (f'<html><head></head><body><p>{INTRO_REPOSITORY}</p>'
+              f'<a href="{REPOSITORY}/blob/entrega-eel7815/core/detector.py">d</a>'
+              f'<a href="{REPOSITORY}/blob/entrega-eel7815/server.py">s</a></body></html>')
+    document = build_document(report.encode(), [source], metadata)
+    assert INTRO_APPENDIX in document and INTRO_REPOSITORY not in document
+    assert f'href="#{source.anchor}"' in document
+    assert f'{REPOSITORY}/blob/entrega-eel7815/server.py' in document
+    with pytest.raises(ValueError):
+        build_document(b'<html><head></head><body></body></html>', [source], metadata)

@@ -45,9 +45,7 @@ Os resultados dos slides foram preservados como históricos. A reexecução do m
 protocolo com o código corrigido (`python3 -m evaluation.rerun`) reproduziu esses
 números; veja `evaluation/README.md` para avaliações com outros vídeos.
 
-O arquivo enviado na atividade é `docs/academico/relatorio.pdf`, que referencia o
-código pelo repositório (tag `entrega-eel7815`). Como reserva, caso o professor
-exija o código dentro do PDF, gere a versão com fontes:
+O arquivo enviado na atividade é a versão com o código do núcleo no Apêndice C:
 
 ```bash
 python3 apresentacao/gerar_relatorio_fontes.py --browser /caminho/chromium
@@ -61,4 +59,4 @@ contêineres que exigem essa opção do navegador. Interface, servidor, GPU remo
 avaliação e testes ficam só no repositório, para manter o PDF curto. Configurações locais e credenciais não são incorporadas.
 Os vídeos, pesos e dados históricos completos são entradas externas descritas no
 documento. O comando também copia somente o PDF final para `output/submissao/`.
-Essa versão é só reserva; o envio padrão é o `relatorio.pdf`.
+Na atividade, envie apenas esse PDF, até 04/12/2026 às 23:57, depois de conferi-lo.
