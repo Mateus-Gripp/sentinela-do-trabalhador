@@ -13,7 +13,7 @@ GitHub, na tag `entrega-eel7815`, referenciada no Apêndice B e na referência [
 - [x] **Matrícula.** 23150245 preenchida na proposta e no relatório.
 - [x] **Fonte e licença dos vídeos.** Pexels, vídeos nº 10817415 (galpão) e 8965526
       (obra), licença do site. Evidência em `docs/academico/procedencia-videos.md`.
-- [ ] **Regenerar os documentos** depois de preencher os campos acima
+- [x] **Regenerar os documentos** depois de preencher os campos acima
       (comandos em `apresentacao/README.md`; o PDF com fontes por último).
 - [ ] **Deixar o código acessível ao professor:** tornar o repositório público (ou
       convidá-lo como colaborador) e enviar a tag `entrega-eel7815` ao GitHub. Testar o link
