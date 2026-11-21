@@ -7,8 +7,8 @@ leitura ou impressão. Os PDFs na mesma pasta são exportações dessas fontes.
 
 Para a atividade **Submissão de relatório com programas fontes**, use
 [relatorio-com-fontes.pdf](relatorio-com-fontes.pdf): ele reúne a descrição
-detalhada, os resultados, a discussão e as listagens dos programas fontes
-incorporadas como texto no Apêndice C. O prazo informado na atividade é
+detalhada, os resultados, a discussão e as listagens dos programas fontes do
+núcleo do processamento, incorporadas como texto no Apêndice C. O prazo informado na atividade é
 **04/12/2026 às 23:57 (America/Sao_Paulo)**. A atividade aceita somente PDF ou
 notebook; envie o PDF único, sem ZIP, código, imagens ou outros arquivos separados.
 Figuras que integram o relatório permanecem dentro do PDF.

@@ -46,11 +46,12 @@ Para a atividade de relatório com programas fontes, gere o documento de submiss
 python3 apresentacao/gerar_relatorio_fontes.py --browser /caminho/chromium
 ```
 
-Esse comando incorpora o relatório e os fontes textuais atuais em
+Esse comando incorpora o relatório e os fontes do núcleo do processamento
+(`config.py` e módulos de `core/`) em
 `docs/academico/relatorio-com-fontes.pdf`, com índice, linhas numeradas e hashes.
 A opção `--html-only` prepara apenas a fonte de impressão; `--no-sandbox` atende
-contêineres que exigem essa opção do navegador. O notebook aparece como células,
-sem saídas de execução. Configurações locais e credenciais não são incorporadas.
+contêineres que exigem essa opção do navegador. Interface, servidor, GPU remota,
+avaliação e testes ficam só no repositório, para manter o PDF curto. Configurações locais e credenciais não são incorporadas.
 Os vídeos, pesos e dados históricos completos são entradas externas descritas no
 documento. O comando também copia somente o PDF final para `output/submissao/`.
 Na atividade, envie apenas esse PDF, até 04/12/2026 às 23:57, depois de conferi-lo.

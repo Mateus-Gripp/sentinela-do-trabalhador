@@ -24,35 +24,15 @@ ACADEMIC = ROOT / "docs/academico"
 STEM = "relatorio-com-fontes"
 
 # Lista explícita: a submissão nunca percorre configurações locais ou credenciais.
+# Só o núcleo do processamento de imagens entra no PDF, para manter o relatório
+# curto; interface, servidor, GPU remota, avaliação e testes ficam no repositório.
 FIXED_SOURCES = (
-    ("Aplicação e configuração", (
-        "server.py", "detect.py", "render.py", "config.py", "auto_config.py",
-        "iniciar.sh", "iniciar.bat", "pyproject.toml", "requirements.txt",
-        "requirements-dev.txt",
+    ("Núcleo do processamento", (
+        "config.py", "core/detector.py", "core/tracker.py", "core/zones.py",
+        "core/motion.py", "core/playback.py", "core/capture.py",
     )),
-    ("Interface e recursos vetoriais", (
-        "templates/index.html", "templates/_icons.html", "static/dashboard.js",
-        "static/monitoring-state.js", "static/dashboard.css", "static/brand-mark.svg",
-        "static/icons/sprite.svg",
-    )),
-    ("Avaliação", (
-        "evaluation/__init__.py", "evaluation/evaluate.py", "evaluation/annotation.py",
-        "evaluation/remote_timing.py", "evaluation/rerun.py", "evaluation/config.json",
-        "evaluation/results/historical/manifest.json",
-    )),
-    ("Geração deste documento", (
-        "apresentacao/gerar_relatorio_fontes.py", "apresentacao/exportar_pdf.py",
-    )),
-    ("Licenças e avisos", ("NOTICE", "LICENSE", "static/icons/LICENSE")),
 )
-PATTERN_SOURCES = (
-    ("Núcleo de visão e acompanhamento", "core/*.py"),
-    ("Integração com GPU", "integrations/*.py"),
-    ("Integração com GPU", "integrations/kaggle/*.py"),
-    ("Integração com GPU", "integrations/kaggle/*.ipynb"),
-    ("Testes automatizados", "tests/*.py"),
-    ("Testes automatizados", "tests/*.cjs"),
-)
+PATTERN_SOURCES = ()
 
 
 @dataclass(frozen=True)
@@ -92,12 +72,6 @@ def collect_sources(root=ROOT):
         if not path.is_file() or path.is_symlink():
             raise ValueError(f"Fonte esperada ausente ou não regular: {name}")
         sources.append(Source(name, group, path.read_bytes()))
-    order = {group: index for index, group in enumerate((
-        "Aplicação e configuração", "Núcleo de visão e acompanhamento",
-        "Interface e recursos vetoriais", "Integração com GPU", "Avaliação",
-        "Testes automatizados", "Geração deste documento", "Licenças e avisos",
-    ))}
-    sources.sort(key=lambda item: order[item.group])
     return sources
 
 
@@ -193,12 +167,18 @@ def build_document(report, sources, metadata):
                         '<title>Relatório com programas fontes – Sentinela do Trabalhador</title>')
     for source in sources:
         text = text.replace(f'href="../../{source.path}"', f'href="#{source.anchor}"')
+    # Arquivos fora do apêndice não existem no PDF: o link vira texto simples.
+    text = re.sub(r'<a href="\.\./\.\./[^"]*">(.*?)</a>', r'\1', text, flags=re.S)
     introduction = (
-        '<h2 class="newpage" id="programas-fontes">Apêndice C – Programas fontes completos</h2>'
-        '<p>Esta versão incorpora os programas próprios da aplicação, interface, integração com GPU, '
-        'avaliação e testes como texto selecionável. A numeração é local a cada arquivo. '
-        'As células do notebook são apresentadas sem suas saídas. Os pesos do modelo são '
-        'componentes externos, descritos no relatório.</p>'
+        '<h2 class="newpage" id="programas-fontes">Apêndice C – Programas fontes do núcleo</h2>'
+        '<p>Este apêndice transcreve, como texto selecionável, os programas do núcleo do '
+        'processamento: parâmetros (<code>config.py</code>), detecção de pessoas, regiões guiadas '
+        'por pose, segmentação HSV e decisão por EPI (<code>core/detector.py</code>), rastreamento, '
+        'votação temporal e duração (<code>core/tracker.py</code>), zonas, fluxo óptico, linha do '
+        'tempo e captura. A numeração é local a cada arquivo. Os demais programas (interface web, '
+        'servidor, desenho dos rótulos, GPU remota, avaliação e testes automatizados) estão no '
+        'repositório do projeto, mapeados no Apêndice B. Os pesos do modelo são componentes '
+        'externos, descritos no relatório.</p>'
         '<p>Os vídeos de entrada e os JSON com todas as observações históricas não fazem parte das '
         'listagens. O manifesto desses dados está incorporado, e as tabelas e limitações estão no '
         'corpo do relatório. A recontagem histórica e o respectivo teste exigem os registros '

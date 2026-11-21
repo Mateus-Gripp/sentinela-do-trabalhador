@@ -35,7 +35,8 @@ def test_notebook_exports_cells_without_execution_outputs_or_metadata():
 
 def test_collection_never_reads_local_settings_or_output_files():
     paths = {source.path for source in collect_sources()}
-    assert 'core/detector.py' in paths and 'static/dashboard.js' in paths
-    assert 'tests/test_report_sources.py' in paths
+    # Só o núcleo do processamento entra no PDF de submissão.
+    assert {'config.py', 'core/detector.py', 'core/tracker.py'} <= paths
+    assert not any(path.startswith(('tests/', 'static/', 'templates/')) for path in paths)
     assert all(not path.startswith(('output/', '.venv/', '.git/', '.aws/')) for path in paths)
     assert not {'settings_local.json', 'zones.json', '.env', 'kaggle.json'} & paths

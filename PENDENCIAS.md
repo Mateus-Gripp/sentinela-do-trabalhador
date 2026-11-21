@@ -16,7 +16,7 @@ sem ZIP, código ou imagens separados).
 - [ ] **Regenerar os documentos** depois de preencher os campos acima
       (comandos em `apresentacao/README.md`; o PDF com fontes por último).
 - [ ] **Revisar o PDF final:** capa, campos destacados em amarelo não devem restar,
-      figuras legíveis, Apêndice C com as listagens.
+      figuras legíveis, Apêndice C com o código do núcleo.
 - [ ] **Enviar só o PDF** `relatorio-com-fontes.pdf` na atividade, até 04/12 às 23:57.
 
 ## Apresentação (03/12 a 10/12, data a combinar com a turma)
