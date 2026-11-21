@@ -5,8 +5,8 @@ Itens marcados como **obrigatórios** bloqueiam a entrega; os **opcionais** refo
 o trabalho, e o relatório já declara essas limitações enquanto não forem feitos.
 
 Prazo da atividade: **04/12/2026 às 23:57 (America/Sao_Paulo)**, somente PDF ou
-notebook. Arquivo a enviar: `docs/academico/relatorio-com-fontes.pdf` (um único PDF,
-sem ZIP, código ou imagens separados).
+notebook. Arquivo a enviar: `docs/academico/relatorio.pdf` (um único PDF). O código fica no
+GitHub, na tag `entrega-eel7815`, referenciada no Apêndice B e na referência [10].
 
 ## Obrigatório antes da submissão
 
@@ -15,9 +15,12 @@ sem ZIP, código ou imagens separados).
       (obra), licença do site. Evidência em `docs/academico/procedencia-videos.md`.
 - [ ] **Regenerar os documentos** depois de preencher os campos acima
       (comandos em `apresentacao/README.md`; o PDF com fontes por último).
-- [ ] **Revisar o PDF final:** capa, campos destacados em amarelo não devem restar,
-      figuras legíveis, Apêndice C com o código do núcleo.
-- [ ] **Enviar só o PDF** `relatorio-com-fontes.pdf` na atividade, até 04/12 às 23:57.
+- [ ] **Deixar o código acessível ao professor:** tornar o repositório público (ou
+      convidá-lo como colaborador) e enviar a tag `entrega-eel7815` ao GitHub. Testar o link
+      https://github.com/Mateus-Gripp/sentinela-do-trabalhador/tree/entrega-eel7815 numa janela anônima.
+- [ ] **Revisar o PDF final:** capa, sumário, figuras legíveis e o link do Apêndice B.
+- [ ] **Enviar só o PDF** `relatorio.pdf` na atividade, até 04/12 às 23:57.
+      Reserva, se o professor exigir o código no PDF: `relatorio-com-fontes.pdf`.
 
 ## Apresentação (03/12 a 10/12, data a combinar com a turma)
 

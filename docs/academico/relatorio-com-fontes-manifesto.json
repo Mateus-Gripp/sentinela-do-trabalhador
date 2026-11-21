@@ -1,12 +1,12 @@
 {
   "kind": "academic_report_with_source_listings",
-  "snapshot_sha256": "e9397ef97b9e6da2aea80ed3a46c873c0cc3fac63812787b0c1c68ec20804f5e",
-  "generated_at": "2026-11-21T15:22:39.888699-03:00",
+  "snapshot_sha256": "078a044c2e30c9760d3cbf34ecf4d8ace31d5d1a325c69c55729dc05ac5daa1b",
+  "generated_at": "2026-11-21T15:28:00.146640-03:00",
   "submission_deadline": "2026-12-04T23:57:00-03:00",
-  "git_head": "f2271c41354751050e4297329eddccbd91193512",
+  "git_head": "6d8bf6a72c6e07df438d387982b6fac31e53ef8c",
   "tracked_worktree_modified": true,
   "report_source": "docs/academico/relatorio.html",
-  "report_sha256": "5af69633c41fd93f38a86bf62e09938b359898f3ca461934917a772dc366f237",
+  "report_sha256": "4b2210204962c312da36f968bb321529407e61d14bafb4a7f21de7cc06ef957c",
   "sources": [
     {
       "path": "config.py",
