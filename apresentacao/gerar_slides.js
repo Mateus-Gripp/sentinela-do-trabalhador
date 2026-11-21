@@ -127,7 +127,7 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
     (PLANO_B
       ? "Versão plano B: nenhum quadro dos vídeos de avaliação; os números são os mesmos da versão principal."
       : "Captura histórica: não citar o '3s' do rótulo, calculado pelo contador antigo e anexado ao EPI. A revisão atual usa timestamps e mostra a duração da pessoa num rótulo separado. " +
-        "Imagem: recorte sem rodapé e painel com taxas de outra execução. Licença do vídeo a confirmar; sem confirmação, usar a versão PLANO_B."));
+        "Imagem: recorte sem rodapé e painel com taxas de outra execução. Vídeo do Pexels (nº 10817415), licença do site; ver docs/academico/procedencia-videos.md."));
 }
 
 // ── Slide 2 · Como funciona (fontes em evidencias.md) ────────────────────────
@@ -279,8 +279,8 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
     "Nota: obra a 768 px, extras em 3 trilhas (análises 99; 114–122; 142–151). O voto também criou 1 alerta (análise 151) e removeu 1 (obra 1280). " +
     "A revisão documental corrigiu a divergência do galpão: dois alertas falsos a 1280 px. " +
     (PLANO_B
-      ? "Versão plano B: o esquema é ilustrativo; a foto real do braço da escavadeira não é usada até a licença do vídeo ser confirmada (fontes em evidencias.md). "
-      : "Rostos pixelados na cópia apresentacao/img; o detalhe ampliado vem da mesma cópia; licença do vídeo a confirmar (fontes em evidencias.md). ") +
+      ? "Versão plano B: o esquema é ilustrativo; a foto real do braço da escavadeira não é usada nesta variante (fontes em evidencias.md). "
+      : "Rostos pixelados na cópia apresentacao/img; o detalhe ampliado vem da mesma cópia; vídeo do Pexels (nº 8965526), licença do site (fontes em evidencias.md). ") +
     "Fontes: apresentacao/evidencias.md e evaluation/README.md.");
 }
 

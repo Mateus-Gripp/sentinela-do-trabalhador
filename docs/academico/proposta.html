@@ -47,13 +47,13 @@
   <div class="sub">Proposta de Projeto — Tema 3: Monitoramento automatizado de áreas com detecção de movimento, eventos e incidentes</div>
 </div>
 
-<p class="note"><b>Revisão de 21/11/2026.</b> Trabalho individual de Mateus Gripp Pereira. Fonte acadêmica atualizada para o comportamento corrigido. Os resultados abaixo são históricos; não representam nova avaliação desta revisão. A submissão do relatório com programas fontes vence em <b>04/12/2026 às 23:57 (America/Sao_Paulo)</b>, somente em PDF ou notebook. Antes da entrega, preencher a matrícula e confirmar a procedência dos vídeos.</p>
+<p class="note"><b>Revisão de 21/11/2026.</b> Trabalho individual de Mateus Gripp Pereira. Fonte acadêmica atualizada para o comportamento corrigido. Os resultados abaixo são históricos; não representam nova avaliação desta revisão. A submissão do relatório com programas fontes vence em <b>04/12/2026 às 23:57 (America/Sao_Paulo)</b>, somente em PDF ou notebook.</p>
 <h2>1. Título e Autoria</h2>
 <p><b>Título:</b> Sentinela do Trabalhador: verificação automatizada do uso de EPI em vídeo por estimativa de pose e segmentação de cor.</p>
 <p><b>Modalidade:</b> trabalho individual.</p>
 <table>
   <tr><th style="width:26%">Autor</th><th style="width:16%">Matrícula</th><th>Responsabilidade</th></tr>
-  <tr><td>Mateus Gripp Pereira</td><td><span class="ph">[matrícula]</span></td>
+  <tr><td>Mateus Gripp Pereira</td><td>23150245</td>
       <td>Desenvolvimento do projeto e integração do sistema, com identificação dos modelos pré-treinados, bibliotecas e demais componentes de terceiros.</td></tr>
 </table>
 <p class="note">A autoria individual do projeto não implica autoria dos componentes externos. O modelo de pose é utilizado com pesos públicos pré-treinados, sem treinamento adicional pelo autor.</p>
@@ -146,7 +146,7 @@
 <h2>5. Materiais e Ferramentas</h2>
 <table>
   <tr><th style="width:24%">Recurso</th><th>Descrição e uso</th><th style="width:17%">Estágio</th></tr>
-  <tr><td>Imagens</td><td>Um clipe original do corredor de armazém e duas versões derivadas (identificada e captura em tempo real), distribuídos em <code>demo/</code>. O relatório histórico também registra um clipe de obra. A avaliação utiliza referências por inspeção visual, sem banco de treinamento anotado.</td><td class="ok">Disponível</td></tr>
+  <tr><td>Imagens</td><td>Um clipe original do corredor de armazém e duas versões derivadas (identificada e captura em tempo real), distribuídos em <code>demo/</code>. O relatório histórico também registra um clipe de obra. Os dois vídeos brutos vêm do banco Pexels (nº 10817415 e 8965526), sob a licença do site. A avaliação utiliza referências por inspeção visual, sem banco de treinamento anotado.</td><td class="ok">Disponível</td></tr>
   <tr><td>Modelo</td><td>YOLOv8n-pose com pesos públicos pré-treinados no COCO, baixados automaticamente.</td><td class="ok">Em uso</td></tr>
   <tr><td>Bibliotecas</td><td>Python 3.12, OpenCV 5.0, Ultralytics 8.4 (AGPL-3.0), PyTorch 2.14, NumPy 2.5, Flask 3.1, pytest e ruff, e a CLI do Kaggle 2.2.</td><td class="ok">Instaladas</td></tr>
   <tr><td>Hardware local</td><td>Notebook com Intel Core i7-10510U (4 núcleos / 8 threads) e 15 GB de RAM, sem GPU dedicada, rodando Ubuntu no WSL2.</td><td class="ok">Disponível</td></tr>

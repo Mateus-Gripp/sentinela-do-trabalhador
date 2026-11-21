@@ -121,7 +121,8 @@ def historical_summary(data):
             "Matrizes condicionadas às pessoas atribuídas; extras contabilizados separadamente.",
             "Quatro pessoas em dois clipes (~27 s); quadros correlacionados, não amostras independentes.",
             "Nenhuma referência sem capacete e somente uma pessoa sem colete.",
-            "Origem/licença dos vídeos e separação dos vídeos de ajuste precisam de confirmação documental.",
+            "Vídeos do Pexels (nº 10817415 e 8965526), ver docs/academico/procedencia-videos.md; "
+            "a separação dos vídeos de ajuste ainda precisa de confirmação documental.",
             "Índices frame históricos enumeram amostras; o relatório declara passo de dois quadros originais.",
         ],
     }

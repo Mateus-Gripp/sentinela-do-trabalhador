@@ -28,7 +28,7 @@ estas fontes; os antigos identificadores E01–E52 foram substituídos por camin
 | GPU remota | Relatório seção 5.6 e `integrations/kaggle/README.md`. `inference_ms` ≈ 60 ms (só `detect()` no serviço) está contido na duração total declarada de 250–450 ms por requisição; não somar. Um texto anterior citava 250–400 ms. Sem registro bruto, não é garantia |
 | Entrada e concorrência | 768 px no tempo real é a configuração padrão (`min(INPUT_SIZE, INPUT_SIZE_NEAR)` em `server.py`). `REMOTE_PARALLEL` padrão 4; o servidor aceita 1 a 8 |
 | Testes de software | `tests/`, CI e comandos do README; não medem acurácia do detector em campo |
-| Imagens | `apresentacao/img/`; capturas históricas. Fonte/licença dos clipes ainda requer preenchimento no relatório |
+| Imagens | `apresentacao/img/`; capturas históricas. Clipes do Pexels (nº 10817415 e 8965526), licença do site; evidência em `docs/academico/procedencia-videos.md`. Autores não registrados |
 
 Consulte [evaluation/README.md](../evaluation/README.md) para os comandos exatos de
 recontagem e de avaliação com anotações explícitas. Não misture as taxas da captura

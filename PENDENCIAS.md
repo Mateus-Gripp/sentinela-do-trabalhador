@@ -10,16 +10,12 @@ sem ZIP, código ou imagens separados).
 
 ## Obrigatório antes da submissão
 
-- [ ] **Matrícula.** Preencher o campo `[matrícula]` em `docs/academico/proposta.html`
-      e `docs/academico/relatorio.html`.
-- [ ] **Fonte e licença dos vídeos.** Preencher `[confirmar a fonte e a licença dos vídeos]`
-      na Seção 4 do relatório (autor, URL e licença dos clipes do galpão e da obra).
-      Pista não confirmada: o original do galpão se chamava
-      `10817415-hd_1920_1080_30fps.mp4`, e a obra é identificada como `8965526`,
-      formato típico de bancos de vídeo gratuitos. Abra a página, confira que a cena
-      é a mesma e anote a licença antes de atribuir a fonte.
-      Sem confirmação: apresentar com `PLANO_B=1` (slides sem quadros dos vídeos) e
-      manter a pendência declarada no relatório.
+- [x] **Matrícula.** 23150245 preenchida na proposta e no relatório.
+- [x] **Fonte e licença dos vídeos.** Pexels, vídeos nº 10817415 (galpão) e 8965526
+      (obra), licença do site. Evidência em `docs/academico/procedencia-videos.md`.
+- [ ] *(Opcional)* **Autores dos vídeos.** Abrir https://www.pexels.com/video/10817415/
+      e https://www.pexels.com/video/8965526/ no navegador e anotar o nome de cada
+      autor. A licença do Pexels não exige atribuição, mas citar é boa prática.
 - [ ] **Regenerar os documentos** depois de preencher os campos acima
       (comandos em `apresentacao/README.md`; o PDF com fontes por último).
 - [ ] **Revisar o PDF final:** capa, campos destacados em amarelo não devem restar,
@@ -31,8 +27,7 @@ sem ZIP, código ou imagens separados).
 - [ ] Combinar a data com a turma.
 - [ ] Ensaiar com `apresentacao/roteiro.md` (6 slides principais, cerca de 5 min,
       e 4 de reserva para perguntas).
-- [ ] Decidir entre a versão com capturas reais ou `PLANO_B=1`, conforme a licença
-      dos vídeos.
+- [x] Versão com capturas reais liberada: a licença do Pexels permite o uso.
 - [ ] Testar o PDF ou PPTX no computador da sala.
 
 ## Opcional: dados novos (fortalecem o trabalho)

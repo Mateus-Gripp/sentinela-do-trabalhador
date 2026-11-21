@@ -1,12 +1,12 @@
 {
   "kind": "academic_report_with_source_listings",
-  "snapshot_sha256": "27141e3025639ed5d66536c1c6bed36a61363bd4465898e149bedfcbae65be7e",
-  "generated_at": "2026-11-21T02:01:53.804468-03:00",
+  "snapshot_sha256": "73928af7a9509209264e9f0b5abffde28970de58ef914b95daad3476f06fe939",
+  "generated_at": "2026-11-21T14:17:51.739083-03:00",
   "submission_deadline": "2026-12-04T23:57:00-03:00",
-  "git_head": "837d7f38d0c522a92de3385989a8c7b977658b74",
+  "git_head": "b93b47ae8b46b0e021d8035e66a4fb89df31d287",
   "tracked_worktree_modified": true,
   "report_source": "docs/academico/relatorio.html",
-  "report_sha256": "7100816c678955ee96e683495950e964b2c75db6e8c2f6a4fdcbff0775c85910",
+  "report_sha256": "0075dd655104ea683fa5f5e97c673152d7c9f871664934ecb67b164e6512ae24",
   "sources": [
     {
       "path": "server.py",
@@ -275,9 +275,9 @@
     {
       "path": "evaluation/evaluate.py",
       "group": "Avaliação",
-      "bytes": 21100,
-      "sha256": "59ef82b3c4891737d1cef6f896f132bf3a188ff64ed5a0e9dc93beee43c4eb67",
-      "lines": 423,
+      "bytes": 21178,
+      "sha256": "6d961b1226a323dd10a36ca01a171690aaacd3e1f0a6cdadc333085658cd23c2",
+      "lines": 424,
       "notebook": false
     },
     {

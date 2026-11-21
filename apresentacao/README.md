@@ -12,7 +12,7 @@ NODE_PATH=/caminho/ferramentas/node_modules node apresentacao/gerar_slides.js
 ```
 
 `PLANO_B=1` gera uma versão com ilustrações esquemáticas em lugar das capturas dos
-vídeos. A fonte e a licença dos clipes continuam como pendência no relatório.
+vídeos. Os clipes vêm do Pexels, sob a licença do site; ver `docs/academico/procedencia-videos.md`.
 Essa variante não modifica os números da avaliação histórica.
 
 As fontes da proposta e do relatório estão em `docs/academico/`. Para exportar os
@@ -52,5 +52,4 @@ contêineres que exigem essa opção do navegador. O notebook aparece como célu
 sem saídas de execução. Configurações locais e credenciais não são incorporadas.
 Os vídeos, pesos e dados históricos completos são entradas externas descritas no
 documento. O comando também copia somente o PDF final para `output/submissao/`.
-Na atividade, envie apenas esse PDF, até 04/12/2026 às 23:57; confira antes os
-campos de matrícula e procedência dos vídeos.
+Na atividade, envie apenas esse PDF, até 04/12/2026 às 23:57, depois de conferi-lo.

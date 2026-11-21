@@ -32,8 +32,8 @@ execução de avaliações novas.
 
 O que ainda falta para a entrega está no checklist [PENDENCIAS.md](../../PENDENCIAS.md).
 
-O trabalho é individual, de **Mateus Gripp Pereira**. Antes da entrega, preencher
-a matrícula e confirmar a procedência dos vídeos nos campos destacados dos HTML.
+O trabalho é individual, de **Mateus Gripp Pereira**. Matrícula: 23150245.
+A origem dos vídeos (Pexels) está registrada em [procedencia-videos.md](procedencia-videos.md).
 Curso e fase não foram informados e não são presumidos. A autoria do projeto e
 da integração é individual; os modelos e componentes de terceiros são
 identificados no relatório.
@@ -61,5 +61,4 @@ python3 apresentacao/gerar_relatorio_fontes.py --browser /caminho/chromium
 
 Se o ambiente de execução exigir, acrescente `--no-sandbox`. A opção
 `--html-only` regenera apenas `relatorio-com-fontes.html` para inspeção antes da
-impressão. O gerador utiliza ferramentas locais e não preenche os dados pessoais
-ou a procedência dos vídeos. Confira o PDF regenerado antes de submetê-lo.
+impressão. O gerador utiliza ferramentas locais e não preenche dados pessoais. Confira o PDF regenerado antes de submetê-lo.
