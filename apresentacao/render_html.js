@@ -66,7 +66,9 @@ function recordPresentation(pptx, { width, height, font, colors }) {
     for (const kind of ['addText', 'addShape', 'addImage', 'addTable']) {
       const original = slide[kind].bind(slide);
       slide[kind] = (...args) => {
-        record.elements.push({ kind, args });
+        // Copia antes de repassar: o PptxGenJS converte x/y/w de tabelas para EMU
+        // no próprio objeto, o que jogava a tabela milhões de pixels fora do slide.
+        record.elements.push({ kind, args: structuredClone(args) });
         return original(...args);
       };
     }

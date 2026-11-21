@@ -184,7 +184,7 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
     s.addText(n, { x: MX, y, w: 2.3, h: 0.6, fontFace: FONT, fontSize: 28, bold: true, color: C.green, margin: 0, valign: "middle" });
     s.addText(l, { x: MX + 2.4, y, w: 4.9, h: 0.6, fontFace: FONT, fontSize: 18, color: C.text, margin: 0, valign: "middle" });
   });
-  s.addText("Avaliação histórica: 2 vídeos (211 + 158 quadros), entrada automática (768 e 1280 px), referência visual. Não reavaliada após as correções.", {
+  s.addText("Avaliação histórica: 2 vídeos (211 + 158 quadros), entrada automática (768 e 1280 px), referência visual. Reexecutada com o código corrigido: resultados idênticos.", {
     x: MX, y: 4.3, w: 7.3, h: 0.55, fontFace: FONT, fontSize: 14, color: C.muted, margin: 0, valign: "top" });
   card(s, MX, 4.88, 7.3, 2.17, C.yellow);
   s.addText([
@@ -207,9 +207,9 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
     "São 369 quadros e quatro pessoas. Em cada quadro, o protocolo atribuiu as duas maiores caixas às pessoas da esquerda e da direita; não havia caixas de referência independentes para validar essa associação. " +
     "Nesses 738 pares atribuídos, a pessoa de jaleco foi sinalizada sem colete em 211 de 211 quadros, " +
     "e ninguém de colete gerou alarme de colete. Mas leiam o quadro amarelo: não havia ninguém sem capacete, então só sabemos que o sistema reconhece o capacete presente. " +
-    "E todos os casos sem colete vêm de uma única pessoa. É concordância nos pares atribuídos nessas cenas, não uma taxa de acerto geral.\n\n" +
+    "E todos os casos sem colete vêm de uma única pessoa. É concordância nos pares atribuídos nessas cenas, não uma taxa de acerto geral. E depois das correções eu rodei o mesmo protocolo de novo com o código atual: deu exatamente o mesmo resultado.\n\n" +
     "Nota: matriz completa (positivo = sem colete): TP 211, FP 0, FN 0, TN 527. Capacete: recall de ausência indefinido. " +
-    "Como conferir: python3 -m evaluation.evaluate historical reconta os JSON preservados. Novas avaliações exigem referências explícitas; ver evaluation/README.md. " +
+    "Como conferir: python3 -m evaluation.evaluate historical reconta os JSON preservados; python3 -m evaluation.rerun reexecuta o protocolo com o código atual (resultado em evaluation/results/current/, pontuações idênticas, diferença máxima 0,0). Novas avaliações exigem referências explícitas; ver evaluation/README.md. " +
     (PLANO_B ? "" : "Não citar o tempo da captura histórica como resultado quantitativo. ") +
     "Fontes: apresentacao/evidencias.md e evaluation/README.md.");
 }
@@ -224,7 +224,7 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
   else {
     s.addImage({ path: IMG("falso-positivo-obra-anon.png"), x: MX + 0.2, y: 2.45, w: 2.6, h: 2.35,
       altText: "Canteiro de obra; duas pessoas de colete e capacete, com o rosto pixelado, em caixas verdes; ao fundo, o braço de uma escavadeira marcado em vermelho como falsa pessoa." });
-    s.addText("Verde: pessoas (rostos pixelados)", { x: MX + 0.2, y: 4.84, w: 2.6, h: 0.32, fontFace: FONT, fontSize: 14, color: C.green, margin: 0 });
+    s.addText("Verde: pessoas (rostos pixelados)", { x: MX + 0.2, y: 4.84, w: 2.6, h: 0.45, fontFace: FONT, fontSize: 14, color: C.green, margin: 0 });
     s.addImage({ path: IMG("falso-positivo-obra-detalhe.png"), x: MX + 2.95, y: 2.45, w: 1.4, h: 1.87,
       altText: "Detalhe ampliado: braço vermelho de uma escavadeira dentro de uma caixa vermelha, tomado como pessoa." });
     s.addText("Detalhe: objeto tomado como pessoa", { x: MX + 2.95, y: 4.36, w: 1.55, h: 0.8, fontFace: FONT, fontSize: 14, color: C.red, margin: 0, valign: "top" });
@@ -315,7 +315,7 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
 
 // ── Slide 6 · Conclusão (fontes em evidencias.md) ───────────
 {
-  const s = base("CONCLUSÃO", "Na avaliação histórica, os vereditos coincidiram nos pares atribuídos às 4 pessoas; falta avaliar a revisão atual e cenas variadas");
+  const s = base("CONCLUSÃO", "Os vereditos coincidiram nos pares atribuídos, também com o código corrigido; faltam cenas variadas e pessoas sem capacete");
   const colW = (W - 2 * MX - 0.4) / 2;
   card(s, MX, 1.9, colW, 3.0, C.green);
   s.addText([
@@ -338,7 +338,7 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
   s.addText("Limites: amostra pequena (4 pessoas, ≈ 27 s), só arquivos de vídeo, luvas não avaliadas.", {
     x: MX, y: 5.2, w: W - 2 * MX, h: 0.5, fontFace: FONT, fontSize: 20, color: C.muted, margin: 0 });
   s.addNotes(
-    "Fala (0:30): Em resumo: com pose e PDI clássico, os vereditos estáveis coincidiram com a referência nos pares atribuídos das cenas testadas, e a avaliação mostrou onde o sistema falha. " +
+    "Fala (0:30): Em resumo: com pose e PDI clássico, os vereditos estáveis coincidiram com a referência nos pares atribuídos das cenas testadas, e a avaliação mostrou onde o sistema falha. Reexecutei o mesmo protocolo com o código corrigido e o resultado foi idêntico. " +
     "Os próximos passos são avaliar vídeos com pessoas sem capacete, corrigir a faixa de cor do colete e só alertar quando a trilha tiver algumas análises. Obrigado.\n\n" +
     "Fontes: apresentacao/evidencias.md e evaluation/README.md.  Depois deste slide vêm 4 slides de reserva, só para perguntas.");
 }
@@ -364,7 +364,7 @@ function tabela(s, rows, y, colW, size = 15) {
     ...bullets([
       "Entrada automática (galpão 768 + obra 1280): TP 211, FP 0, FN 0, TN 527; precisão 211/211, recall 211/211. Capacete: TN 738, recall de ausência indefinido.",
       "Unidade: par pessoa–quadro; 1 a cada 2 quadros analisado; detecções extras fora da matriz.",
-      "Recontagem: python3 -m evaluation.evaluate historical. Dados em evaluation/results/historical/; não é nova execução do detector.",
+      "Recontagem: python3 -m evaluation.evaluate historical. Reexecução com o código corrigido (python3 -m evaluation.rerun): matriz, extras e alertas idênticos.",
     ], 16),
   ], { x: MX, y: 4.75, w: W - 2 * MX, h: 2.1, fontFace: FONT, valign: "top", margin: 0 });
   s.addNotes("Reserva. Fontes: apresentacao/evidencias.md e evaluation/README.md.  Comando da recontagem em apresentacao/evidencias.md.");

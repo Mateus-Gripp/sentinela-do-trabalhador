@@ -16,9 +16,9 @@ Nota: com a janela cheia, 3 leituras em 6 bastam para 'presente'. Na revisão at
 
 ## Slide 3
 
-Fala (1:00): Avaliamos dois vídeos processados como arquivo. O registro histórico declara que eles não foram usados no ajuste, mas não há trilha completa para conferir essa separação. São 369 quadros e quatro pessoas. Em cada quadro, o protocolo atribuiu as duas maiores caixas às pessoas da esquerda e da direita; não havia caixas de referência independentes para validar essa associação. Nesses 738 pares atribuídos, a pessoa de jaleco foi sinalizada sem colete em 211 de 211 quadros, e ninguém de colete gerou alarme de colete. Mas leiam o quadro amarelo: não havia ninguém sem capacete, então só sabemos que o sistema reconhece o capacete presente. E todos os casos sem colete vêm de uma única pessoa. É concordância nos pares atribuídos nessas cenas, não uma taxa de acerto geral.
+Fala (1:00): Avaliamos dois vídeos processados como arquivo. O registro histórico declara que eles não foram usados no ajuste, mas não há trilha completa para conferir essa separação. São 369 quadros e quatro pessoas. Em cada quadro, o protocolo atribuiu as duas maiores caixas às pessoas da esquerda e da direita; não havia caixas de referência independentes para validar essa associação. Nesses 738 pares atribuídos, a pessoa de jaleco foi sinalizada sem colete em 211 de 211 quadros, e ninguém de colete gerou alarme de colete. Mas leiam o quadro amarelo: não havia ninguém sem capacete, então só sabemos que o sistema reconhece o capacete presente. E todos os casos sem colete vêm de uma única pessoa. É concordância nos pares atribuídos nessas cenas, não uma taxa de acerto geral. E depois das correções eu rodei o mesmo protocolo de novo com o código atual: deu exatamente o mesmo resultado.
 
-Nota: matriz completa (positivo = sem colete): TP 211, FP 0, FN 0, TN 527. Capacete: recall de ausência indefinido. Como conferir: python3 -m evaluation.evaluate historical reconta os JSON preservados. Novas avaliações exigem referências explícitas; ver evaluation/README.md. Não citar o tempo da captura histórica como resultado quantitativo. Fontes: apresentacao/evidencias.md e evaluation/README.md.
+Nota: matriz completa (positivo = sem colete): TP 211, FP 0, FN 0, TN 527. Capacete: recall de ausência indefinido. Como conferir: python3 -m evaluation.evaluate historical reconta os JSON preservados; python3 -m evaluation.rerun reexecuta o protocolo com o código atual (resultado em evaluation/results/current/, pontuações idênticas, diferença máxima 0,0). Novas avaliações exigem referências explícitas; ver evaluation/README.md. Não citar o tempo da captura histórica como resultado quantitativo. Fontes: apresentacao/evidencias.md e evaluation/README.md.
 
 ## Slide 4
 
@@ -34,7 +34,7 @@ Nota: não misturar esta medição com as 8–9 análises/s da demonstração ne
 
 ## Slide 6
 
-Fala (0:30): Em resumo: com pose e PDI clássico, os vereditos estáveis coincidiram com a referência nos pares atribuídos das cenas testadas, e a avaliação mostrou onde o sistema falha. Os próximos passos são avaliar vídeos com pessoas sem capacete, corrigir a faixa de cor do colete e só alertar quando a trilha tiver algumas análises. Obrigado.
+Fala (0:30): Em resumo: com pose e PDI clássico, os vereditos estáveis coincidiram com a referência nos pares atribuídos das cenas testadas, e a avaliação mostrou onde o sistema falha. Reexecutei o mesmo protocolo com o código corrigido e o resultado foi idêntico. Os próximos passos são avaliar vídeos com pessoas sem capacete, corrigir a faixa de cor do colete e só alertar quando a trilha tiver algumas análises. Obrigado.
 
 Fontes: apresentacao/evidencias.md e evaluation/README.md.  Depois deste slide vêm 4 slides de reserva, só para perguntas.
 

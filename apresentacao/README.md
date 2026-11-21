@@ -36,8 +36,9 @@ Os PDFs da proposta e do relatório ficam em `docs/academico/`, e o dos slides e
 `apresentacao/`. O exportador atualiza as cópias antigas em `output/` para evitar
 entregar documentos com nome, dados ou interface de uma revisão anterior.
 
-Os resultados dos slides foram preservados como históricos. Eles não medem a
-acurácia da revisão corrigida; veja `evaluation/README.md` para uma nova avaliação.
+Os resultados dos slides foram preservados como históricos. A reexecução do mesmo
+protocolo com o código corrigido (`python3 -m evaluation.rerun`) reproduziu esses
+números; veja `evaluation/README.md` para avaliações com outros vídeos.
 
 Para a atividade de relatório com programas fontes, gere o documento de submissão:
 

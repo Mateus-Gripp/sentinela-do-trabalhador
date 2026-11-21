@@ -1,12 +1,12 @@
 {
   "kind": "academic_report_with_source_listings",
-  "snapshot_sha256": "73928af7a9509209264e9f0b5abffde28970de58ef914b95daad3476f06fe939",
-  "generated_at": "2026-11-21T14:17:51.739083-03:00",
+  "snapshot_sha256": "f12ff949ac1b97c2df70126e5ba8a1add6780466075ffa93903e7be975584bb0",
+  "generated_at": "2026-11-21T15:02:58.583757-03:00",
   "submission_deadline": "2026-12-04T23:57:00-03:00",
-  "git_head": "b93b47ae8b46b0e021d8035e66a4fb89df31d287",
+  "git_head": "5bab6abea6d909d497fc3d5f0c5c5d8d50a1662b",
   "tracked_worktree_modified": true,
   "report_source": "docs/academico/relatorio.html",
-  "report_sha256": "0075dd655104ea683fa5f5e97c673152d7c9f871664934ecb67b164e6512ae24",
+  "report_sha256": "fc6ad885a52942aad960291941fb5df6b946b59431ce6e097121a62321a9f107",
   "sources": [
     {
       "path": "server.py",
@@ -297,6 +297,14 @@
       "notebook": false
     },
     {
+      "path": "evaluation/rerun.py",
+      "group": "Avaliação",
+      "bytes": 12094,
+      "sha256": "59462da862dfdbbe166c1f9735af39a5dbc66d4a034f402e236a9a853e2493de",
+      "lines": 242,
+      "notebook": false
+    },
+    {
       "path": "evaluation/config.json",
       "group": "Avaliação",
       "bytes": 480,
@@ -387,9 +395,9 @@
     {
       "path": "tests/test_measurement_tools.py",
       "group": "Testes automatizados",
-      "bytes": 6222,
-      "sha256": "7881ab3ddacad8a085fbfd673637927cced6ca14eea85a9442b15608a0e5cd0f",
-      "lines": 147,
+      "bytes": 7536,
+      "sha256": "400bde2137b905e010d581d90cdbba34098008560880bfd47e36ef1a48147ec5",
+      "lines": 176,
       "notebook": false
     },
     {
@@ -475,8 +483,8 @@
     {
       "path": "apresentacao/gerar_relatorio_fontes.py",
       "group": "Geração deste documento",
-      "bytes": 13474,
-      "sha256": "69c0fddc93456c5021362bf2f0a4f6ef9734b7d563b4c1c7c2c72b31b11b61e6",
+      "bytes": 13497,
+      "sha256": "9759149127e2dc0523f22b992afaa45c17fb09600aac6b798657b6129914a172",
       "lines": 285,
       "notebook": false
     },

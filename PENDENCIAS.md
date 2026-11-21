@@ -29,7 +29,8 @@ sem ZIP, código ou imagens separados).
 
 ## Opcional: dados novos (fortalecem o trabalho)
 
-- [ ] **Nova avaliação de acurácia da versão corrigida.** Vídeos não usados no
+- [ ] **Avaliação com vídeos novos.** A versão corrigida já foi validada no protocolo
+      histórico (ver abaixo); falta ampliar a amostra. Vídeos não usados no
       ajuste, de preferência com pessoas **sem capacete**. Fluxo em
       `evaluation/README.md`:
       `python3 -m evaluation.annotation modelo` → anotar à mão →
@@ -51,3 +52,6 @@ sem ZIP, código ou imagens separados).
 - [x] `config.py` sem alegação de calibração total.
 - [x] Margem do colete com 0,088 / 0,103 e limiar 0,090.
 - [x] Ferramentas de anotação e de registro de tempos da GPU, com testes.
+- [x] **Versão corrigida validada** no protocolo histórico (`python3 -m evaluation.rerun`):
+      mesmos 738 pares, pontuações idênticas, nenhum veredito alterado, mesmos alertas
+      falsos. Resultado em `evaluation/results/current/` e na Seção 5.8 do relatório.

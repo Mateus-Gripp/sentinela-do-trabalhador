@@ -147,6 +147,24 @@ são exportados. Não altere os registros históricos para representar resultado
 Este procedimento permite produzir e conferir novas medições. Ele não preenche
 rótulos ausentes nem estabelece, por si só, validação em campo.
 
+## Reexecutar o protocolo histórico com o código atual
+
+Com os dois vídeos originais (conferidos por SHA256) e os pesos locais:
+
+```bash
+python3 -m evaluation.rerun --galpao /caminho/10817415-hd_1920_1080_30fps.mp4 \
+  --obra /caminho/8965526-uhd_2160_3840_25fps.mp4 \
+  --saida output/reexecucao.json
+```
+
+O comando repete o protocolo antigo (um quadro a cada dois, 768 e 1280 px, duas
+maiores caixas da esquerda para a direita, referências lidas de `avaliacao.json`)
+e compara cada par com o histórico. A execução de 21/11/2026 está em
+`results/current/reexecucao-protocolo-historico.json`: pontuações idênticas
+(diferença máxima 0,0), nenhum veredito alterado, nenhum "não avaliado" e os
+mesmos extras e alertas falsos. Isso confirma que as correções não mudaram os
+vereditos nessas cenas; não amplia a amostra nem corrige as limitações do protocolo.
+
 ## Registrar tempos da GPU remota
 
 Os tempos de GPU citados no relatório não têm registro bruto. Para produzir um,

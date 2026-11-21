@@ -1,8 +1,9 @@
 # Evidências da apresentação
 
 Os números dos slides são registros históricos da versão anterior às correções
-de 21/11/2026. As correções atuais têm testes de regressão, mas não uma nova
-validação visual. As referências usadas no gerador e no roteiro apontam para
+de 21/11/2026. Em 21/11/2026, `evaluation/rerun.py` reexecutou o mesmo protocolo
+com o código corrigido e reproduziu os mesmos números
+(`evaluation/results/current/reexecucao-protocolo-historico.json`). As referências usadas no gerador e no roteiro apontam para
 estas fontes; os antigos identificadores E01–E52 foram substituídos por caminhos.
 
 | Afirmação | Fonte e limite |
@@ -20,6 +21,7 @@ estas fontes; os antigos identificadores E01–E52 foram substituídos por camin
 | 738 pares, quatro pessoas, 369 quadros | `evaluation/results/historical/avaliacao.json` e relatório, seções 4–5; automática galpão 768 + obra 1280. Pares **atribuídos** pelo protocolo (duas maiores caixas, esquerda/direita), sem caixas humanas independentes para validar a associação. Não dizer que todas as pessoas foram detectadas em todos os quadros |
 | Separação ajuste/avaliação | Declarada no registro histórico; sem rastreabilidade completa da calibração |
 | Matriz de colete TP211/FP0/FN0/TN527 | Recontagem histórica; positivo = sem colete; detecções extras fora da matriz |
+| Reexecução com o código corrigido | `evaluation/results/current/reexecucao-protocolo-historico.json`, relatório seção 5.8: 1.476 pares, pontuações idênticas (diferença máxima 0,0), nenhum veredito alterado, nenhum não avaliado, extras/alertas iguais. Mesmo protocolo e amostra |
 | Ausência de capacete | Não avaliada nas pessoas de referência; todas usavam capacete |
 | Alertas extras | Quadros com extra/alerta falso: galpão 768 8/0; galpão 1280 2/2; obra 768 13/13; obra 1280 4/2. Fora da matriz acima |
 | Componentes das falhas (slide 4) | Localização: caixas extras do detector (coluna, braço de escavadeira). Classificação bruta: 2 erros de colete do jaleco no galpão a 1280 px (`vest_raw` ≠ referência). Resultado estabilizado: o voto corrigiu os 2 brutos, mas não removeu os alertas das caixas extras |

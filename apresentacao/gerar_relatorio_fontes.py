@@ -37,7 +37,7 @@ FIXED_SOURCES = (
     )),
     ("Avaliação", (
         "evaluation/__init__.py", "evaluation/evaluate.py", "evaluation/annotation.py",
-        "evaluation/remote_timing.py", "evaluation/config.json",
+        "evaluation/remote_timing.py", "evaluation/rerun.py", "evaluation/config.json",
         "evaluation/results/historical/manifest.json",
     )),
     ("Geração deste documento", (

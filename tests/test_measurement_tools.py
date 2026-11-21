@@ -145,3 +145,32 @@ def test_remote_timing_cli_refuses_overwrite_and_missing_credentials(video, tmp_
     assert existing.read_text() == "{}"
     assert remote_timing.main(["--video", str(video), "--saida", str(tmp_path / "novo.json")]) == 2
     assert not (tmp_path / "novo.json").exists()
+
+
+def test_rerun_assigns_two_largest_boxes_left_to_right():
+    from core.detector import Detection
+    from evaluation.rerun import assign
+
+    detections = [Detection((300, 0, 400, 300)),   # grande, à direita
+                  Detection((10, 0, 30, 40)),       # pequena: extra
+                  Detection((50, 0, 160, 320))]     # maior, à esquerda
+    assert assign(detections) == {2: "esquerda", 0: "direita"}
+    assert assign([Detection((0, 0, 10, 10))]) == {}
+
+
+def test_rerun_comparison_counts_changed_verdicts():
+    from evaluation.rerun import compare
+
+    def row(frame, person, vest, score):
+        return {"frame": frame, "person": person, "vest_score": score,
+                "vest_raw": vest, "vest_stable": vest, "helmet_raw": True, "helmet_stable": True}
+
+    historical = {"videos": {"v": {"sizes": {"768": {"rows": [
+        row(0, "esquerda", False, 0.05), row(1, "esquerda", False, 0.08)]}}}}}
+    current = {"videos": {"v": {"sizes": {"768": {"rows": [
+        row(0, "esquerda", False, 0.06), row(1, "esquerda", True, 0.10),
+        row(1, None, True, 0.5)]}}}}}
+    result = compare(current, historical)["v/768"]
+    assert result["paired_with_historical"] == 2
+    assert result["verdicts_changed"]["vest_stable"] == 1
+    assert abs(result["vest_score_abs_diff_max"] - 0.02) < 1e-9
