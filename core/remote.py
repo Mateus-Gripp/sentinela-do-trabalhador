@@ -140,6 +140,7 @@ class RemoteDetector:
         self._token = token.strip()
         self.imgsz = imgsz or config.INPUT_SIZE
         self.timeout = float(timeout)
+        # Tempo de detect() no serviço; a requisição completa (rede, túnel) é maior e o contém.
         self.inference_ms = None
         parsed = urlsplit(self.url)
         self._secure = parsed.scheme == "https"

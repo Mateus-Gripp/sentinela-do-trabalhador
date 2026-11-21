@@ -126,14 +126,70 @@ def draw_missing_helmet(img, helmet_roi, scale: float):
         cv2.ellipse(img, (cx, top), (rx, ry), 0, angle, angle + 13, RED, 2, cv2.LINE_AA)
 
 
-def draw_label(img, text, x, y, background, text_color=BLACK, size: float = 0.40):
+LABEL_SIZE = 0.40
+LABEL_PAD = 6
+LABEL_STEP = 21
+# Os rotulos ficam abaixo da faixa do cabecalho (0-40 px) desenhada depois.
+LABEL_MIN_TOP = 44
+
+
+def _label_metrics(text, size: float = LABEL_SIZE):
     (tw, th), baseline = cv2.getTextSize(text, FONT, size, 1)
-    pad = 6
+    return tw, th, baseline
+
+
+def label_rect(text, x, y, size: float = LABEL_SIZE):
+    """Retangulo externo (x1, y1, x2, y2) ocupado por draw_label, com contorno."""
+    tw, th, baseline = _label_metrics(text, size)
+    return (x - 1, y - th - LABEL_PAD - 1,
+            x + tw + LABEL_PAD * 2 + 1, y + baseline + 1)
+
+
+def draw_label(img, text, x, y, background, text_color=BLACK, size: float = LABEL_SIZE):
+    (tw, th), baseline = cv2.getTextSize(text, FONT, size, 1)
+    pad = LABEL_PAD
     cv2.rectangle(img, (x - 1, y - th - pad - 1),
                   (x + tw + pad * 2 + 1, y + baseline + 1), BLACK, -1)
     cv2.rectangle(img, (x, y - th - pad), (x + tw + pad * 2, y + baseline),
                   background, -1)
     cv2.putText(img, text, (x + pad, y), FONT, size, text_color, 1, cv2.LINE_AA)
+
+
+def violation_duration_label(det) -> str | None:
+    """Duracao da nao conformidade da PESSOA, nunca de um EPI especifico.
+
+    O rastreador mantem um unico cronometro por pessoa, que continua quando a
+    ausencia passa de um equipamento para outro sem intervalo conforme. Por
+    isso os segundos nao podem ser anexados a SEM COLETE ou SEM CAPACETE.
+    """
+    seconds = det.violation_seconds
+    if det.compliance_status is False and seconds >= 1.0:
+        return f"PESSOA NAO CONFORME: {seconds:.0f}s"
+    return None
+
+
+def layout_labels(texts, anchor_x, anchor_y, anchor_index, image_height, video_width):
+    """Posiciona uma pilha de rotulos sem sobreposicao e dentro do video.
+
+    anchor_y e a linha de base desejada para texts[anchor_index]. A pilha
+    desce se invadir o cabecalho e sobe se passar da borda inferior. A
+    largura considera o maior rotulo, para nenhum sair pela direita.
+    Devolve uma lista de (x, y_baseline) na mesma ordem de texts.
+    """
+    metrics = [_label_metrics(text) for text in texts]
+    width = max(tw for tw, _, _ in metrics) + LABEL_PAD * 2 + 2
+    x = max(4, min(int(anchor_x), video_width - width - 2))
+    first = int(anchor_y) - anchor_index * LABEL_STEP
+    last = first + (len(texts) - 1) * LABEL_STEP
+    top = first - metrics[0][1] - LABEL_PAD - 1
+    bottom = last + metrics[-1][2] + 1
+    if bottom > image_height - 2:
+        first -= bottom - (image_height - 2)
+        top = first - metrics[0][1] - LABEL_PAD - 1
+    if top < LABEL_MIN_TOP:
+        # Prioriza o topo: o cabecalho e desenhado por cima depois.
+        first += LABEL_MIN_TOP - top
+    return [(x, first + i * LABEL_STEP) for i in range(len(texts))]
 
 
 def draw_detections(img, detections, fps: float, video_width: int):
@@ -173,29 +229,33 @@ def draw_detections(img, detections, fps: float, video_width: int):
         # faixa logo acima do recorte, entao o texto sobe um pouco mais
         roi = det.helmet_roi or (x1, y1, x2, y2)
         gap = int((roi[3] - roi[1]) * 0.9) + 14 if det.has_helmet is False else 8
-        lx = int(np.clip(roi[0] - 4, 4, video_width - 136))
-        ly = max(62, roi[1] - gap)
 
-        seconds = det.violation_seconds
-        suffix = f"  {seconds:.0f}s" if seconds >= 1.0 else ""
-
-        helmet_label = ("CAPACETE OK" if det.has_helmet is True else
-                        "SEM CAPACETE" + suffix if det.has_helmet is False else
-                        "CAPACETE: NAO AVALIADO")
-        vest_label = ("COLETE OK" if det.has_vest is True else
-                      "SEM COLETE" + suffix if det.has_vest is False else
-                      "COLETE: NAO AVALIADO")
-        glove_label = ("LUVAS DETECTADAS" if det.has_gloves is True else
-                       "SEM LUVA (PROVAVEL)" if det.has_gloves is False else "LUVAS: NAO AVALIADAS")
-        label_width = max(cv2.getTextSize(text, FONT, 0.40, 1)[0][0]
-                          for text in (helmet_label, vest_label, glove_label)) + 14
-        lx = max(4, min(lx, video_width - label_width - 2))
-        draw_label(img, helmet_label, lx, ly - 21, head_color,
-                   BLACK if det.has_helmet is True else WHITE)
-        draw_label(img, vest_label, lx, ly, torso_color,
-                   BLACK if det.has_vest is True else WHITE)
-        draw_label(img, glove_label, lx, min(img.shape[0] - 6, ly + 21),
-                   glove_color, WHITE)
+        # Rotulos por EPI so dizem o estado; a duracao e da pessoa (ver
+        # violation_duration_label) e fica num rotulo proprio, acima deles.
+        labels = []
+        duration = violation_duration_label(det)
+        if duration:
+            labels.append((duration, RED, WHITE))
+        labels += [
+            ("CAPACETE OK" if det.has_helmet is True else
+             "SEM CAPACETE" if det.has_helmet is False else
+             "CAPACETE: NAO AVALIADO",
+             head_color, BLACK if det.has_helmet is True else WHITE),
+            ("COLETE OK" if det.has_vest is True else
+             "SEM COLETE" if det.has_vest is False else
+             "COLETE: NAO AVALIADO",
+             torso_color, BLACK if det.has_vest is True else WHITE),
+            ("LUVAS DETECTADAS" if det.has_gloves is True else
+             "SEM LUVA (PROVAVEL)" if det.has_gloves is False else
+             "LUVAS: NAO AVALIADAS",
+             glove_color, WHITE),
+        ]
+        texts = [text for text, _, _ in labels]
+        positions = layout_labels(texts, roi[0] - 4, roi[1] - gap,
+                                  texts.index(labels[-2][0]),
+                                  img.shape[0], video_width)
+        for (text, background, color), (lx, ly) in zip(labels, positions, strict=True):
+            draw_label(img, text, lx, ly, background, color)
 
 
 def draw_header(img, camera_name: str, clock: str, progress: float = 0.0):

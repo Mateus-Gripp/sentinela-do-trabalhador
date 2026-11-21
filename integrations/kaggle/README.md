@@ -108,13 +108,28 @@ e [Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-starte
 A GPU acelera a inferência do YOLO. A internet, a leitura do vídeo e o desenho na
 CPU continuam influenciando o tempo total.
 
-Cada análise leva cerca de 60 ms na T4, mas a ida e volta pelo túnel leva de 250 a
-400 ms. Para não deixar a GPU ociosa, a interface mantém até `REMOTE_PARALLEL`
-análises em andamento (padrão 4), reaproveita a conexão HTTPS e, no modo Tempo real,
-envia a imagem já reduzida ao tamanho de entrada do modelo (até 768 px). Respostas
-que chegam fora de ordem são descartadas; o tracker nunca volta no tempo. Em teste com
-o vídeo de demonstração, isso passou de ~2 para ~12 análises/s, com o vídeo a ~11 FPS
-e resultados cerca de 0,4 s atrás do quadro exibido. A imagem reduzida também reduz o
+Dois tempos diferentes aparecem nesse caminho:
+
+- `inference_ms`, devolvido por `/detect`, mede apenas `detect()` no serviço
+  (o YOLO e as regras de EPI na T4). Não inclui decodificação da imagem, JSON,
+  espera pelo lock do serviço, túnel ou internet.
+- A **duração total da requisição** vai do envio pelo cliente local até a
+  resposta. Ela já contém o `inference_ms`; as duas parcelas não se somam.
+
+O registro histórico, sem dados brutos preservados, declara `inference_ms` de
+cerca de 60 ms e duração total de 250 a 450 ms por requisição. Uma redação
+anterior deste arquivo citava 250 a 400 ms para a ida e volta; sem registro bruto
+para decidir, a documentação adota a faixa declarada mais ampla. São observações
+pontuais com internet residencial, não medições repetidas nem garantia.
+
+Para não deixar a GPU ociosa, a interface mantém até `REMOTE_PARALLEL` análises em
+andamento (padrão 4; o servidor aceita de 1 a 8), reaproveita a conexão HTTPS e, no
+modo Tempo real, envia a imagem já reduzida ao tamanho de entrada desse modo
+(`min(INPUT_SIZE, INPUT_SIZE_NEAR)`, 768 px na configuração padrão). Respostas que
+chegam fora de ordem são descartadas; o tracker nunca volta no tempo. No ensaio
+histórico declarado com o vídeo de demonstração e quatro requisições simultâneas,
+a taxa passou de ~2 para ~12 análises/s (um comentário do código registra ~11),
+com o vídeo a ~11 FPS e resultados cerca de 0,4 s atrás do quadro exibido. A imagem reduzida também reduz o
 detalhe das mãos, então luvas pequenas ficam mais vezes como "não avaliadas".
 
 Para ajustar, adicione `"REMOTE_PARALLEL": 2` (de 1 a 8) a `settings_local.json` e

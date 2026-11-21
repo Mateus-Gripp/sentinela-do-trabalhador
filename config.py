@@ -1,9 +1,13 @@
 """
 Configuracao central do Sentinela do Trabalhador.
 
-Todos os limites aqui foram calibrados em video real, nao escolhidos por
-intuicao. Os comentarios registram a medicao que justifica cada valor,
-para que ajustes futuros partam de dado e nao de tentativa.
+Os valores abaixo sao parametros experimentais do prototipo, nao limites
+validados. Parte deles foi ajustada a partir de observacoes pontuais em
+poucos videos durante o desenvolvimento; os comentarios registram essas
+observacoes quando existem, sem registro bruto preservado para todas. Os
+limites de luvas sao iniciais e nao foram calibrados em video real. Os
+testes automatizados verificam o comportamento do codigo, nao a acuracia
+desses valores; a avaliacao historica esta em evaluation/.
 
 Para adaptar a uma maquina ou camera especifica, nao edite este arquivo:
 crie um settings_local.json na raiz do projeto com as chaves que quiser
@@ -63,9 +67,10 @@ KEYPOINT_MIN_CONF = 0.15
 # que 9% da faixa; o valor baixo tolera oclusao parcial por carga ou volante.
 VEST_THRESH = 0.09
 
-# Cobertura de capacete na calota da cabeca. Medido em video real:
-# com capacete a cobertura fica entre 0.29 e 0.82; cabeca descoberta da
-# 0.00 depois de excluir pele e cabelo. O corte em 0.24 separa com folga.
+# Cobertura de capacete na calota da cabeca. Observacao pontual durante o
+# desenvolvimento: com capacete a cobertura ficou entre 0.29 e 0.82; cabeca
+# descoberta deu 0.00 depois de excluir pele e cabelo. A avaliacao historica
+# nao tinha pessoa sem capacete, entao a ausencia nao foi medida ali.
 HELMET_THRESH = 0.24
 
 # Prototipo de luvas azuis: limites iniciais, ainda sem calibracao em video real.
@@ -112,8 +117,10 @@ INFERENCE_PROVIDER = os.getenv("EPI_INFERENCE_PROVIDER", "local")
 KAGGLE_REMOTE_URL = os.getenv("EPI_KAGGLE_REMOTE_URL", "")
 KAGGLE_REMOTE_TOKEN = os.getenv("EPI_KAGGLE_REMOTE_TOKEN", "")
 REMOTE_TIMEOUT = 10.0
-# Análises simultâneas com a GPU remota. A latência do túnel (~250 ms) domina o
-# tempo; com 4 pedidos em voo a T4 passou de ~2 para ~11 análises/s em teste.
+# Análises simultâneas com a GPU remota (padrão 4; o servidor aceita de 1 a 8).
+# Registro histórico sem dado bruto: inference_ms ~60 ms no serviço, dentro de
+# uma requisição completa declarada de ~250–450 ms; com 4 pedidos em voo, de ~2
+# para ~11–12 análises/s. Observação pontual, não garantia de desempenho.
 REMOTE_PARALLEL = int(os.getenv("EPI_REMOTE_PARALLEL", "4"))
 
 

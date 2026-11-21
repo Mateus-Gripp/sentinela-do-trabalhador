@@ -11,8 +11,11 @@ Duas responsabilidades:
    vira de lado e a cobertura de cor oscila em torno do limite. O voto
    troca o resultado apenas quando a mudanca persiste.
 
-A janela tambem alimenta o contador de duracao da violacao, que e mais
-util num painel de seguranca do que o estado instantaneo.
+A janela tambem alimenta o contador de duracao da nao conformidade, que e
+mais util num painel de seguranca do que o estado instantaneo. O contador e
+UM por pessoa, nao por EPI: se a ausencia passa do colete para o capacete sem
+uma analise conforme no meio, o tempo continua. Por isso a interface o mostra
+como duracao da nao conformidade da pessoa, nunca anexado a um EPI.
 """
 
 from __future__ import annotations

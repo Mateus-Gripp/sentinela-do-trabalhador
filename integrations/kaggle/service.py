@@ -172,6 +172,10 @@ def create_app(detector, token):
                 try:
                     for key, value in overrides.items():
                         setattr(config, key, value)
+                    # inference_ms mede só detect() no serviço. Não inclui
+                    # decodificação, JSON, fila no lock, túnel ou internet; a
+                    # duração total da requisição é medida no cliente e já
+                    # contém este tempo, que não deve ser somado a ela.
                     started = time.perf_counter()
                     detections = detector.detect(frame, imgsz=size)
                     elapsed = (time.perf_counter() - started) * 1000

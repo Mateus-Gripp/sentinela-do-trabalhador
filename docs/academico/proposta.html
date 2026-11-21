@@ -72,26 +72,27 @@
   <tr><td>Detectar pessoas e estimar 17 pontos corporais por pessoa com um modelo pré-treinado (YOLOv8n-pose).</td><td class="ok">Implementado</td></tr>
   <tr><td>Avaliar colete e capacete por segmentação de cor em regiões delimitadas pelos pontos corporais.</td><td class="ok">Implementado</td></tr>
   <tr><td>Avaliar luvas (cor-alvo azul) na região das mãos.</td><td class="partial">Protótipo, sem calibração</td></tr>
-  <tr><td>Manter a identidade de cada pessoa entre quadros e medir a duração de cada violação.</td><td class="ok">Implementado</td></tr>
+  <tr><td>Manter a identidade de cada pessoa entre quadros e medir a duração da não conformidade por pessoa.</td><td class="ok">Implementado</td></tr>
   <tr><td>Definir zonas na imagem com EPI exigido por zona.</td><td class="ok">Implementado</td></tr>
   <tr><td>Exibir em tempo real, numa interface web, os resultados por pessoa e os contadores de conformidade, acompanhando o movimento entre análises por fluxo óptico.</td><td class="ok">Implementado</td></tr>
   <tr><td>Executar a inferência opcionalmente numa GPU em nuvem (Kaggle), sem alterar a interface local.</td><td class="ok">Implementado e testado</td></tr>
 </table>
 <h3>3.3 Resultados obtidos</h3>
-<p>Medições feitas em 24/10/2026, com os vídeos de demonstração redimensionados para 1280 × 484 px:</p>
+<p>Medições feitas em 24/10/2026, com os vídeos de demonstração redimensionados para 1280 × 484 px. São condições diferentes das do relatório final (galpão em 1280 × 720 e obra em 720 × 1280, com 192 e 184 ms a 768 px); os tempos não devem ser igualados. As taxas abaixo são de análises, não de quadros exibidos, exceto onde indicado:</p>
 <table>
   <tr><th>Configuração</th><th>Tempo por análise</th><th>Taxa</th></tr>
   <tr><td>CPU Intel i7-10510U, entrada do modelo 768 px</td><td>134–149 ms</td><td>≈ 7 análises/s</td></tr>
   <tr><td>CPU Intel i7-10510U, entrada do modelo 1280 px</td><td>≈ 335 ms</td><td>≈ 3 análises/s</td></tr>
-  <tr><td>GPU NVIDIA T4 (Kaggle) via internet, 4 análises simultâneas</td><td>≈ 60 ms na GPU + 250–450 ms de rede</td><td>≈ 12 análises/s, vídeo exibido a ≈ 11 FPS</td></tr>
+  <tr><td>GPU NVIDIA T4 (Kaggle) via internet, 4 análises simultâneas no ensaio</td><td>≈ 60 ms de <code>inference_ms</code> (só a detecção no serviço), contidos numa duração total de 250–450 ms por requisição</td><td>≈ 12 análises/s, vídeo exibido a ≈ 11 FPS</td></tr>
 </table>
+<p class="note">Na linha da GPU, <code>inference_ms</code> é o tempo de <code>detect()</code> medido no serviço, e a duração total vai do envio pelo computador local até a resposta, incluindo serviço, túnel e internet. Os 60 ms já estão dentro dos 250–450 ms e não se somam a eles. São observações declaradas, sem registro bruto preservado nem nova medição; um texto anterior da integração citava 250–400 ms para a mesma ida e volta.</p>
 <p>A suíte automatizada verifica geometria, rastreamento, zonas, estados inconclusivos, duração, fluxo óptico, a interface web e o protocolo com a GPU remota. A execução histórica tinha 144 testes aprovados; consulte o CI e execute <code>.venv/bin/python -m pytest -q</code> para verificar a revisão atual. Esses testes verificam comportamento de software, não acurácia em campo.</p>
 <h3>3.4 O que o projeto não entrega</h3>
 <ul>
-  <li><b>Avaliação exploratória limitada.</b> Na etapa inicial desta proposta não havia medida de acerto. Uma avaliação posterior, preservada no relatório e em <a href="../../evaluation/README.md"><code>evaluation/</code></a>, analisou dois clipes, quatro pessoas e 738 pares pessoa–quadro. Não incluiu ninguém sem capacete, e detecções extras ficaram fora da matriz das pessoas de referência. Ela não estabelece acurácia geral nem valida as alterações desta revisão. A separação entre ajuste e avaliação é declarada no registro histórico, sem um histórico completo de calibração que a comprove.</li>
+  <li><b>Avaliação exploratória limitada.</b> Na etapa inicial desta proposta não havia medida de acerto. Uma avaliação posterior, preservada no relatório e em <a href="../../evaluation/README.md"><code>evaluation/</code></a>, analisou dois clipes, quatro pessoas e 738 pares pessoa–quadro atribuídos pelo protocolo (as duas maiores caixas de cada quadro, da esquerda para a direita), sem caixas humanas independentes para validar essa associação. Não incluiu ninguém sem capacete, e detecções extras ficaram fora da matriz das pessoas de referência. Ela não estabelece acurácia geral nem valida as alterações desta revisão. A separação entre ajuste e avaliação é declarada no registro histórico, sem um histórico completo de calibração que a comprove.</li>
   <li><b>Nenhum modelo foi treinado pelo autor.</b> O YOLOv8n-pose é usado com os pesos públicos pré-treinados no COCO e reconhece apenas pessoas e pontos corporais; os EPIs são decididos pela análise de cor.</li>
   <li><b>Luvas</b> são um protótipo sem calibração em vídeo real.</li>
-  <li><b>Limitações observadas:</b> com entrada de 768 px, usada no modo tempo real, pessoas distantes em planos abertos deixam de ser detectadas. Coletes fora do padrão laranja/amarelo e capacetes escuros ou sujos podem não ser reconhecidos.</li>
+  <li><b>Limitações observadas:</b> com entrada de 768 px, usada no modo tempo real na configuração padrão, pessoas distantes em planos abertos deixam de ser detectadas. Coletes fora do padrão laranja/amarelo e capacetes escuros ou sujos podem não ser reconhecidos.</li>
   <li><b>Não foi testado com câmeras reais</b> nesta etapa. O software aceita webcam e câmeras IP via RTSP, mas os testes foram feitos com arquivos de vídeo.</li>
 </ul>
 
@@ -129,12 +130,12 @@
 <figcaption>Figura 1 – Pipeline implementado.</figcaption>
 </figure>
 <ol>
-  <li><b>Detecção e pose.</b> O YOLOv8n-pose, pré-treinado, devolve a caixa de cada pessoa e 17 pontos corporais com suas confianças. Caixas duplicadas sobre a mesma pessoa são descartadas, e a resolução de entrada é ajustável: 1280 px para planos abertos, 768 px para planos fechados.</li>
+  <li><b>Detecção e pose.</b> O YOLOv8n-pose, pré-treinado, devolve a caixa de cada pessoa e 17 pontos corporais com suas confianças. Caixas duplicadas sobre a mesma pessoa são descartadas, e a resolução de entrada é ajustável. Na configuração padrão, são 1280 px para planos abertos e 768 px para planos fechados; no modo tempo real, o painel usa o menor dos dois valores configurados (768 px no padrão).</li>
   <li><b>Regiões de análise guiadas por pose.</b> Para o colete, o tronco é delimitado pelos ombros e quadris. Para o capacete, a calota craniana é uma máscara elíptica cuja escala vem da distância entre o topo da caixa e os ombros. Para as luvas, a região da mão é estimada no prolongamento do segmento cotovelo–punho.</li>
   <li><b>Segmentação e decisão.</b> Regiões válidas são suavizadas, convertidas para HSV e segmentadas por faixas de cor; a análise de capacete exclui pele e cabelo. Regiões indisponíveis ou pequenas demais ficam não avaliadas, em vez de serem tomadas como ausência. A fração da região coberta pela máscara é comparada a um limiar. No capacete, conta também a uniformidade da superfície. As técnicas aplicadas são conteúdos da disciplina: processamento pontual, espaços de cor, filtragem, segmentação e limiarização [2].</li>
-  <li><b>Estabilização e rastreamento.</b> Um rastreador por sobreposição (IoU) mantém a identidade entre quadros, e uma votação temporal evita que o resultado oscile. Na revisão atual, a duração usa timestamps da fonte: índice/FPS nominal para arquivos (supondo taxa constante) e relógio monotônico de captura para câmeras; não divide análises pela taxa de exibição. Começa em zero na primeira leitura não conforme e reinicia em conformidade, resultado inconclusivo ou perda da trilha. No painel web, as zonas acrescentam exigências à política global e entram nos contadores e alertas. A janela local e a exportação não carregam essas zonas.</li>
+  <li><b>Estabilização e rastreamento.</b> Um rastreador por sobreposição (IoU) mantém a identidade entre quadros, e uma votação temporal evita que o resultado oscile. A duração é uma só por pessoa, não por equipamento: se a ausência passa do colete para o capacete sem análise conforme intermediária, o tempo continua. Por isso ela aparece em rótulo próprio, como duração da não conformidade da pessoa, e não junto de "sem colete" ou "sem capacete". Na revisão atual, a duração usa timestamps da fonte: índice/FPS nominal para arquivos (supondo taxa constante) e relógio monotônico de captura para câmeras; não divide análises pela taxa de exibição. Começa em zero na primeira leitura não conforme e reinicia em conformidade, resultado inconclusivo ou perda da trilha. No painel web, as zonas acrescentam exigências à política global e entram nos contadores e alertas. A janela local e a exportação não carregam essas zonas.</li>
   <li><b>Exibição em tempo real.</b> Captura, análise e exibição rodam em threads separadas. Entre duas análises, o fluxo óptico de Lucas–Kanade desloca as poses desenhadas; os vereditos só mudam numa nova análise. Há também o modo "quadro a quadro", que analisa todos os quadros.</li>
-  <li><b>GPU remota.</b> Opcionalmente, os quadros são enviados por HTTPS autenticado a um serviço numa GPU T4 do Kaggle, que devolve as detecções. Para compensar a latência da rede, até quatro análises ficam em andamento ao mesmo tempo, e as respostas fora de ordem são descartadas.</li>
+  <li><b>GPU remota.</b> Opcionalmente, os quadros são enviados por HTTPS autenticado a um serviço numa GPU T4 do Kaggle, que devolve as detecções. Para compensar a latência da rede, várias análises ficam em andamento ao mesmo tempo: quatro na configuração padrão e no ensaio relatado (<code>REMOTE_PARALLEL</code>), valor que o servidor aceita entre uma e oito. As respostas fora de ordem são descartadas.</li>
 </ol>
 
 <figure>
@@ -157,7 +158,7 @@
 <table>
   <tr><th style="width:17%">Data</th><th>Etapa</th><th style="width:15%">Situação</th></tr>
   <tr><td>25/08/2026</td><td>Versão 1: interface e detecção de colete.</td><td class="ok">Concluído</td></tr>
-  <tr><td>04/09/2026</td><td>Versão 2.0: detecção de capacete, regiões guiadas por pose, rastreamento com duração da violação e seleção de resolução.</td><td class="ok">Concluído</td></tr>
+  <tr><td>04/09/2026</td><td>Versão 2.0: detecção de capacete, regiões guiadas por pose, rastreamento com duração da não conformidade por pessoa e seleção de resolução.</td><td class="ok">Concluído</td></tr>
   <tr><td>04/10/2026</td><td>Protótipo de avaliação de luvas.</td><td class="ok">Concluído</td></tr>
   <tr><td>04/10 – 24/10/2026</td><td>Envio de vídeo pela interface; modos tempo real e quadro a quadro com fluxo óptico; execução em GPU do Kaggle com análises paralelas; medições de desempenho.</td><td class="ok">Concluído</td></tr>
   <tr><td>04/12/2026, 23:57<br>(America/Sao_Paulo)</td><td>Submissão do relatório com descrição detalhada, resultados, discussão e programas fontes, em PDF ou notebook. A versão PDF incorpora os fontes no mesmo arquivo.</td><td>Em revisão</td></tr>
