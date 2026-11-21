@@ -121,6 +121,8 @@ cerca de 60 ms e duração total de 250 a 450 ms por requisição. Uma redação
 anterior deste arquivo citava 250 a 400 ms para a ida e volta; sem registro bruto
 para decidir, a documentação adota a faixa declarada mais ampla. São observações
 pontuais com internet residencial, não medições repetidas nem garantia.
+Para gerar um registro bruto por requisição com esses tempos separados, use
+`python3 -m evaluation.remote_timing`, descrito em `evaluation/README.md`.
 
 Para não deixar a GPU ociosa, a interface mantém até `REMOTE_PARALLEL` análises em
 andamento (padrão 4; o servidor aceita de 1 a 8), reaproveita a conexão HTTPS e, no

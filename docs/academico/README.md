@@ -30,6 +30,8 @@ preservados, sem atribuir a eles uma nova validação da implementação corrigi
 O [protocolo de avaliação](../../evaluation/README.md) explica a recontagem e a
 execução de avaliações novas.
 
+O que ainda falta para a entrega está no checklist [PENDENCIAS.md](../../PENDENCIAS.md).
+
 O trabalho é individual, de **Mateus Gripp Pereira**. Antes da entrega, preencher
 a matrícula e confirmar a procedência dos vídeos nos campos destacados dos HTML.
 Curso e fase não foram informados e não são presumidos. A autoria do projeto e

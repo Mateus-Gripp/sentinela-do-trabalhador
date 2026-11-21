@@ -75,6 +75,32 @@ Opcionalmente inclua `video_sha256` na raiz para impedir o uso das anotações c
 outro vídeo. A origem dos vídeos e as condições de anotação devem acompanhar o
 conjunto, além de uma revisão humana das caixas e dos casos inconclusivos.
 
+### Preparar e conferir as anotações
+
+O modelo extrai um quadro a cada `--passo` (em PNG, na resolução original) e cria
+o JSON com esses índices. Cada quadro começa com `"people": null`: o avaliador
+rejeita esse valor, então um quadro esquecido não é lido como cena vazia. O modelo
+não sugere caixas nem rótulos; não copie a saída do Sentinela para a referência.
+
+```bash
+python3 -m evaluation.annotation modelo --video /caminho/video-original.mp4 \
+  --passo 15 --saida /caminho/referencia-manual.json --quadros /caminho/quadros
+```
+
+Abra os PNG num editor que mostre as coordenadas do cursor (ou numa ferramenta de
+anotação como o CVAT) e preencha `people` em cada quadro, seguindo `protocol` e
+`example_person` do próprio arquivo. Preencha também `annotation_meta`: quem anotou,
+data, URL e licença do vídeo e se ele foi usado para ajustar limiares. Depois confira:
+
+```bash
+python3 -m evaluation.annotation verificar --anotacoes /caminho/referencia-manual.json \
+  --video /caminho/video-original.mp4
+```
+
+A verificação lista quadros pendentes, caixas fora do vídeo e um vídeo diferente
+do anotado, e avisa quando não há ninguém sem capacete ou sem colete, pois então a
+ausência desse EPI continua sem medida.
+
 Depois de instalar as dependências do projeto e ter os pesos baixados localmente:
 
 ```bash
@@ -120,3 +146,26 @@ são exportados. Não altere os registros históricos para representar resultado
 
 Este procedimento permite produzir e conferir novas medições. Ele não preenche
 rótulos ausentes nem estabelece, por si só, validação em campo.
+
+## Registrar tempos da GPU remota
+
+Os tempos de GPU citados no relatório não têm registro bruto. Para produzir um,
+execute o notebook do Kaggle com GPU e, com a URL e o token exibidos por ele:
+
+```bash
+export EPI_KAGGLE_REMOTE_URL='https://...'   # URL do notebook
+read -rs EPI_KAGGLE_REMOTE_TOKEN && export EPI_KAGGLE_REMOTE_TOKEN   # cole o token
+python3 -m evaluation.remote_timing --video demo/corredor_armazem.mp4 \
+  --quadros 200 --paralelo 4 --imgsz 768 --rede "descrição da conexão" \
+  --saida output/tempos-gpu-AAAA-MM-DD.json
+```
+
+Se o Kaggle já estiver conectado pela interface, a URL e o token salvos são usados.
+O token não é aceito na linha de comando e nem ele nem a URL entram no resultado.
+Cada requisição gera uma linha com `inference_ms` (só `detect()` no serviço),
+`request_ms` (requisição HTTP medida no cliente, que contém o anterior) e
+`detect_call_ms` (inclui também redução e JPEG). Esses tempos são aninhados e não
+devem ser somados. As primeiras `--aquecimento` requisições ficam fora do resumo.
+O envio é saturado, sem seguir o relógio do vídeo; a vazão obtida não é a taxa de
+exibição do painel. Repita em horários diferentes e com `--paralelo 1` para comparar.
+O arquivo nunca é sobrescrito; guarde-o junto da data e da rede usadas.

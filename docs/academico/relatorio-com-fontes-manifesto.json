@@ -1,12 +1,12 @@
 {
   "kind": "academic_report_with_source_listings",
-  "snapshot_sha256": "39d4d65693cc11bc81cb977c2399bae2d9a93648a1231126fb859dc913ae6b32",
-  "generated_at": "2026-11-21T01:10:36.607813-03:00",
+  "snapshot_sha256": "27141e3025639ed5d66536c1c6bed36a61363bd4465898e149bedfcbae65be7e",
+  "generated_at": "2026-11-21T02:01:53.804468-03:00",
   "submission_deadline": "2026-12-04T23:57:00-03:00",
-  "git_head": "164da62a25bd9cebf5b237173d6a0107db9fb96c",
+  "git_head": "837d7f38d0c522a92de3385989a8c7b977658b74",
   "tracked_worktree_modified": true,
   "report_source": "docs/academico/relatorio.html",
-  "report_sha256": "3cfc4187cbe949a14b1f5cd7a07012c2b3a115fa9edb8b408314c985426a5957",
+  "report_sha256": "7100816c678955ee96e683495950e964b2c75db6e8c2f6a4fdcbff0775c85910",
   "sources": [
     {
       "path": "server.py",
@@ -35,9 +35,9 @@
     {
       "path": "config.py",
       "group": "Aplicação e configuração",
-      "bytes": 7306,
-      "sha256": "19f49a610f4fe2875126f166cb428603b2209eaa43a312b3fb439acfc294f86c",
-      "lines": 160,
+      "bytes": 7844,
+      "sha256": "fb88e9dc273a5efcb4c9415ee8c78be0d56fe513e13c26a58e1a6c026cb1cb38",
+      "lines": 167,
       "notebook": false
     },
     {
@@ -123,9 +123,9 @@
     {
       "path": "core/overlay.py",
       "group": "Núcleo de visão e acompanhamento",
-      "bytes": 13859,
-      "sha256": "fb37b7d8a0cbc4af10cb4e7a4e6417c13e757a9ff42cd973ccedd64be9d0a8ce",
-      "lines": 320,
+      "bytes": 16216,
+      "sha256": "3786ce562933ef68025277929f876967593547110deae4d7baa5055e5e9d57a0",
+      "lines": 380,
       "notebook": false
     },
     {
@@ -139,17 +139,17 @@
     {
       "path": "core/remote.py",
       "group": "Núcleo de visão e acompanhamento",
-      "bytes": 12628,
-      "sha256": "8d8bd9adaae21c4444ec3b90fbc21da75f450e13f72c3735289c6e2787327538",
-      "lines": 281,
+      "bytes": 12730,
+      "sha256": "2a59d4c3b151bfe02f5292f9d1ae0ac43156df03335c34a3e003e01db2779b3b",
+      "lines": 282,
       "notebook": false
     },
     {
       "path": "core/tracker.py",
       "group": "Núcleo de visão e acompanhamento",
-      "bytes": 7374,
-      "sha256": "d744e836fd8d82a49f489ddbcbacc2e609111a99f1752576b12ff1d56ca74834",
-      "lines": 188,
+      "bytes": 7619,
+      "sha256": "2280bbccf4428d10763daf183fde35b6ba76e47f3bb31ec55c5cd6771e985bf4",
+      "lines": 191,
       "notebook": false
     },
     {
@@ -251,9 +251,9 @@
     {
       "path": "integrations/kaggle/service.py",
       "group": "Integração com GPU",
-      "bytes": 8584,
-      "sha256": "1af3d3f061749628cdf8de075430be1d5eb7a252bb6316a5f642587607e20158",
-      "lines": 217,
+      "bytes": 8898,
+      "sha256": "df71e98cac1aeb37fe991fec7a44e59aa210426dc4f5541c3d538f548e820bdf",
+      "lines": 221,
       "notebook": false
     },
     {
@@ -278,6 +278,22 @@
       "bytes": 21100,
       "sha256": "59ef82b3c4891737d1cef6f896f132bf3a188ff64ed5a0e9dc93beee43c4eb67",
       "lines": 423,
+      "notebook": false
+    },
+    {
+      "path": "evaluation/annotation.py",
+      "group": "Avaliação",
+      "bytes": 8123,
+      "sha256": "3e4738a86a1afd568343ff2bdcd7b03d7430887d17fdbd707fb5754498bfc843",
+      "lines": 171,
+      "notebook": false
+    },
+    {
+      "path": "evaluation/remote_timing.py",
+      "group": "Avaliação",
+      "bytes": 10761,
+      "sha256": "80d698f1ef67573a65e4bf9e81a13e39bf8373f7cbe6dfdb2aeb04f10d22deaf",
+      "lines": 243,
       "notebook": false
     },
     {
@@ -369,6 +385,14 @@
       "notebook": false
     },
     {
+      "path": "tests/test_measurement_tools.py",
+      "group": "Testes automatizados",
+      "bytes": 6222,
+      "sha256": "7881ab3ddacad8a085fbfd673637927cced6ca14eea85a9442b15608a0e5cd0f",
+      "lines": 147,
+      "notebook": false
+    },
+    {
       "path": "tests/test_monitoring_policy.py",
       "group": "Testes automatizados",
       "bytes": 3698,
@@ -382,6 +406,14 @@
       "bytes": 3717,
       "sha256": "05509ae1e29d8012eb9384d8ef12e1c772d16d4c4768d269e1028480fcf5c244",
       "lines": 90,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_overlay_labels.py",
+      "group": "Testes automatizados",
+      "bytes": 4212,
+      "sha256": "63801a306611749120f266450724d288ad3743cd7ec2e56bab34a7cc27a0c4df",
+      "lines": 106,
       "notebook": false
     },
     {
@@ -443,9 +475,9 @@
     {
       "path": "apresentacao/gerar_relatorio_fontes.py",
       "group": "Geração deste documento",
-      "bytes": 13407,
-      "sha256": "514acad24819d32f2205277596860553b121dc90dd77544693d7b546db40da6c",
-      "lines": 284,
+      "bytes": 13474,
+      "sha256": "69c0fddc93456c5021362bf2f0a4f6ef9734b7d563b4c1c7c2c72b31b11b61e6",
+      "lines": 285,
       "notebook": false
     },
     {
