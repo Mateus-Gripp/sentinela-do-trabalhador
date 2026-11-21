@@ -13,9 +13,6 @@ sem ZIP, código ou imagens separados).
 - [x] **Matrícula.** 23150245 preenchida na proposta e no relatório.
 - [x] **Fonte e licença dos vídeos.** Pexels, vídeos nº 10817415 (galpão) e 8965526
       (obra), licença do site. Evidência em `docs/academico/procedencia-videos.md`.
-- [ ] *(Opcional)* **Autores dos vídeos.** Abrir https://www.pexels.com/video/10817415/
-      e https://www.pexels.com/video/8965526/ no navegador e anotar o nome de cada
-      autor. A licença do Pexels não exige atribuição, mas citar é boa prática.
 - [ ] **Regenerar os documentos** depois de preencher os campos acima
       (comandos em `apresentacao/README.md`; o PDF com fontes por último).
 - [ ] **Revisar o PDF final:** capa, campos destacados em amarelo não devem restar,
