@@ -22,6 +22,11 @@ três PDFs com Chromium ou Chrome instalado localmente:
 python3 apresentacao/exportar_pdf.py --browser /caminho/chromium
 ```
 
+A proposta e o relatório seguem a formatação dos trabalhos em LaTeX da disciplina:
+capa com o brasão da UFSC, sumário com números de página, Latin Modern 12 pt
+(`docs/academico/fonts/`) e margens de 2,5 cm. O sumário é montado em duas
+passagens e exige `pypdf`, listado em `requirements-dev.txt`.
+
 O exportador também procura navegadores no PATH e no cache local do Playwright.
 Ele usa um perfil temporário separado. Em contêineres sem suporte ao sandbox do
 navegador, acrescente `--no-sandbox`. Não baixa ferramentas, fontes, modelos ou

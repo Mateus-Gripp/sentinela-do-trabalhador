@@ -40,3 +40,27 @@ def test_collection_never_reads_local_settings_or_output_files():
     assert not any(path.startswith(('tests/', 'static/', 'templates/')) for path in paths)
     assert all(not path.startswith(('output/', '.venv/', '.git/', '.aws/')) for path in paths)
     assert not {'settings_local.json', 'zones.json', '.env', 'kaggle.json'} & paths
+
+
+def test_toc_lists_headings_after_placeholder_with_pages_and_anchors():
+    from apresentacao.exportar_pdf import TOC_PLACEHOLDER, toc_entries, with_toc
+
+    document = ('<section class="capa"><h2>Fora</h2></section>' + TOC_PLACEHOLDER +
+                '<h2>Resumo</h2><h2>1. Introdução</h2><h3>5.8 Reexecução &amp; teste</h3>'
+                '<h2 class="newpage">Apêndice A – Como executar</h2><h3>C.1. config.py</h3>')
+    entries = toc_entries(document)
+    assert [(level, number, title) for level, _, number, title in entries] == [
+        (2, "", "Resumo"), (2, "1", "Introdução"), (3, "5.8", "Reexecução & teste"),
+        (2, "", "Apêndice A – Como executar"), (3, "C.1", "config.py")]
+    final = with_toc(document, {anchor: page for page, (_, anchor, _, _) in enumerate(entries, 3)})
+    assert TOC_PLACEHOLDER not in final and "<h2>Fora</h2>" in final
+    assert '<h2 class="newpage" id="sec-4">' in final
+    assert '<a href="#sec-3">Reexecução &amp; teste</a>' in final
+    assert '<span class="pg">5</span>' in final and "QZTOC" not in final
+    assert "QZTOC0004QZ" in with_toc(document, markers=True)
+
+
+def test_document_without_placeholder_is_unchanged():
+    from apresentacao.exportar_pdf import with_toc
+
+    assert with_toc("<h2>1. Sem sumário</h2>") == "<h2>1. Sem sumário</h2>"

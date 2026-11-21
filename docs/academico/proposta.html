@@ -4,50 +4,103 @@
 <meta charset="utf-8">
 <title>Proposta de Projeto – Sentinela do Trabalhador</title>
 <style>
-  @page { size: A4; margin: 2.2cm 2.3cm 2.2cm 2.3cm; }
-  :root { --ink:#1b1b1b; --muted:#555; --rule:#c9c9c9; --head:#f1f1f1; --accent:#1d4e89; }
+  /* Formatação no padrão dos trabalhos em LaTeX da disciplina: Latin Modern 12 pt,
+     margens de 2,5 cm, capa sem número e páginas numeradas no rodapé. */
+  @font-face { font-family: "LM Roman 12"; src: url("fonts/lmroman12-regular.otf"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "LM Roman 12"; src: url("fonts/lmroman12-bold.otf"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "LM Roman 12"; src: url("fonts/lmroman12-italic.otf"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "LM Roman 12"; src: url("fonts/lmroman10-bolditalic.otf"); font-weight: 700; font-style: italic; }
+  @font-face { font-family: "LM Mono 12"; src: url("fonts/lmmono12-regular.otf"); }
+  /* Símbolos matemáticos (≈, ≥, ∩, τ...) vêm da fonte matemática, como no LaTeX. */
+  @font-face { font-family: "LM Math"; src: url("fonts/latinmodern-math.otf");
+               unicode-range: U+0370-03FF, U+2190-21FF, U+2200-22FF, U+27E8-27E9; }
+  @page { size: A4; margin: 2.5cm;
+          @bottom-center { content: counter(page); font-family: "LM Roman 12", "Latin Modern Roman", serif; font-size: 11pt; color: #000; } }
+  @page :first { @bottom-center { content: none; } }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { font-family: Cambria, "Times New Roman", Times, serif; font-size: 11pt; line-height: 1.42;
-         color: var(--ink); margin: 0; background:#fff; }
-  .cover { text-align:center; border-bottom: 1.5px solid var(--ink); padding-bottom: 10px; margin-bottom: 14px; }
-  .cover .inst { font-size: 9.5pt; letter-spacing: .02em; line-height:1.35; }
-  .cover h1 { font-size: 16pt; margin: 12px auto 4px; line-height:1.25; max-width: 15.5cm; text-wrap: balance; }
-  .cover .sub { font-size: 10.5pt; color: var(--muted); }
-  h2 { font-size: 12.5pt; margin: 18px 0 6px; color: var(--accent); border-bottom: 1px solid var(--rule);
-       padding-bottom: 2px; break-after: avoid; }
-  h3 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; }
-  p { margin: 0 0 7px; text-align: justify; hyphens: auto; }
-  ul, ol { margin: 2px 0 8px 0; padding-left: 20px; }
-  li { margin-bottom: 3px; text-align: justify; }
-  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.8pt; break-inside: auto; }
-  th, td { border: 1px solid var(--rule); padding: 4px 6px; vertical-align: top; text-align: left; }
-  th { background: var(--head); font-weight: bold; }
+  body { font-family: "LM Roman 12", "LM Math", "Latin Modern Roman", "CMU Serif", Cambria, "Times New Roman", serif;
+         font-size: 12pt; line-height: 1.3; color: #000; margin: 0; background: #fff; }
+  a { color: #1f1fa8; text-decoration: none; }
+
+  .capa { height: 24.5cm; display: flex; flex-direction: column; align-items: center; text-align: center; break-after: page; }
+  .capa .brasao { width: 3.5cm; }
+  .capa .instituicao { margin-top: 1cm; font-size: 14.4pt; line-height: 1.15; }
+  .capa .tipo { margin-top: 3cm; font-size: 20.7pt; font-weight: 700; }
+  .capa .subtitulo { margin-top: .3cm; font-size: 14.4pt; max-width: 15cm; line-height: 1.2; }
+  .capa .projeto { margin-top: 1cm; font-size: 17.3pt; font-weight: 700; }
+  .capa .autoria { margin-top: auto; font-size: 12pt; line-height: 1.3; }
+  .capa .autoria p { text-align: center; margin: 0 0 8pt; }
+  .capa .local { margin-top: auto; font-size: 12pt; line-height: 1.3; }
+
+  nav.sumario { break-after: page; }
+  nav.sumario .titulo { font-size: 17.3pt; font-weight: 700; margin: 0 0 14pt; }
+  nav.sumario .item { display: flex; align-items: baseline; gap: .4em; }
+  nav.sumario .n1 { font-weight: 700; margin-top: 9pt; }
+  nav.sumario .n2 { margin-left: 1.6em; margin-top: 1pt; }
+  nav.sumario .num { min-width: 1.9em; }
+  nav.sumario .n2 .num { min-width: 2.3em; }
+  nav.sumario .pontos { flex: 1; align-self: flex-end; height: .9em; margin-bottom: .22em;
+                       background: radial-gradient(circle, #000 .55pt, transparent .7pt) left bottom / 5pt 2pt repeat-x; }
+  nav.sumario .n1 .pontos { background: none; }
+  nav.sumario .pg { min-width: 1.4em; text-align: right; color: #000; }
+
+  h2 { font-size: 17.3pt; font-weight: 700; margin: 24pt 0 10pt; break-after: avoid; color: #000; }
+  h2.newpage { break-before: page; }
+  h3 { font-size: 14.4pt; font-weight: 700; margin: 15pt 0 6pt; break-after: avoid; }
+  h4 { font-size: 12pt; font-weight: 700; margin: 10pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 8pt; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 2pt 0 8pt; padding-left: 1.6em; }
+  li { margin-bottom: 3pt; text-align: justify; }
+  .palavras-chave { margin-top: 4pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 10.5pt; line-height: 1.2;
+          border-top: 1.2pt solid #000; border-bottom: 1.2pt solid #000; }
+  th, td { border: none; padding: 3pt 6pt; vertical-align: top; text-align: left; }
+  th { border-bottom: .6pt solid #000; font-weight: 700; }
   tr { break-inside: avoid; }
+  tr:first-child, tr:nth-child(2) { break-after: avoid; }
+  h2 + table, h3 + table { break-before: avoid; }
+  .cap { font-size: 10.5pt; text-align: center; margin: 3pt 0 12pt; }
+  .tcap { font-size: 10.5pt; text-align: center; margin: 12pt 0 2pt; break-after: avoid; }
+  .note { font-size: 10.5pt; margin: 4pt 0 10pt; }
+  figure { margin: 8pt 0 4pt; text-align: center; break-inside: avoid; }
+  figure img { max-width: 92%; }
+  figcaption { font-size: 10.5pt; margin-top: 4pt; }
+  .two { display: flex; gap: 10px; justify-content: center; align-items: flex-start; }
+  .two img { max-height: 6.2cm; }
+  .eq { text-align: center; margin: 6pt 0 9pt; font-style: italic; }
   .ph { background: #fff1a8; padding: 0 2px; }
-  .note { font-size: 9.6pt; color: var(--muted); border-left: 3px solid var(--rule); padding: 3px 0 3px 8px; margin: 6px 0 10px; }
-  figure { margin: 8px 0 12px; text-align: center; break-inside: avoid; }
-  figure img { max-width: 92%; border: 1px solid var(--rule); }
-  figcaption { font-size: 9.5pt; color: var(--muted); margin-top: 4px; }
-  .refs li { font-size: 9.8pt; text-align: left; }
-  .ok { color: #1f6f3a; font-weight: bold; }
-  .partial { color: #8a5a00; font-weight: bold; }
-  .no { color: #8a1f1f; font-weight: bold; }
-  svg text { font-family: Cambria, "Times New Roman", serif; }
+  .refs li { text-align: left; }
+  .ok { font-weight: 700; }
+  .partial, .no { font-style: italic; }
+  svg text { font-family: "LM Roman 12", "Latin Modern Roman", serif; }
+  svg text.t { font-size: 11px; fill: #000; }
+  svg text.m { font-size: 10px; fill: #333; }
+  svg text.h { font-size: 12px; font-weight: 700; fill: #000; }
+  code, pre { font-family: "LM Mono 12", "Latin Modern Mono", "DejaVu Sans Mono", monospace; }
+  code { font-size: 10.5pt; }
+  pre.code { font-size: 9pt; line-height: 1.25; white-space: pre-wrap; word-break: break-all; margin: 0 0 8pt; }
+  h3.src { font-size: 11pt; margin: 14px 0 3px; }
 </style>
 </head>
 <body>
 
-<div class="cover">
-  <div class="inst">
-    UNIVERSIDADE FEDERAL DE SANTA CATARINA — CENTRO TECNOLÓGICO<br>
+<section class="capa">
+  <img class="brasao" src="img/brasao-ufsc.png" alt="Brasão da Universidade Federal de Santa Catarina">
+  <div class="instituicao"><b>UNIVERSIDADE FEDERAL DE SANTA CATARINA</b><br>
     Departamento de Engenharia Elétrica e Eletrônica<br>
-    EEL7815 – Projeto Nível I em Controle e Processamento de Sinais — 2026.2 — Prof. Joceli Mayer
+    Projeto Nível I em Cont. e Proc. de Sinais I</div>
+  <div class="tipo">Proposta de Projeto</div>
+  <div class="subtitulo">Verificação automatizada do uso de EPI em vídeo por estimativa de pose e segmentação de cor</div>
+  <div class="projeto">Sentinela do Trabalhador</div>
+  <div class="autoria">
+    <p><b>Acadêmico:</b><br>Mateus Gripp Pereira<br>Matrícula: 23150245</p>
+    <p><b>Professor:</b> Joceli Mayer<br><b>Disciplina:</b> EEL7815 – Semestre 2026.2</p>
   </div>
-  <h1>Sentinela do Trabalhador: verificação automatizada do uso de EPI em vídeo por estimativa de pose e segmentação de cor</h1>
-  <div class="sub">Proposta de Projeto — Tema 3: Monitoramento automatizado de áreas com detecção de movimento, eventos e incidentes</div>
-</div>
+  <div class="local">Florianópolis<br>Novembro de 2026</div>
+</section>
 
-<p class="note"><b>Revisão de 21/11/2026.</b> Trabalho individual de Mateus Gripp Pereira. Fonte acadêmica atualizada para o comportamento corrigido. Os resultados abaixo são históricos; em 21/11/2026, a reexecução do mesmo protocolo com o código corrigido reproduziu os mesmos vereditos e alertas. A submissão do relatório com programas fontes vence em <b>04/12/2026 às 23:57 (America/Sao_Paulo)</b>, somente em PDF ou notebook.</p>
+<nav class="sumario"></nav>
 <h2>1. Título e Autoria</h2>
 <p><b>Título:</b> Sentinela do Trabalhador: verificação automatizada do uso de EPI em vídeo por estimativa de pose e segmentação de cor.</p>
 <p><b>Modalidade:</b> trabalho individual.</p>
@@ -56,7 +109,7 @@
   <tr><td>Mateus Gripp Pereira</td><td>23150245</td>
       <td>Desenvolvimento do projeto e integração do sistema, com identificação dos modelos pré-treinados, bibliotecas e demais componentes de terceiros.</td></tr>
 </table>
-<p class="note">A autoria individual do projeto não implica autoria dos componentes externos. O modelo de pose é utilizado com pesos públicos pré-treinados, sem treinamento adicional pelo autor.</p>
+<p class="note"><b>Nota.</b> A autoria individual do projeto não implica autoria dos componentes externos. O modelo de pose é utilizado com pesos públicos pré-treinados, sem treinamento adicional pelo autor.</p>
 
 <h2>2. Introdução</h2>
 <p>O uso de Equipamentos de Proteção Individual (EPI) é obrigatório em diversas atividades industriais e logísticas. No Brasil, a Norma Regulamentadora nº 6 (NR-6) atribui ao empregador o dever de fornecer o EPI adequado e de exigir seu uso [1]. Essa exigência costuma depender de supervisão humana, que é intermitente, enquanto muitos ambientes já possuem câmeras de circuito fechado (CFTV) cujas imagens raramente são analisadas em tempo real.</p>
@@ -85,7 +138,7 @@
   <tr><td>CPU Intel i7-10510U, entrada do modelo 1280 px</td><td>≈ 335 ms</td><td>≈ 3 análises/s</td></tr>
   <tr><td>GPU NVIDIA T4 (Kaggle) via internet, 4 análises simultâneas no ensaio</td><td>≈ 60 ms de <code>inference_ms</code> (só a detecção no serviço), contidos numa duração total de 250–450 ms por requisição</td><td>≈ 12 análises/s, vídeo exibido a ≈ 11 FPS</td></tr>
 </table>
-<p class="note">Na linha da GPU, <code>inference_ms</code> é o tempo de <code>detect()</code> medido no serviço, e a duração total vai do envio pelo computador local até a resposta, incluindo serviço, túnel e internet. Os 60 ms já estão dentro dos 250–450 ms e não se somam a eles. São observações declaradas, sem registro bruto preservado nem nova medição; um texto anterior da integração citava 250–400 ms para a mesma ida e volta.</p>
+<p class="note"><b>Nota.</b> Na linha da GPU, <code>inference_ms</code> é o tempo de <code>detect()</code> medido no serviço, e a duração total vai do envio pelo computador local até a resposta, incluindo serviço, túnel e internet. Os 60 ms já estão dentro dos 250–450 ms e não se somam a eles. São observações declaradas, sem registro bruto preservado nem nova medição; um texto anterior da integração citava 250–400 ms para a mesma ida e volta.</p>
 <p>A suíte automatizada verifica geometria, rastreamento, zonas, estados inconclusivos, duração, fluxo óptico, a interface web e o protocolo com a GPU remota. A execução histórica tinha 144 testes aprovados; consulte o CI e execute <code>.venv/bin/python -m pytest -q</code> para verificar a revisão atual. Esses testes verificam comportamento de software, não acurácia em campo.</p>
 <h3>3.4 O que o projeto não entrega</h3>
 <ul>

@@ -4,71 +4,106 @@
 <meta charset="utf-8">
 <title>Relatório Final – Sentinela do Trabalhador</title>
 <style>
-  @page { size: A4; margin: 2.2cm 2.2cm 2.2cm 2.2cm; }
-  :root { --ink:#1b1b1b; --muted:#52514e; --rule:#c9c9c9; --head:#f1f1f1; --accent:#1d4e89; }
+  /* Formatação no padrão dos trabalhos em LaTeX da disciplina: Latin Modern 12 pt,
+     margens de 2,5 cm, capa sem número e páginas numeradas no rodapé. */
+  @font-face { font-family: "LM Roman 12"; src: url("fonts/lmroman12-regular.otf"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "LM Roman 12"; src: url("fonts/lmroman12-bold.otf"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "LM Roman 12"; src: url("fonts/lmroman12-italic.otf"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "LM Roman 12"; src: url("fonts/lmroman10-bolditalic.otf"); font-weight: 700; font-style: italic; }
+  @font-face { font-family: "LM Mono 12"; src: url("fonts/lmmono12-regular.otf"); }
+  /* Símbolos matemáticos (≈, ≥, ∩, τ...) vêm da fonte matemática, como no LaTeX. */
+  @font-face { font-family: "LM Math"; src: url("fonts/latinmodern-math.otf");
+               unicode-range: U+0370-03FF, U+2190-21FF, U+2200-22FF, U+27E8-27E9; }
+  @page { size: A4; margin: 2.5cm;
+          @bottom-center { content: counter(page); font-family: "LM Roman 12", "Latin Modern Roman", serif; font-size: 11pt; color: #000; } }
+  @page :first { @bottom-center { content: none; } }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { font-family: Cambria, "Times New Roman", Times, serif; font-size: 11pt; line-height: 1.42; color: var(--ink); margin: 0; background: #fff; }
-  .cover { height: 25cm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; break-after: page; }
-  .cover .inst { font-size: 11pt; line-height: 1.5; }
-  .cover h1 { font-size: 21pt; line-height: 1.25; margin: 0 auto; max-width: 15cm; text-wrap: balance; }
-  .cover .kind { font-size: 13pt; color: var(--muted); margin-top: 10px; }
-  .cover table { width: 70%; margin: 0 auto; font-size: 10.5pt; }
-  h2 { font-size: 13.5pt; margin: 20px 0 7px; color: var(--accent); border-bottom: 1px solid var(--rule); padding-bottom: 2px; break-after: avoid; }
+  body { font-family: "LM Roman 12", "LM Math", "Latin Modern Roman", "CMU Serif", Cambria, "Times New Roman", serif;
+         font-size: 12pt; line-height: 1.3; color: #000; margin: 0; background: #fff; }
+  a { color: #1f1fa8; text-decoration: none; }
+
+  .capa { height: 24.5cm; display: flex; flex-direction: column; align-items: center; text-align: center; break-after: page; }
+  .capa .brasao { width: 3.5cm; }
+  .capa .instituicao { margin-top: 1cm; font-size: 14.4pt; line-height: 1.15; }
+  .capa .tipo { margin-top: 3cm; font-size: 20.7pt; font-weight: 700; }
+  .capa .subtitulo { margin-top: .3cm; font-size: 14.4pt; max-width: 15cm; line-height: 1.2; }
+  .capa .projeto { margin-top: 1cm; font-size: 17.3pt; font-weight: 700; }
+  .capa .autoria { margin-top: auto; font-size: 12pt; line-height: 1.3; }
+  .capa .autoria p { text-align: center; margin: 0 0 8pt; }
+  .capa .local { margin-top: auto; font-size: 12pt; line-height: 1.3; }
+
+  nav.sumario { break-after: page; }
+  nav.sumario .titulo { font-size: 17.3pt; font-weight: 700; margin: 0 0 14pt; }
+  nav.sumario .item { display: flex; align-items: baseline; gap: .4em; }
+  nav.sumario .n1 { font-weight: 700; margin-top: 9pt; }
+  nav.sumario .n2 { margin-left: 1.6em; margin-top: 1pt; }
+  nav.sumario .num { min-width: 1.9em; }
+  nav.sumario .n2 .num { min-width: 2.3em; }
+  nav.sumario .pontos { flex: 1; align-self: flex-end; height: .9em; margin-bottom: .22em;
+                       background: radial-gradient(circle, #000 .55pt, transparent .7pt) left bottom / 5pt 2pt repeat-x; }
+  nav.sumario .n1 .pontos { background: none; }
+  nav.sumario .pg { min-width: 1.4em; text-align: right; color: #000; }
+
+  h2 { font-size: 17.3pt; font-weight: 700; margin: 24pt 0 10pt; break-after: avoid; color: #000; }
   h2.newpage { break-before: page; }
-  h3 { font-size: 11.3pt; margin: 13px 0 5px; break-after: avoid; }
-  p { margin: 0 0 7px; text-align: justify; hyphens: auto; }
-  ul, ol { margin: 2px 0 8px 0; padding-left: 22px; }
-  li { margin-bottom: 3px; text-align: justify; }
-  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.5pt; }
-  th, td { border: 1px solid var(--rule); padding: 3px 6px; vertical-align: top; text-align: left; }
-  th { background: var(--head); }
+  h3 { font-size: 14.4pt; font-weight: 700; margin: 15pt 0 6pt; break-after: avoid; }
+  h4 { font-size: 12pt; font-weight: 700; margin: 10pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 8pt; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 2pt 0 8pt; padding-left: 1.6em; }
+  li { margin-bottom: 3pt; text-align: justify; }
+  .palavras-chave { margin-top: 4pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 10.5pt; line-height: 1.2;
+          border-top: 1.2pt solid #000; border-bottom: 1.2pt solid #000; }
+  th, td { border: none; padding: 3pt 6pt; vertical-align: top; text-align: left; }
+  th { border-bottom: .6pt solid #000; font-weight: 700; }
   tr { break-inside: avoid; }
-  .cap { font-size: 9.5pt; color: var(--muted); text-align: center; margin: 3px 0 12px; }
-  .tcap { font-size: 9.5pt; color: var(--muted); margin: 10px 0 2px; break-after: avoid; }
-  figure { margin: 8px 0 4px; text-align: center; break-inside: avoid; }
-  figure img { max-width: 100%; border: 1px solid var(--rule); }
+  tr:first-child, tr:nth-child(2) { break-after: avoid; }
+  h2 + table, h3 + table { break-before: avoid; }
+  .cap { font-size: 10.5pt; text-align: center; margin: 3pt 0 12pt; }
+  .tcap { font-size: 10.5pt; text-align: center; margin: 12pt 0 2pt; break-after: avoid; }
+  .note { font-size: 10.5pt; margin: 4pt 0 10pt; }
+  figure { margin: 8pt 0 4pt; text-align: center; break-inside: avoid; }
+  figure img { max-width: 92%; }
+  figcaption { font-size: 10.5pt; margin-top: 4pt; }
   .two { display: flex; gap: 10px; justify-content: center; align-items: flex-start; }
   .two img { max-height: 6.2cm; }
-  .eq { text-align: center; margin: 6px 0 9px; font-style: italic; }
+  .eq { text-align: center; margin: 6pt 0 9pt; font-style: italic; }
   .ph { background: #fff1a8; padding: 0 2px; }
-  .abstract { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 8px 0; margin-bottom: 10px; }
-  .refs li { font-size: 9.6pt; text-align: left; }
-  svg text.t { font: 11px Cambria, "Times New Roman", serif; fill: #1b1b1b; }
-  svg text.m { font: 10px Cambria, "Times New Roman", serif; fill: #52514e; }
-  svg text.h { font: bold 12px Cambria, "Times New Roman", serif; fill: #1b1b1b; }
-  h3.src { font-size: 10pt; margin: 14px 0 3px; }
-  h3.src code { font-size: 9.5pt; }
-  pre.code { font-family: Consolas, "DejaVu Sans Mono", "Courier New", monospace; font-size: 6.9pt; line-height: 1.28;
-             white-space: pre-wrap; word-break: break-all; margin: 0 0 6px; padding: 4px 6px 4px 0; border-top: 1px solid var(--rule); }
-  pre.code .ln { display: inline-block; width: 3.4em; padding-right: .8em; text-align: right; color: #9a9893; user-select: none; }
-  code { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 9.5pt; }
+  .refs li { text-align: left; }
+  .ok { font-weight: 700; }
+  .partial, .no { font-style: italic; }
+  svg text { font-family: "LM Roman 12", "Latin Modern Roman", serif; }
+  svg text.t { font-size: 11px; fill: #000; }
+  svg text.m { font-size: 10px; fill: #333; }
+  svg text.h { font-size: 12px; font-weight: 700; fill: #000; }
+  code, pre { font-family: "LM Mono 12", "Latin Modern Mono", "DejaVu Sans Mono", monospace; }
+  code { font-size: 10.5pt; }
+  pre.code { font-size: 9pt; line-height: 1.25; white-space: pre-wrap; word-break: break-all; margin: 0 0 8pt; }
+  h3.src { font-size: 11pt; margin: 14px 0 3px; }
 </style>
 </head>
 <body>
 
-<section class="cover">
-  <div class="inst">
-    UNIVERSIDADE FEDERAL DE SANTA CATARINA<br>
-    CENTRO TECNOLÓGICO<br>
+<section class="capa">
+  <img class="brasao" src="img/brasao-ufsc.png" alt="Brasão da Universidade Federal de Santa Catarina">
+  <div class="instituicao"><b>UNIVERSIDADE FEDERAL DE SANTA CATARINA</b><br>
     Departamento de Engenharia Elétrica e Eletrônica<br>
-    EEL7815 – Projeto Nível I em Controle e Processamento de Sinais<br>
-    Prof. Joceli Mayer
+    Projeto Nível I em Cont. e Proc. de Sinais I</div>
+  <div class="tipo">Relatório Final</div>
+  <div class="subtitulo">Verificação automatizada do uso de EPI em vídeo por estimativa de pose e segmentação de cor</div>
+  <div class="projeto">Sentinela do Trabalhador</div>
+  <div class="autoria">
+    <p><b>Acadêmico:</b><br>Mateus Gripp Pereira<br>Matrícula: 23150245</p>
+    <p><b>Professor:</b> Joceli Mayer<br><b>Disciplina:</b> EEL7815 – Semestre 2026.2</p>
   </div>
-  <div>
-    <h1>Sentinela do Trabalhador: verificação automatizada do uso de EPI em vídeo por estimativa de pose e segmentação de cor</h1>
-    <div class="kind">Relatório final de projeto, com resultados, discussão e programas fontes</div>
-  </div>
-  <table>
-    <tr><th>Autor — trabalho individual</th><th>Matrícula</th></tr>
-    <tr><td>Mateus Gripp Pereira</td><td>23150245</td></tr>
-  </table>
-  <div class="inst">Florianópolis, 2026.2</div>
+  <div class="local">Florianópolis<br>Novembro de 2026</div>
 </section>
 
-<p class="cap"><b>Revisão documental de 21/11/2026.</b> Trabalho individual de Mateus Gripp Pereira. Os resultados das Seções 4–6 são evidência histórica da versão anterior às correções de estados inconclusivos, duração e conformidade por zona. A descrição do comportamento atual está identificada na Seção 3. A Seção 5.8 reexecuta o mesmo protocolo com o código corrigido: os resultados foram idênticos, com a mesma amostra e as mesmas limitações. A atividade exige um PDF ou notebook com descrição, resultados, discussão e programas fontes, com vencimento em <b>04/12/2026 às 23:57 (America/Sao_Paulo)</b>.</p>
-<div class="abstract">
-<p><b>Resumo.</b> Este relatório descreve o Sentinela do Trabalhador, um protótipo que avalia em vídeo, por pessoa, o uso de capacete e de colete refletivo; as luvas permanecem experimentais. O modelo pré-treinado YOLOv8n-pose localiza pessoas e 17 pontos corporais. Nas regiões delimitadas por esses pontos, as regras do projeto aplicam segmentação HSV, morfologia e limiarização de cobertura para decidir sobre os EPIs. Um rastreador por sobreposição de caixas estabiliza os vereditos, e a revisão atual calcula a duração da não conformidade pelo tempo da fonte. Na avaliação histórica de dois vídeos, os vereditos estabilizados coincidiram com a referência nos 738 pares pessoa–quadro atribuídos às quatro pessoas de referência; as detecções extras não entram nessa contagem e produziram alertas falsos. Não havia pessoas sem capacete, e apenas uma pessoa estava sem colete. A separação entre esses vídeos e os usados no ajuste é declarada no registro original, mas não possui trilha completa para verificação. A reexecução desse protocolo com o código corrigido reproduziu exatamente as mesmas pontuações, vereditos e alertas. A medição histórica em CPU registrou cerca de 188 ms por análise com entrada de 768 px. O registro de uso da GPU remota relata cerca de 12 análises por segundo com quatro requisições simultâneas, sem dados brutos que permitam conferir essa medição. Os resultados demonstram o funcionamento nas cenas estudadas, sem estabelecer acurácia geral ou validação em campo.</p>
-</div>
+<nav class="sumario"></nav>
+<h2>Resumo</h2>
+<p>Este relatório descreve o Sentinela do Trabalhador, um protótipo que avalia em vídeo, por pessoa, o uso de capacete e de colete refletivo; as luvas permanecem experimentais. O modelo pré-treinado YOLOv8n-pose localiza pessoas e 17 pontos corporais. Nas regiões delimitadas por esses pontos, as regras do projeto aplicam segmentação HSV, morfologia e limiarização de cobertura para decidir sobre os EPIs. Um rastreador por sobreposição de caixas estabiliza os vereditos, e a revisão atual calcula a duração da não conformidade pelo tempo da fonte. Na avaliação histórica de dois vídeos, os vereditos estabilizados coincidiram com a referência nos 738 pares pessoa–quadro atribuídos às quatro pessoas de referência; as detecções extras não entram nessa contagem e produziram alertas falsos. Não havia pessoas sem capacete, e apenas uma pessoa estava sem colete. A separação entre esses vídeos e os usados no ajuste é declarada no registro original, mas não possui trilha completa para verificação. A reexecução desse protocolo com o código corrigido reproduziu exatamente as mesmas pontuações, vereditos e alertas. A medição histórica em CPU registrou cerca de 188 ms por análise com entrada de 768 px. O registro de uso da GPU remota relata cerca de 12 análises por segundo com quatro requisições simultâneas, sem dados brutos que permitam conferir essa medição. Os resultados demonstram o funcionamento nas cenas estudadas, sem estabelecer acurácia geral ou validação em campo.</p>
+<p class="palavras-chave"><b>Palavras-chave:</b> equipamento de proteção individual; estimativa de pose; segmentação HSV; rastreamento; monitoramento por vídeo.</p>
 
 <h2>1. Introdução</h2>
 <p>O uso de Equipamentos de Proteção Individual (EPI) é obrigatório em diversas atividades industriais, logísticas e da construção civil. A Norma Regulamentadora nº 6 (NR-6) atribui ao empregador o dever de fornecer o EPI adequado e de exigir seu uso [1]. Essa exigência depende, na prática, de supervisão humana intermitente, enquanto muitos desses ambientes já possuem câmeras cujas imagens raramente são analisadas em tempo real.</p>
@@ -214,7 +249,7 @@
 <p>Essa reexecução confirma a reprodutibilidade dos resultados com o código corrigido, não uma acurácia geral: o protocolo, a amostra e as limitações são os mesmos, incluindo a atribuição pelas duas maiores caixas e a ausência de pessoas sem capacete. Os tempos registrados nessa execução não substituem a Tabela 5, pois as condições de execução diferem. O resultado completo está em <code>evaluation/results/current/reexecucao-protocolo-historico.json</code> (SHA256 <code>6dcc0b69…c2183</code>).</p>
 
 <h3>5.9 Testes automatizados</h3>
-<p>Na verificação da revisão corrigida, realizada em 21/11/2026, passaram <b>217 testes Python</b> (pytest) e <b>4 testes JavaScript</b> dos eventos do painel; a análise estática com Ruff também passou. Esses testes verificam comportamento de software, não acurácia dos EPIs em campo. A cobertura inclui geometria das regiões, rastreamento, votação, duração por timestamps, a regressão em que a ausência passa do colete para o capacete sem análise conforme (o tempo global da pessoa não é rotulado como duração do capacete), a posição dos rótulos dentro do quadro, estados inconclusivos, requisitos de zonas, luvas, fluxo óptico, encerramento do servidor, rotas web, avaliação e protocolo com a GPU remota. Há também verificações da geração do relatório, incluindo a exclusão de saídas de execução do notebook e de configurações locais das listagens. O protocolo tem verificações de autenticação, validação de entradas e respostas, descarte de respostas fora de ordem e reaproveitamento de conexão. A execução histórica anterior tinha 144 testes Python; ela permanece distinta dos resultados da revisão corrigida. As contagens podem mudar em revisões posteriores e devem ser conferidas pelos comandos do Apêndice A.</p>
+<p>Na verificação da revisão corrigida, realizada em 21/11/2026, passaram <b>219 testes Python</b> (pytest) e <b>4 testes JavaScript</b> dos eventos do painel; a análise estática com Ruff também passou. Esses testes verificam comportamento de software, não acurácia dos EPIs em campo. A cobertura inclui geometria das regiões, rastreamento, votação, duração por timestamps, a regressão em que a ausência passa do colete para o capacete sem análise conforme (o tempo global da pessoa não é rotulado como duração do capacete), a posição dos rótulos dentro do quadro, estados inconclusivos, requisitos de zonas, luvas, fluxo óptico, encerramento do servidor, rotas web, avaliação e protocolo com a GPU remota. Há também verificações da geração do relatório, incluindo a exclusão de saídas de execução do notebook e de configurações locais das listagens. O protocolo tem verificações de autenticação, validação de entradas e respostas, descarte de respostas fora de ordem e reaproveitamento de conexão. A execução histórica anterior tinha 144 testes Python; ela permanece distinta dos resultados da revisão corrigida. As contagens podem mudar em revisões posteriores e devem ser conferidas pelos comandos do Apêndice A.</p>
 
 <h2>6. Discussão</h2>
 <p><b>O que os resultados mostram.</b> Nos dois vídeos históricos, os vereditos estabilizados coincidiram com a referência nos pares atribuídos às quatro pessoas, inclusive para uma pessoa com capacete e sem colete. As detecções extras, apresentadas separadamente, não entram nessa contagem e podem gerar alertas falsos. A pose fornece referências espaciais para posicionar as regiões de ombros, tronco e cabeça nas cenas de frente e de costas. Não foi feito um experimento de ablação comparando o método com e sem pose; portanto, essa observação não permite quantificar o ganho obtido por ela.</p>
@@ -257,10 +292,10 @@
 .venv/bin/python -m pytest -q
 node --test tests/dashboard.test.cjs
 python3 -m evaluation.evaluate historical</pre>
-<p>Os testes JavaScript exigem também Node.js, usado pelo comando <code>node</code>. A recontagem histórica confere os registros preservados; ela não executa novamente a inferência antiga. A reexecução da Seção 5.8 usa <code>python3 -m evaluation.rerun</code> com os dois vídeos originais e os pesos locais do modelo. Uma nova avaliação usa vídeos originais, caixas e estados de EPI anotados por uma pessoa, conforme o formato documentado em <code>evaluation/README.md</code>; <code>python3 -m evaluation.annotation modelo</code> prepara o arquivo de anotação e <code>verificar</code> o confere antes da avaliação. Pesos do modelo e vídeos são entradas externas ao código transcrito neste PDF. O envio à atividade é realizado apenas no formato permitido: <b>PDF ou notebook</b>, sem arquivos de código, imagens ou outros anexos separados.</p>
+<p>Os testes JavaScript exigem também Node.js, usado pelo comando <code>node</code>. A recontagem histórica confere os registros preservados; ela não executa novamente a inferência antiga. A reexecução da Seção 5.8 usa <code>python3 -m evaluation.rerun</code> com os dois vídeos originais e os pesos locais do modelo. Uma nova avaliação usa vídeos originais, caixas e estados de EPI anotados por uma pessoa, conforme o formato documentado em <code>evaluation/README.md</code>; <code>python3 -m evaluation.annotation modelo</code> prepara o arquivo de anotação e <code>verificar</code> o confere antes da avaliação. Pesos do modelo e vídeos são entradas externas ao código transcrito neste PDF.</p>
 
 <h2 class="newpage">Apêndice B – Mapa dos programas fontes</h2>
-<p>Este mapa organiza os programas e mantém links de navegação para a versão HTML compacta. Para a atividade de submissão, o mapa ou um link para o repositório, isoladamente, não substitui os programas fontes: a versão <code>relatorio-com-fontes.pdf</code> incorpora no Apêndice C o núcleo do processamento (<code>config.py</code> e os módulos de <code>core/</code> responsáveis por detecção, regiões, segmentação, decisão, rastreamento, zonas, fluxo óptico e captura), com índice e identificação de integridade; os demais programas permanecem no repositório. Assim, descrição, resultados, discussão e código são lidos no mesmo PDF. O repositório é uma referência adicional; não é necessário enviar ZIP, imagens ou arquivos de código separados à atividade. O histórico numérico não deve ser atribuído automaticamente à revisão corrigida.</p>
+<p>Este mapa organiza os programas e mantém links de navegação para a versão HTML compacta. Para a atividade de submissão, o mapa ou um link para o repositório, isoladamente, não substitui os programas fontes: a versão <code>relatorio-com-fontes.pdf</code> incorpora no Apêndice C o núcleo do processamento (<code>config.py</code> e os módulos de <code>core/</code> responsáveis por detecção, regiões, segmentação, decisão, rastreamento, zonas, fluxo óptico e captura), com índice e identificação de integridade; os demais programas permanecem no repositório. Assim, descrição, resultados, discussão e código são lidos no mesmo PDF. O histórico numérico não deve ser atribuído automaticamente à revisão corrigida.</p>
 <table><tr><th>Arquivo ou pasta</th><th>Responsabilidade</th></tr>
 <tr><td><a href="../../config.py"><code>config.py</code></a></td><td>Configuração e limites</td></tr>
 <tr><td><a href="../../core/detector.py"><code>core/detector.py</code></a></td><td>Pose, regiões, máscaras e estados de EPI</td></tr>
@@ -273,6 +308,6 @@ python3 -m evaluation.evaluate historical</pre>
 <tr><td><a href="../../core/remote.py"><code>core/remote.py</code></a>, <a href="../../integrations/kaggle/README.md"><code>integrations/kaggle/</code></a></td><td>Protocolo, notebook, serviço e empacotamento remoto</td></tr>
 <tr><td><a href="../../evaluation/README.md"><code>evaluation/</code></a>, <a href="../../tests/"><code>tests/</code></a></td><td>Evidência histórica, protocolo de novas avaliações e testes de software</td></tr>
 </table>
-<p>Referência adicional: <a href="https://github.com/Mateus-Gripp/sentinela-do-trabalhador">repositório do projeto</a>. O Apêndice C da versão de submissão é gerado automaticamente dos arquivos atuais do núcleo, evitando transcrever uma revisão antiga. O arquivo <code>settings_local.json</code>, credenciais, pesos do modelo e vídeos não fazem parte das listagens de código. A atividade encerra em <b>04/12/2026 às 23:57 (America/Sao_Paulo)</b>.</p>
+<p>Referência adicional: <a href="https://github.com/Mateus-Gripp/sentinela-do-trabalhador">repositório do projeto</a>. O Apêndice C da versão de submissão é gerado automaticamente dos arquivos atuais do núcleo, evitando transcrever uma revisão antiga. O arquivo <code>settings_local.json</code>, credenciais, pesos do modelo e vídeos não fazem parte das listagens de código.</p>
 </body>
 </html>

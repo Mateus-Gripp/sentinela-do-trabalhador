@@ -136,25 +136,24 @@ def manifest(sources, report):
 
 PRINT_STYLES = """
 <style>
-@page { @bottom-center { content: counter(page) " / " counter(pages);
-  font: 9pt Arial, sans-serif; color: #52514e; } }
 .source-index { font-size: 9pt; }
 .source-index td:first-child { overflow-wrap: anywhere; }
 .source-entry { break-before: page; }
 .source-entry h3 { font-size: 13pt; margin-top: 0; }
 .source-entry h4 { font-size: 10pt; break-after: avoid; }
-.source-meta { font: 8pt Arial, sans-serif; overflow-wrap: anywhere; text-align: left; }
-.source-code { font-family: "DejaVu Sans Mono", Consolas, monospace;
-  font-size: 8pt; line-height: 1.38; font-variant-ligatures: none;
+.source-meta { font-size: 9pt; overflow-wrap: anywhere; text-align: left; }
+.source-code { font-family: "LM Mono 12", "Latin Modern Mono", "DejaVu Sans Mono", monospace;
+  font-size: 8.5pt; line-height: 1.38; font-variant-ligatures: none;
   white-space: normal; margin: 8px 0 0; border-top: 1px solid #c9c9c9; padding: 6px 0 0;
   text-align: left; hyphens: none; }
 .source-line { display: block; position: relative; padding-left: 3.9em;
   min-height: 1.38em; white-space: pre-wrap; overflow-wrap: anywhere;
   word-break: break-all; tab-size: 4; }
 .source-line::before { content: attr(data-line); position: absolute; left: 0;
-  width: 3.1em; text-align: right; color: #737373; font-size: 7pt; }
+  width: 3.1em; text-align: right; color: #555; font-size: 7.5pt; }
 .source-empty { font-style: italic; }
 .snapshot { padding: 8px; border: 1px solid #c9c9c9; background: #f7f7f7; }
+.snapshot p { text-align: left; hyphens: none; }
 .snapshot code { font-size: 8pt; overflow-wrap: anywhere; }
 </style>
 """
@@ -185,8 +184,6 @@ def build_document(report, sources, metadata):
         'distribuídos no repositório. A execução da aplicação também exige os recursos externos '
         'indicados no Apêndice A. O PDF permite examinar o relatório e os fontes sem anexos separados; '
         'não substitui esses dados de entrada para executar os experimentos.</p>'
-        '<p>Para esta atividade, enviar somente o PDF. Prazo informado: '
-        '<b>04/12/2026, às 23h57 (America/Sao_Paulo)</b>.</p>'
     )
     head = metadata.get("git_head") or "não disponível"
     snapshot = metadata["snapshot_sha256"]
@@ -242,17 +239,20 @@ def main():
         sources = collect_sources()
         metadata = manifest(sources, report)
         target = ACADEMIC / STEM
-        target.with_suffix('.html').write_text(build_document(report, sources, metadata), encoding="utf-8")
+        document = build_document(report, sources, metadata)
+        target.with_suffix('.html').write_text(document, encoding="utf-8")
         (ACADEMIC / f"{STEM}-manifesto.json").write_text(
             json.dumps(metadata, ensure_ascii=False, indent=2) + '\n', encoding="utf-8")
         print(f"{len(sources)} fontes incorporados em {target.with_suffix('.html').relative_to(ROOT)}")
         if not args.html_only:
             if __package__:
-                from .exportar_pdf import browser_path, print_html
+                from .exportar_pdf import browser_path, print_document
             else:
-                from exportar_pdf import browser_path, print_html
-            print_html(browser_path(args.browser), target.with_suffix('.html'),
-                       target.with_suffix('.pdf'), args.no_sandbox)
+                from exportar_pdf import browser_path, print_document
+            final = print_document(browser_path(args.browser), target.with_suffix('.html'),
+                                   target.with_suffix('.pdf'), args.no_sandbox, document)
+            # O HTML guardado é o mesmo impresso, já com o sumário numerado.
+            target.with_suffix('.html').write_text(final, encoding="utf-8")
             destination = ROOT / "output/submissao"
             destination.mkdir(parents=True, exist_ok=True)
             shutil.copy2(target.with_suffix('.pdf'),
