@@ -1,14 +1,15 @@
-// Gera apresentacao/sentinela-apresentacao.pptx a partir de roteiro.md.
+// Gera PPTX, HTML e roteiro a partir das mesmas chamadas de conteúdo.
 //
 // Uso (da raiz do projeto):
 //   NODE_PATH=<pasta>/node_modules node apresentacao/gerar_slides.js
 //   PLANO_B=1 NODE_PATH=... node apresentacao/gerar_slides.js   # sem quadros dos vídeos
 //
-// Requer pptxgenjs 3.12. Todos os números vêm de apresentacao/evidencias.md
-// (IDs citados nos comentários). Não lê settings_local.json.
+// Requer pptxgenjs 3.12. Fontes e limites estão em evidencias.md.
+// Não lê settings_local.json. Os resultados numéricos são históricos.
 
 const path = require("path");
 const pptxgen = require("pptxgenjs");
+const { recordPresentation } = require("./render_html");
 
 const DIR = __dirname;
 const IMG = (f) => path.join(DIR, "img", f);
@@ -29,6 +30,7 @@ const pptx = new pptxgen();
 pptx.layout = "LAYOUT_WIDE";
 pptx.title = "Sentinela do Trabalhador";
 pptx.subject = "EEL7815 — Projeto Nível I em Controle e Processamento de Sinais";
+const exportReadable = recordPresentation(pptx, { width: W, height: H, font: FONT, colors: C });
 
 let pageNo = 0;
 function base(kicker, title, { reserva = false } = {}) {
@@ -92,7 +94,7 @@ function ilustrativo(s, x, y, w, h, variante) {
 
 const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esquerda, de jaleco, recebe o rótulo SEM COLETE; a da direita, CAPACETE OK e COLETE OK.";
 
-// ── Slide 1 · Abertura e problema (E01, E02, E44, E45, E46) ─────────────────
+// ── Slide 1 · Abertura e problema (fontes em evidencias.md) ─────────────────
 {
   const s = base("SENTINELA DO TRABALHADOR · EEL7815",
     "Sentinela do Trabalhador verifica capacete e colete de cada pessoa em vídeo");
@@ -121,14 +123,14 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
       ? "O esquema ao lado é ilustrativo: uma pessoa sem colete e outra com os dois EPI. "
       : "Aqui, a pessoa de jaleco aparece como sem colete. ") +
     "As luvas existem como protótipo, mas não foram avaliadas, então não vou tratá-las como resultado.\n\n" +
-    "Evidências: E01, E02, E44, E45, E46. A NR-6 é citada como no relatório (referência [1]), sem número de item. " +
+    "Fontes: apresentacao/evidencias.md e evaluation/README.md. " +
     (PLANO_B
       ? "Versão plano B: nenhum quadro dos vídeos de avaliação; os números são os mesmos da versão principal."
-      : "Não citar o '3s' do rótulo: no painel web esse contador divide análises por 12 e não mede segundos (E13). " +
-        "Imagem: recorte sem rodapé e painel com taxas de outra execução. Licença do vídeo a confirmar (E37); sem confirmação, usar a versão PLANO_B."));
+      : "Captura histórica: não citar o '3s' do rótulo, calculado pelo contador antigo. A revisão atual usa timestamps. " +
+        "Imagem: recorte sem rodapé e painel com taxas de outra execução. Licença do vídeo a confirmar; sem confirmação, usar a versão PLANO_B."));
 }
 
-// ── Slide 2 · Como funciona (E03, E05–E09, E12, E45) ────────────────────────
+// ── Slide 2 · Como funciona (fontes em evidencias.md) ────────────────────────
 {
   const s = base("COMO FUNCIONA · PDI", "A pose diz onde olhar; HSV, morfologia e limiar decidem cada EPI");
   const passos = [
@@ -162,14 +164,14 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
     "Pelos ombros e quadris recortamos o tronco; pelos ombros estimamos a cabeça. No tronco, suavizamos, passamos para HSV, segmentamos laranja, amarelo e vermelho " +
     "e fechamos os buracos do refletivo com morfologia. Na cabeça, retiramos pele e cabelo e só aceitamos cor de superfície lisa, medida pelo desvio padrão. " +
     "A decisão é uma limiarização da fração coberta, e um voto nas últimas seis análises evita que o rótulo pisque.\n\n" +
-    "Nota: com a janela cheia, 3 leituras em 6 bastam para 'presente' (E12). Colete e capacete não têm estado 'não avaliado' (E10). " +
-    "Entrada do modelo: o processamento de arquivo escolhe 768 ou 1280 px (E18); o painel usa 768 px em tempo real e 1280 px quadro a quadro (E17). " +
-    "Evidências: E03, E05, E06, E07, E08, E09, E12, E45.");
+    "Nota: com a janela cheia, 3 leituras em 6 bastam para 'presente'. Na revisão atual, regiões indisponíveis de colete/capacete ficam não avaliadas e limpam o histórico do equipamento. " +
+    "Entrada do modelo: o processamento de arquivo escolhe 768 ou 1280 px; o painel usa 768 px em tempo real e 1280 px quadro a quadro. " +
+    "Fontes: apresentacao/evidencias.md e evaluation/README.md. ");
 }
 
-// ── Slide 3 · Acerto (E22–E28, E32, E35, E46, E52) ─────────────────────────
+// ── Slide 3 · Acerto (fontes em evidencias.md) ─────────────────────────
 {
-  const s = base("RESULTADO · ACERTO",
+  const s = base("RESULTADO HISTÓRICO · ACERTO",
     "Nos 738 pares pessoa–quadro avaliados, todos os vereditos estáveis coincidiram com a referência");
   const linhas = [
     ["738 de 738", "pares com a pessoa detectada (4 pessoas, 369 quadros)"],
@@ -182,7 +184,7 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
     s.addText(n, { x: MX, y, w: 2.3, h: 0.6, fontFace: FONT, fontSize: 28, bold: true, color: C.green, margin: 0, valign: "middle" });
     s.addText(l, { x: MX + 2.4, y, w: 4.9, h: 0.6, fontFace: FONT, fontSize: 18, color: C.text, margin: 0, valign: "middle" });
   });
-  s.addText("2 vídeos (galpão 211 quadros, obra 158). Processamento de arquivo com entrada automática (768 e 1280 px). Referência por inspeção visual.", {
+  s.addText("Avaliação histórica: 2 vídeos (211 + 158 quadros), entrada automática (768 e 1280 px), referência visual. Não reavaliada após as correções.", {
     x: MX, y: 4.5, w: 7.3, h: 0.6, fontFace: FONT, fontSize: 14, color: C.muted, margin: 0, valign: "top" });
   card(s, MX, 5.1, 7.3, 1.95, C.yellow);
   s.addText([
@@ -205,15 +207,15 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
     "São 369 quadros e quatro pessoas, todas detectadas em todos os quadros. A pessoa de jaleco foi sinalizada sem colete em 211 de 211 quadros, " +
     "e ninguém de colete gerou alarme de colete. Mas leiam o quadro amarelo: não havia ninguém sem capacete, então só sabemos que o sistema reconhece o capacete presente. " +
     "E todos os casos sem colete vêm de uma única pessoa. Isso mostra que funciona nessas cenas, não uma taxa de acerto geral.\n\n" +
-    "Nota: matriz completa (positivo = sem colete): TP 211, FP 0, FN 0, TN 527 (E27). Capacete: recall de ausência indefinido (E28). " +
-    "Como reproduzir: o script e os JSON de output/ não estão versionados (E36), ver reserva R1. " +
-    (PLANO_B ? "" : "Não citar o '3s' do rótulo (E13). ") +
-    "Evidências: E22, E23, E24, E25, E26, E27, E28, E32, E35, E46, E52.");
+    "Nota: matriz completa (positivo = sem colete): TP 211, FP 0, FN 0, TN 527. Capacete: recall de ausência indefinido. " +
+    "Como conferir: python3 -m evaluation.evaluate historical reconta os JSON preservados. Novas avaliações exigem referências explícitas; ver evaluation/README.md. " +
+    (PLANO_B ? "" : "Não citar o tempo da captura histórica como resultado quantitativo. ") +
+    "Fontes: apresentacao/evidencias.md e evaluation/README.md. ");
 }
 
-// ── Slide 4 · Falhas (E29–E34, E48, E52) ───────────────────────────────────
+// ── Slide 4 · Falhas (fontes em evidencias.md) ───────────────────────────────────
 {
-  const s = base("RESULTADO · FALHAS", "As falhas vieram do detector de pessoas; o risco está na margem estreita do colete");
+  const s = base("RESULTADO HISTÓRICO · FALHAS", "As falhas vieram do detector de pessoas; o risco está na margem estreita do colete");
   // cartão esquerdo: alerta falso
   card(s, MX, 1.85, 7.0, 5.15, C.red);
   s.addText("Alerta falso “sem capacete”", { x: MX + 0.2, y: 1.95, w: 6.6, h: 0.4, fontFace: FONT, fontSize: 20, bold: true, color: C.red, margin: 0 });
@@ -228,9 +230,9 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
   }
   s.addText([
     { text: "Por que o voto não segurou: ", options: { bold: true, color: C.yellow } },
-    { text: "cada aparição do objeto abre uma trilha nova, com o voto vazio; uma única leitura já dispara o alerta.", options: { color: C.text } },
+    { text: "uma trilha nova decide desde a primeira leitura; o voto também pode manter um alerta nas aparições seguintes.", options: { color: C.text } },
   ], { x: MX + 4.95, y: 2.45, w: 1.9, h: 2.75, fontFace: FONT, fontSize: 16, valign: "top", margin: 0 });
-  // contagens em largura total, corpo a 20 pt (E29–E33)
+  // contagens em largura total, corpo a 20 pt (fontes em evidencias.md)
   s.addText([
     { text: "Quadros com alerta falso (processamento de arquivo)", options: { bold: true, color: C.text, breakLine: true, fontSize: 18 } },
     { text: "Obra a 768 px (entrada do tempo real): ", options: { color: C.muted } }, { text: "13 de 158", options: { bold: true, color: C.red, breakLine: true } },
@@ -267,17 +269,17 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
     "No processamento do arquivo a 768 px, a mesma entrada que o painel ao vivo usa, isso aconteceu em 13 de 158 quadros; com a entrada automática, em 2. O painel ao vivo em si não foi medido. " +
     "O voto não segurou porque o objeto aparece em rajadas curtas: cada rajada abre uma trilha nova, e uma trilha nova decide com a primeira leitura. " +
     "O segundo ponto não gerou erro final, mas é um risco: a margem do colete. No galpão, a 768 px, o jaleco chegou a 0,088 e o colete amarelo-limão começou em 0,103, com limiar 0,09.\n\n" +
-    "Nota: obra a 768 px, extras em 3 trilhas (análises 99; 114–122; 142–151). O voto também criou 1 alerta (análise 151) e removeu 1 (obra 1280) (E34). " +
-    "O relatório se contradiz sobre o galpão (Tabela 3 × §5.4; E33). " +
+    "Nota: obra a 768 px, extras em 3 trilhas (análises 99; 114–122; 142–151). O voto também criou 1 alerta (análise 151) e removeu 1 (obra 1280). " +
+    "A revisão documental corrigiu a divergência do galpão: dois alertas falsos a 1280 px. " +
     (PLANO_B
-      ? "Versão plano B: o esquema é ilustrativo; a foto real do braço da escavadeira não é usada até a licença do vídeo ser confirmada (E48, E51). "
-      : "Rostos pixelados na cópia apresentacao/img; o detalhe ampliado vem da mesma cópia; licença do vídeo a confirmar (E48, E51). ") +
-    "Evidências: E29, E30, E31, E32, E33, E34, E48, E52.");
+      ? "Versão plano B: o esquema é ilustrativo; a foto real do braço da escavadeira não é usada até a licença do vídeo ser confirmada (fontes em evidencias.md). "
+      : "Rostos pixelados na cópia apresentacao/img; o detalhe ampliado vem da mesma cópia; licença do vídeo a confirmar (fontes em evidencias.md). ") +
+    "Fontes: apresentacao/evidencias.md e evaluation/README.md. ");
 }
 
-// ── Slide 5 · Desempenho (E17, E38, E40, E52) ──────────────────────────────
+// ── Slide 5 · Desempenho (fontes em evidencias.md) ──────────────────────────────
 {
-  const s = base("DESEMPENHO EM CPU", "Em CPU de notebook, uma análise a 768 px leva cerca de 190 ms");
+  const s = base("DESEMPENHO HISTÓRICO EM CPU", "Na medição histórica em CPU, uma análise a 768 px levou cerca de 190 ms");
   const dados = [["640 px", 141, 143], ["768 px", 192, 184], ["1280 px", 461, 455]];
   const bx = MX + 1.5, bw = 5.6, maxMs = 500, by = 2.0;
   dados.forEach(([r, g, o], i) => {
@@ -300,13 +302,13 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
     "Fala (0:35): Tudo roda em CPU de notebook. A 768 px, cada análise leva cerca de 190 ms, umas cinco por segundo se forem em série; a 1280 px, mais que o dobro. " +
     "Quase todo o custo é da rede. Para o vídeo não travar, entre uma análise e outra o desenho segue a pessoa por fluxo óptico de Lucas–Kanade, " +
     "mas o veredito só muda quando chega uma análise nova.\n\n" +
-    "Nota: não citar as 8–9 análises/s da gravação de demonstração (E41, E42) nem a tabela do CHANGELOG (E39). GPU remota (≈ 11–12/s, E43) só se perguntarem (reserva R3). " +
-    "Evidências: E17, E38, E40, E52.");
+    "Nota: não misturar esta medição com as 8–9 análises/s da demonstração nem com a tabela do CHANGELOG. GPU remota (≈ 11–12/s, sem dados brutos) só se perguntarem (reserva R3). " +
+    "Fontes: apresentacao/evidencias.md e evaluation/README.md. ");
 }
 
-// ── Slide 6 · Conclusão (E02, E15, E20, E25, E34, E35, E49, E50) ───────────
+// ── Slide 6 · Conclusão (fontes em evidencias.md) ───────────
 {
-  const s = base("CONCLUSÃO", "Nas cenas testadas, os vereditos das 4 pessoas estiveram certos; falta validar a ausência de capacete e cenas variadas");
+  const s = base("CONCLUSÃO", "Na avaliação histórica, os vereditos das 4 pessoas estiveram certos; falta avaliar a revisão atual e cenas variadas");
   const colW = (W - 2 * MX - 0.4) / 2;
   card(s, MX, 1.9, colW, 3.0, C.green);
   s.addText([
@@ -314,7 +316,7 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
     ...bullets([
       "Colete e capacete por pessoa, com pose + PDI clássico",
       "Painel web com alerta",
-      "144 testes automatizados aprovados (lógica, não acurácia)",
+      "Testes automatizados de lógica e regressão (não acurácia)",
     ], 20),
   ], { x: MX + 0.2, y: 2.0, w: colW - 0.4, h: 2.8, fontFace: FONT, valign: "top", margin: 0 });
   card(s, MX + colW + 0.4, 1.9, colW, 3.0, C.yellow);
@@ -331,7 +333,7 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
   s.addNotes(
     "Fala (0:30): Em resumo: com pose e PDI clássico, o sistema acertou os vereditos estáveis nas cenas testadas e mostrou onde falha. " +
     "Os próximos passos são avaliar vídeos com pessoas sem capacete, corrigir a faixa de cor do colete e só alertar quando a trilha tiver algumas análises. Obrigado.\n\n" +
-    "Evidências: E02, E15, E20, E25, E34, E35, E49, E50. Depois deste slide vêm 4 slides de reserva, só para perguntas.");
+    "Fontes: apresentacao/evidencias.md e evaluation/README.md.  Depois deste slide vêm 4 slides de reserva, só para perguntas.");
 }
 
 // ── Reserva ────────────────────────────────────────────────────────────────
@@ -355,10 +357,10 @@ function tabela(s, rows, y, colW, size = 15) {
     ...bullets([
       "Entrada automática (galpão 768 + obra 1280): TP 211, FP 0, FN 0, TN 527; precisão 211/211, recall 211/211. Capacete: TN 738, recall de ausência indefinido.",
       "Unidade: par pessoa–quadro; 1 a cada 2 quadros analisado; detecções extras fora da matriz.",
-      "Reprodução: o script de avaliação e os JSON (output/) não estão versionados no repositório.",
+      "Recontagem: python3 -m evaluation.evaluate historical. Dados em evaluation/results/historical/; não é nova execução do detector.",
     ], 16),
   ], { x: MX, y: 4.75, w: W - 2 * MX, h: 2.1, fontFace: FONT, valign: "top", margin: 0 });
-  s.addNotes("Reserva. Evidências: E22, E26, E27, E28, E29, E33, E36. Comando da recontagem em apresentacao/evidencias.md.");
+  s.addNotes("Reserva. Fontes: apresentacao/evidencias.md e evaluation/README.md.  Comando da recontagem em apresentacao/evidencias.md.");
 }
 {
   const s = base("RESERVA R2 · TEMPOS", "As medições de tempo divergem; o slide usa a única com método documentado", { reserva: true });
@@ -368,7 +370,7 @@ function tabela(s, rows, y, colW, size = 15) {
     ["CHANGELOG.md", "“CPU sem placa dedicada”, sem modelo nem amostra", "768 px: ~200 ms", "não usado"],
     ["Gravação tempo real", "limiar 0,50, 2 threads, hardware não registrado", "8 análises/s (mediana); 12 quadros/s exibidos", "não usado"],
   ], 1.9, [2.6, 4.5, 3.4, 1.633]);
-  s.addNotes("Reserva. Evidências: E38, E39, E41, E42. A captura do sistema mostrava 9 análises/s, provavelmente da mesma execução de demonstração (o JSON registra mediana 8).");
+  s.addNotes("Reserva. Fontes: apresentacao/evidencias.md e evaluation/README.md.  A captura do sistema mostrava 9 análises/s, provavelmente da mesma execução de demonstração (o JSON registra mediana 8).");
 }
 {
   const s = base("RESERVA R3 · GPU REMOTA", "Segundo medições sem registro bruto, a GPU T4 remota chegou a ≈ 11–12 análises/s", { reserva: true });
@@ -379,17 +381,18 @@ function tabela(s, rows, y, colW, size = 15) {
     "Com 4 requisições, a exibição caiu para ≈ 7 quadros/s até o desenho passar a ser trocado a cada 0,25 s (≈ 11 quadros/s).",
     "Medido pela rota /stats com internet residencial; sem dado bruto no repositório.",
   ], 20), { x: MX, y: 1.95, w: W - 2 * MX, h: 4.5, fontFace: FONT, valign: "top", margin: 0 });
-  s.addNotes("Reserva. Evidência: E43 (qualificar).");
+  s.addNotes("Reserva. Fontes: apresentacao/evidencias.md e evaluation/README.md. ");
 }
 {
   const s = base("RESERVA R4 · ZONAS, SAÍDAS E PRIVACIDADE", "Zonas, alertas e eventos existem no painel, mas não foram avaliados", { reserva: true });
   s.addText(bullets([
-    "Zonas: polígonos com EPI exigidos; a posição da pessoa é o centro da base da caixa (os pés).",
+    "Zonas no painel web: requisitos adicionais aos globais, incluídos nos alertas; posição pelo centro da base da caixa.",
     "Alerta: barra com texto quando há pessoa não conforme; eventos só na sessão do navegador (máximo 20, sem log persistente).",
-    "Duração da violação no painel web: aproximada (análises ÷ 12), não é tempo de relógio.",
+    "Revisão atual: duração por timestamps; em arquivo, índice/FPS nominal (taxa constante); câmera, relógio monotônico. Capturas antigas usam o contador anterior.",
     "IDs temporários; sem reconhecimento facial.",
   ], 20), { x: MX, y: 1.95, w: W - 2 * MX, h: 4.5, fontFace: FONT, valign: "top", margin: 0 });
-  s.addNotes("Reserva. Evidências: E13, E14, E15, E16, E19.");
+  s.addNotes("Reserva. Fontes: apresentacao/evidencias.md e evaluation/README.md. ");
 }
 
+exportReadable(OUT.replace(/\.pptx$/, ".html"), path.join(DIR, PLANO_B ? "roteiro-plano-b.md" : "roteiro.md"));
 pptx.writeFile({ fileName: OUT }).then((f) => console.log("gravado:", f));

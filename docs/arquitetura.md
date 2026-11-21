@@ -67,6 +67,7 @@ então funcionam em qualquer resolução de câmera.
 | `templates/index.html` | Estruturar widgets e dialogs do painel |
 | `static/dashboard.css` | Definir a apresentação e o comportamento responsivo |
 | `static/dashboard.js` | Atualizar indicadores e acionar as APIs |
+| `static/monitoring-state.js` | Determinar eventos de conformidade sem tratar pendência como presença |
 
 As respostas da IA podem chegar em instantes diferentes. O pipeline verifica a
 origem e a sequência dos quadros para descartar resultados antigos. A API expõe
@@ -76,14 +77,14 @@ os resultados em [endpoints HTTP](api.md).
 
 ### Por que pose, e não um detector treinado de EPI
 
-Um detector treinado especificamente para colete e capacete daria
-precisão maior. O custo é o dataset: milhares de imagens anotadas do
-ambiente real, e reanotação quando o EPI ou a iluminação mudam.
+Um detector treinado especificamente para EPI é uma alternativa a comparar com
+o método atual. Ele exige imagens anotadas representativas e uma avaliação
+independente; sem essa comparação, não é possível afirmar que terá maior precisão.
 
-Usando pose, a única coisa que precisa de calibração são as faixas de cor
-e os limites de cobertura, ajustáveis em minutos. Para um ambiente
-específico e com volume, treinar um modelo dedicado é o caminho correto —
-está registrado nas limitações do README.
+A abordagem atual reutiliza a pose e permite inspecionar as máscaras e os limites
+de cobertura. Ela ainda depende de calibração de cor, iluminação, geometria,
+resolução e visibilidade. O projeto não inclui treinamento próprio nem comprova
+desempenho industrial.
 
 ### Por que o detector é sem estado
 
@@ -93,11 +94,11 @@ possível compartilhar um único detector entre várias câmeras.
 
 ### Por que a resolução é escolhida em tempo de execução
 
-Porque não existe valor bom para todo caso, e a diferença é grande: em
-plano fechado, 768 acerta mais que 1280 e roda três vezes mais rápido; em
-plano aberto, 1280 é obrigatório ou pessoas ao fundo desaparecem. Medir
-o tamanho das pessoas em três quadros de amostra custa menos de um
-segundo e evita errar nas duas pontas.
+Na exportação de arquivos, três quadros de amostra orientam a escolha entre as
+resoluções configuradas. Nas cenas históricas avaliadas, a resolução menor reduziu
+o custo e a maior reduziu algumas detecções extras. Esses resultados dependem da
+cena e não garantem uma resolução ideal em outro vídeo. O painel em tempo real
+limita a entrada a `min(INPUT_SIZE, INPUT_SIZE_NEAR)`.
 
 ## Migrando da v1
 

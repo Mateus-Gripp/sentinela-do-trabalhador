@@ -64,7 +64,7 @@ o uso do aplicativo.
 
 ## Verificação realizada
 
-- 144 testes Python passaram.
+- Na verificação visual de 20/11/2026, os 144 testes Python então existentes passaram.
 - Os fluxos de abrir vídeo, alternar reprodução, configurar processamento,
   desenhar/remover zonas e entrar/sair de tela cheia foram verificados no Chromium.
 - A recuperação de conexão e o estado sem pessoas foram conferidos no navegador.

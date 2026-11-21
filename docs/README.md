@@ -32,6 +32,9 @@ para os ajustes ou integrações de que precisar.
 | [Direção visual](design.md) | Sistema visual do painel e as 10 referências pesquisadas |
 | [Contribuição](../CONTRIBUTING.md) | Ambiente de desenvolvimento, lint, testes e critérios de revisão |
 | [Histórico de versões](../CHANGELOG.md) | Mudanças e medições registradas durante o desenvolvimento |
+| [Avaliação reproduzível](../evaluation/README.md) | Evidência histórica e protocolo para novas avaliações |
+| [Material acadêmico](academico/README.md) | Fontes da proposta e do relatório, entregas e pendências |
+| [Relatório com programas fontes](academico/relatorio-com-fontes.pdf) | PDF único para a atividade de submissão, com código incorporado e prazo de 04/12/2026 às 23:57 |
 
 ## Entenda os arquivos locais
 

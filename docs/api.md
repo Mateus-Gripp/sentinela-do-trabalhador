@@ -56,8 +56,19 @@ GET /stats
 ```
 
 Os campos `vest_score` e `helmet_score` trazem a cobertura medida, útil
-para calibrar os limites num ambiente novo: rode com pessoas de EPI e sem,
-observe a separação entre os dois grupos e escolha o corte no meio.
+para calibrar os limites num ambiente novo. Separe os vídeos de ajuste dos de
+verificação e compare os erros nos dois grupos, com e sem EPI. As pontuações não
+são probabilidades calibradas.
+
+`has_vest` e `has_helmet` aceitam `true`, `false` e `null`: presença pelas regras,
+ausência provável e região não avaliável, respectivamente. Uma pontuação zero
+não basta para distinguir os dois últimos estados; consulte o campo de estado.
+`no_vest` e `no_helmet` contam apenas estados `false`, sem incluir `null`.
+`violation_seconds` mede o intervalo entre a primeira e a última observação não
+conforme da trilha, por timestamps da fonte: índice/FPS nominal em arquivos de taxa constante e
+relógio monotônico de captura em câmeras. Vídeos de taxa variável não têm leitura
+de PTS implementada. A primeira leitura vale zero; o
+intervalo é reiniciado em conformidade, resultado inconclusivo ou perda da trilha.
 
 ## Saúde
 
@@ -103,15 +114,19 @@ na ordem esquerda/direita anatômicas. A pontuação é cobertura de cor, não u
 probabilidade de acerto. Uma região visível inconclusiva pode ter pontuação numérica
 e estado `null`; uma região indisponível tem ambos `null`.
 
-`non_compliant` conta ausências entre os EPIs exigidos globalmente. `unknown`
+`non_compliant` conta ausências prováveis entre os EPIs exigidos globalmente ou
+pelas zonas ocupadas. `unknown`
 conta pessoas sem ausência conhecida, mas cuja conformidade não pôde ser confirmada.
 Portanto `ok + non_compliant + unknown = total`. Os contadores de luvas são
 independentes da exigência: `with_gloves + no_gloves + gloves_unknown = total`.
 
-Se `REQUIRE_GLOVES` for falso, somente colete e capacete determinam a conformidade
-geral. Nas zonas com `requires: ["gloves"]`, o campo `people[].zones` registra
+Se `REQUIRE_GLOVES` for falso, luvas são opcionais fora de zonas que as exigem.
+Numa zona com `requires: ["gloves"]`, a ausência ou pendência de luvas também
+determina a conformidade geral. O campo `people[].zones` registra
 `missing: ["LUVAS"]` para ausência provável ou `unknown: ["LUVAS"]` para avaliação
-pendente. Uma zona sem ausência nem pendência não aparece nessa lista.
+pendente; colete e capacete usam os mesmos campos. Uma zona sem ausência nem
+pendência não aparece nessa lista. As zonas acrescentam requisitos e não removem
+as exigências globais.
 
 ## Configuração de luvas
 

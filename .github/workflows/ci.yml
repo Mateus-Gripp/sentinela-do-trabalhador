@@ -30,3 +30,10 @@ jobs:
 
       - name: Testes
         run: pytest -q
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Eventos do painel
+        run: node --test tests/dashboard.test.cjs

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Proposta de Projeto – Sentinela do Trabalhador</title>
+<style>
+  @page { size: A4; margin: 2.2cm 2.3cm 2.2cm 2.3cm; }
+  :root { --ink:#1b1b1b; --muted:#555; --rule:#c9c9c9; --head:#f1f1f1; --accent:#1d4e89; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Cambria, "Times New Roman", Times, serif; font-size: 11pt; line-height: 1.42;
+         color: var(--ink); margin: 0; background:#fff; }
+  .cover { text-align:center; border-bottom: 1.5px solid var(--ink); padding-bottom: 10px; margin-bottom: 14px; }
+  .cover .inst { font-size: 9.5pt; letter-spacing: .02em; line-height:1.35; }
+  .cover h1 { font-size: 16pt; margin: 12px auto 4px; line-height:1.25; max-width: 15.5cm; text-wrap: balance; }
+  .cover .sub { font-size: 10.5pt; color: var(--muted); }
+  h2 { font-size: 12.5pt; margin: 18px 0 6px; color: var(--accent); border-bottom: 1px solid var(--rule);
+       padding-bottom: 2px; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; }
+  p { margin: 0 0 7px; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 2px 0 8px 0; padding-left: 20px; }
+  li { margin-bottom: 3px; text-align: justify; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.8pt; break-inside: auto; }
+  th, td { border: 1px solid var(--rule); padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: var(--head); font-weight: bold; }
+  tr { break-inside: avoid; }
+  .ph { background: #fff1a8; padding: 0 2px; }
+  .note { font-size: 9.6pt; color: var(--muted); border-left: 3px solid var(--rule); padding: 3px 0 3px 8px; margin: 6px 0 10px; }
+  figure { margin: 8px 0 12px; text-align: center; break-inside: avoid; }
+  figure img { max-width: 92%; border: 1px solid var(--rule); }
+  figcaption { font-size: 9.5pt; color: var(--muted); margin-top: 4px; }
+  .refs li { font-size: 9.8pt; text-align: left; }
+  .ok { color: #1f6f3a; font-weight: bold; }
+  .partial { color: #8a5a00; font-weight: bold; }
+  .no { color: #8a1f1f; font-weight: bold; }
+  svg text { font-family: Cambria, "Times New Roman", serif; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="inst">
+    UNIVERSIDADE FEDERAL DE SANTA CATARINA — CENTRO TECNOLÓGICO<br>
+    Departamento de Engenharia Elétrica e Eletrônica<br>
+    EEL7815 – Projeto Nível I em Controle e Processamento de Sinais — 2026.2 — Prof. Joceli Mayer
+  </div>
+  <h1>Sentinela do Trabalhador: verificação automatizada do uso de EPI em vídeo por estimativa de pose e segmentação de cor</h1>
+  <div class="sub">Proposta de Projeto — Tema 3: Monitoramento automatizado de áreas com detecção de movimento, eventos e incidentes</div>
+</div>
+
+<p class="note"><b>Revisão de 21/11/2026.</b> Trabalho individual de Mateus Gripp Pereira. Fonte acadêmica atualizada para o comportamento corrigido. Os resultados abaixo são históricos; não representam nova avaliação desta revisão. A submissão do relatório com programas fontes vence em <b>04/12/2026 às 23:57 (America/Sao_Paulo)</b>, somente em PDF ou notebook. Antes da entrega, preencher a matrícula e confirmar a procedência dos vídeos.</p>
+<h2>1. Título e Autoria</h2>
+<p><b>Título:</b> Sentinela do Trabalhador: verificação automatizada do uso de EPI em vídeo por estimativa de pose e segmentação de cor.</p>
+<p><b>Modalidade:</b> trabalho individual.</p>
+<table>
+  <tr><th style="width:26%">Autor</th><th style="width:16%">Matrícula</th><th>Responsabilidade</th></tr>
+  <tr><td>Mateus Gripp Pereira</td><td><span class="ph">[matrícula]</span></td>
+      <td>Desenvolvimento do projeto e integração do sistema, com identificação dos modelos pré-treinados, bibliotecas e demais componentes de terceiros.</td></tr>
+</table>
+<p class="note">A autoria individual do projeto não implica autoria dos componentes externos. O modelo de pose é utilizado com pesos públicos pré-treinados, sem treinamento adicional pelo autor.</p>
+
+<h2>2. Introdução</h2>
+<p>O uso de Equipamentos de Proteção Individual (EPI) é obrigatório em diversas atividades industriais e logísticas. No Brasil, a Norma Regulamentadora nº 6 (NR-6) atribui ao empregador o dever de fornecer o EPI adequado e de exigir seu uso [1]. Essa exigência costuma depender de supervisão humana, que é intermitente, enquanto muitos ambientes já possuem câmeras de circuito fechado (CFTV) cujas imagens raramente são analisadas em tempo real.</p>
+<p>O Sentinela do Trabalhador analisa vídeo de câmera ou arquivo e indica, para cada pessoa visível, se ela usa <b>capacete</b> e <b>colete refletivo</b>. As luvas são avaliadas em caráter de protótipo. O sistema mostra também há quanto tempo cada pessoa está fora de conformidade. O problema reúne desafios clássicos de processamento de imagens: variação de iluminação e de cor dos equipamentos, oclusões, pessoas pequenas em planos abertos e a diferença entre um EPI ausente e um EPI apenas não visível.</p>
+<p>O sistema é uma ferramenta de apoio, não um laudo de conformidade. Ele não faz reconhecimento facial nem associa pessoas a identidades: o rastreamento mantém apenas um número temporário enquanto a pessoa está no quadro.</p>
+
+<h2>3. Objetivos</h2>
+<h3>3.1 Objetivo geral</h3>
+<p>Disponibilizar um sistema de visão computacional, executável em computador comum, que verifique por pessoa o uso de capacete e colete refletivo em vídeo e apresente o resultado numa interface web em tempo real.</p>
+<h3>3.2 Objetivos específicos e situação atual</h3>
+<table>
+  <tr><th>Objetivo</th><th style="width:16%">Situação</th></tr>
+  <tr><td>Detectar pessoas e estimar 17 pontos corporais por pessoa com um modelo pré-treinado (YOLOv8n-pose).</td><td class="ok">Implementado</td></tr>
+  <tr><td>Avaliar colete e capacete por segmentação de cor em regiões delimitadas pelos pontos corporais.</td><td class="ok">Implementado</td></tr>
+  <tr><td>Avaliar luvas (cor-alvo azul) na região das mãos.</td><td class="partial">Protótipo, sem calibração</td></tr>
+  <tr><td>Manter a identidade de cada pessoa entre quadros e medir a duração de cada violação.</td><td class="ok">Implementado</td></tr>
+  <tr><td>Definir zonas na imagem com EPI exigido por zona.</td><td class="ok">Implementado</td></tr>
+  <tr><td>Exibir em tempo real, numa interface web, os resultados por pessoa e os contadores de conformidade, acompanhando o movimento entre análises por fluxo óptico.</td><td class="ok">Implementado</td></tr>
+  <tr><td>Executar a inferência opcionalmente numa GPU em nuvem (Kaggle), sem alterar a interface local.</td><td class="ok">Implementado e testado</td></tr>
+</table>
+<h3>3.3 Resultados obtidos</h3>
+<p>Medições feitas em 24/10/2026, com os vídeos de demonstração redimensionados para 1280 × 484 px:</p>
+<table>
+  <tr><th>Configuração</th><th>Tempo por análise</th><th>Taxa</th></tr>
+  <tr><td>CPU Intel i7-10510U, entrada do modelo 768 px</td><td>134–149 ms</td><td>≈ 7 análises/s</td></tr>
+  <tr><td>CPU Intel i7-10510U, entrada do modelo 1280 px</td><td>≈ 335 ms</td><td>≈ 3 análises/s</td></tr>
+  <tr><td>GPU NVIDIA T4 (Kaggle) via internet, 4 análises simultâneas</td><td>≈ 60 ms na GPU + 250–450 ms de rede</td><td>≈ 12 análises/s, vídeo exibido a ≈ 11 FPS</td></tr>
+</table>
+<p>A suíte automatizada verifica geometria, rastreamento, zonas, estados inconclusivos, duração, fluxo óptico, a interface web e o protocolo com a GPU remota. A execução histórica tinha 144 testes aprovados; consulte o CI e execute <code>.venv/bin/python -m pytest -q</code> para verificar a revisão atual. Esses testes verificam comportamento de software, não acurácia em campo.</p>
+<h3>3.4 O que o projeto não entrega</h3>
+<ul>
+  <li><b>Avaliação exploratória limitada.</b> Na etapa inicial desta proposta não havia medida de acerto. Uma avaliação posterior, preservada no relatório e em <a href="../../evaluation/README.md"><code>evaluation/</code></a>, analisou dois clipes, quatro pessoas e 738 pares pessoa–quadro. Não incluiu ninguém sem capacete, e detecções extras ficaram fora da matriz das pessoas de referência. Ela não estabelece acurácia geral nem valida as alterações desta revisão. A separação entre ajuste e avaliação é declarada no registro histórico, sem um histórico completo de calibração que a comprove.</li>
+  <li><b>Nenhum modelo foi treinado pelo autor.</b> O YOLOv8n-pose é usado com os pesos públicos pré-treinados no COCO e reconhece apenas pessoas e pontos corporais; os EPIs são decididos pela análise de cor.</li>
+  <li><b>Luvas</b> são um protótipo sem calibração em vídeo real.</li>
+  <li><b>Limitações observadas:</b> com entrada de 768 px, usada no modo tempo real, pessoas distantes em planos abertos deixam de ser detectadas. Coletes fora do padrão laranja/amarelo e capacetes escuros ou sujos podem não ser reconhecidos.</li>
+  <li><b>Não foi testado com câmeras reais</b> nesta etapa. O software aceita webcam e câmeras IP via RTSP, mas os testes foram feitos com arquivos de vídeo.</li>
+</ul>
+
+<h2>4. Métodos</h2>
+<h3>4.1 Métodos existentes na literatura</h3>
+<ul>
+  <li><b>Sensores e etiquetas RFID:</b> verificam a posse do EPI, mas não o uso correto, e exigem instrumentar cada equipamento.</li>
+  <li><b>Processamento clássico de imagens:</b> segmentação por cor em espaços como HSV, limiarização e morfologia [2], além de descritores como HOG com classificadores supervisionados [3]. São abordagens leves e interpretáveis, porém sensíveis a iluminação e a variações de cor.</li>
+  <li><b>Detectores por aprendizado profundo:</b> detectores de dois estágios (Faster R-CNN [4]) e de um estágio (YOLO [5, 6]) treinados para EPI. Fang et al. [7] detectam a ausência de capacete em vídeos de vigilância; Nath et al. [8] comparam estratégias com YOLO para detectar trabalhador e EPI. Essas abordagens exigem bancos de imagens rotulados.</li>
+  <li><b>Estimativa de pose:</b> OpenPose [9] e YOLOv8-pose [6], treinados no COCO [10], fornecem pontos corporais que permitem localizar cabeça, tronco e mãos de cada pessoa.</li>
+  <li><b>Fluxo óptico:</b> o método de Lucas–Kanade piramidal [11, 12], com pontos de Shi–Tomasi [13], acompanha o movimento entre quadros.</li>
+</ul>
+<p>O projeto combina estimativa de pose pré-treinada com processamento clássico de imagens, sem exigir banco de imagens rotulado nem treinamento.</p>
+
+<h3>4.2 Metodologia implementada</h3>
+<figure>
+<svg viewBox="0 0 640 92" width="100%" role="img" aria-label="Diagrama do pipeline">
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d4e89"/></marker></defs>
+  <g font-size="11" fill="#1b1b1b">
+    <rect x="2" y="22" width="92" height="48" rx="5" fill="#f1f1f1" stroke="#999"/>
+    <text x="48" y="42" text-anchor="middle">Vídeo</text><text x="48" y="57" text-anchor="middle" font-size="9.5">câmera / arquivo</text>
+    <rect x="116" y="22" width="112" height="48" rx="5" fill="#e6eef8" stroke="#1d4e89"/>
+    <text x="172" y="42" text-anchor="middle">YOLOv8n-pose</text><text x="172" y="57" text-anchor="middle" font-size="9.5">pessoas + 17 pontos</text>
+    <rect x="250" y="22" width="124" height="48" rx="5" fill="#fff" stroke="#999"/>
+    <text x="312" y="42" text-anchor="middle">Regiões por pose</text><text x="312" y="57" text-anchor="middle" font-size="9.5">tronco, cabeça, mãos</text>
+    <rect x="396" y="22" width="112" height="48" rx="5" fill="#e6eef8" stroke="#1d4e89"/>
+    <text x="452" y="42" text-anchor="middle">Segmentação HSV</text><text x="452" y="57" text-anchor="middle" font-size="9.5">+ limiarização</text>
+    <rect x="530" y="22" width="108" height="48" rx="5" fill="#f1f1f1" stroke="#999"/>
+    <text x="584" y="38" text-anchor="middle">Rastreamento</text><text x="584" y="52" text-anchor="middle" font-size="9.5">zonas, duração</text><text x="584" y="64" text-anchor="middle" font-size="9.5">e interface</text>
+  </g>
+  <g stroke="#1d4e89" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M94,46 L114,46"/><path d="M228,46 L248,46"/><path d="M374,46 L394,46"/><path d="M508,46 L528,46"/>
+  </g>
+</svg>
+<figcaption>Figura 1 – Pipeline implementado.</figcaption>
+</figure>
+<ol>
+  <li><b>Detecção e pose.</b> O YOLOv8n-pose, pré-treinado, devolve a caixa de cada pessoa e 17 pontos corporais com suas confianças. Caixas duplicadas sobre a mesma pessoa são descartadas, e a resolução de entrada é ajustável: 1280 px para planos abertos, 768 px para planos fechados.</li>
+  <li><b>Regiões de análise guiadas por pose.</b> Para o colete, o tronco é delimitado pelos ombros e quadris. Para o capacete, a calota craniana é uma máscara elíptica cuja escala vem da distância entre o topo da caixa e os ombros. Para as luvas, a região da mão é estimada no prolongamento do segmento cotovelo–punho.</li>
+  <li><b>Segmentação e decisão.</b> Regiões válidas são suavizadas, convertidas para HSV e segmentadas por faixas de cor; a análise de capacete exclui pele e cabelo. Regiões indisponíveis ou pequenas demais ficam não avaliadas, em vez de serem tomadas como ausência. A fração da região coberta pela máscara é comparada a um limiar. No capacete, conta também a uniformidade da superfície. As técnicas aplicadas são conteúdos da disciplina: processamento pontual, espaços de cor, filtragem, segmentação e limiarização [2].</li>
+  <li><b>Estabilização e rastreamento.</b> Um rastreador por sobreposição (IoU) mantém a identidade entre quadros, e uma votação temporal evita que o resultado oscile. Na revisão atual, a duração usa timestamps da fonte: índice/FPS nominal para arquivos (supondo taxa constante) e relógio monotônico de captura para câmeras; não divide análises pela taxa de exibição. Começa em zero na primeira leitura não conforme e reinicia em conformidade, resultado inconclusivo ou perda da trilha. No painel web, as zonas acrescentam exigências à política global e entram nos contadores e alertas. A janela local e a exportação não carregam essas zonas.</li>
+  <li><b>Exibição em tempo real.</b> Captura, análise e exibição rodam em threads separadas. Entre duas análises, o fluxo óptico de Lucas–Kanade desloca as poses desenhadas; os vereditos só mudam numa nova análise. Há também o modo "quadro a quadro", que analisa todos os quadros.</li>
+  <li><b>GPU remota.</b> Opcionalmente, os quadros são enviados por HTTPS autenticado a um serviço numa GPU T4 do Kaggle, que devolve as detecções. Para compensar a latência da rede, até quatro análises ficam em andamento ao mesmo tempo, e as respostas fora de ordem são descartadas.</li>
+</ol>
+
+<figure>
+  <img src="../../docs/images/painel-monitoramento.png" alt="Captura de tela do sistema em vídeo de CFTV de galpão">
+  <figcaption>Figura 2 – Interface do sistema num vídeo de demonstração de CFTV de galpão.</figcaption>
+</figure>
+
+<h2>5. Materiais e Ferramentas</h2>
+<table>
+  <tr><th style="width:24%">Recurso</th><th>Descrição e uso</th><th style="width:17%">Estágio</th></tr>
+  <tr><td>Imagens</td><td>Um clipe original do corredor de armazém e duas versões derivadas (identificada e captura em tempo real), distribuídos em <code>demo/</code>. O relatório histórico também registra um clipe de obra. A avaliação utiliza referências por inspeção visual, sem banco de treinamento anotado.</td><td class="ok">Disponível</td></tr>
+  <tr><td>Modelo</td><td>YOLOv8n-pose com pesos públicos pré-treinados no COCO, baixados automaticamente.</td><td class="ok">Em uso</td></tr>
+  <tr><td>Bibliotecas</td><td>Python 3.12, OpenCV 5.0, Ultralytics 8.4 (AGPL-3.0), PyTorch 2.14, NumPy 2.5, Flask 3.1, pytest e ruff, e a CLI do Kaggle 2.2.</td><td class="ok">Instaladas</td></tr>
+  <tr><td>Hardware local</td><td>Notebook com Intel Core i7-10510U (4 núcleos / 8 threads) e 15 GB de RAM, sem GPU dedicada, rodando Ubuntu no WSL2.</td><td class="ok">Disponível</td></tr>
+  <tr><td>GPU em nuvem</td><td>NVIDIA Tesla T4 em Kaggle Notebooks, com cota gratuita de 30 h por semana.</td><td class="ok">Configurada e testada</td></tr>
+  <tr><td>Câmeras</td><td>Suporte a webcam e câmera IP (RTSP) no software. As verificações registradas nesta etapa usam arquivos de vídeo, sem ensaio com câmera real.</td><td class="partial">Não testado</td></tr>
+</table>
+
+<h2>6. Cronograma</h2>
+<table>
+  <tr><th style="width:17%">Data</th><th>Etapa</th><th style="width:15%">Situação</th></tr>
+  <tr><td>25/08/2026</td><td>Versão 1: interface e detecção de colete.</td><td class="ok">Concluído</td></tr>
+  <tr><td>04/09/2026</td><td>Versão 2.0: detecção de capacete, regiões guiadas por pose, rastreamento com duração da violação e seleção de resolução.</td><td class="ok">Concluído</td></tr>
+  <tr><td>04/10/2026</td><td>Protótipo de avaliação de luvas.</td><td class="ok">Concluído</td></tr>
+  <tr><td>04/10 – 24/10/2026</td><td>Envio de vídeo pela interface; modos tempo real e quadro a quadro com fluxo óptico; execução em GPU do Kaggle com análises paralelas; medições de desempenho.</td><td class="ok">Concluído</td></tr>
+  <tr><td>04/12/2026, 23:57<br>(America/Sao_Paulo)</td><td>Submissão do relatório com descrição detalhada, resultados, discussão e programas fontes, em PDF ou notebook. A versão PDF incorpora os fontes no mesmo arquivo.</td><td>Em revisão</td></tr>
+  <tr><td>03/12 – 10/12</td><td>Apresentação do projeto, em data a combinar com a turma.</td><td>A fazer</td></tr>
+</table>
+
+<h2>Referências</h2>
+<ol class="refs">
+  <li>BRASIL. Ministério do Trabalho e Emprego. <i>Norma Regulamentadora nº 6 (NR-6) – Equipamentos de Proteção Individual</i>.</li>
+  <li>GONZALEZ, R. C.; WOODS, R. E. <i>Digital Image Processing</i>. Pearson.</li>
+  <li>DALAL, N.; TRIGGS, B. Histograms of oriented gradients for human detection. In: <i>IEEE CVPR</i>, 2005.</li>
+  <li>REN, S.; HE, K.; GIRSHICK, R.; SUN, J. Faster R-CNN: towards real-time object detection with region proposal networks. In: <i>NeurIPS</i>, 2015.</li>
+  <li>REDMON, J.; DIVVALA, S.; GIRSHICK, R.; FARHADI, A. You only look once: unified, real-time object detection. In: <i>IEEE CVPR</i>, 2016.</li>
+  <li>JOCHER, G.; CHAURASIA, A.; QIU, J. <i>Ultralytics YOLOv8</i>. Software, 2023. Disponível em: https://github.com/ultralytics/ultralytics.</li>
+  <li>FANG, Q. et al. Detecting non-hardhat-use by a deep learning method from far-field surveillance videos. <i>Automation in Construction</i>, v. 85, 2018.</li>
+  <li>NATH, N. D.; BEHZADAN, A. H.; PAAL, S. G. Deep learning for site safety: real-time detection of personal protective equipment. <i>Automation in Construction</i>, v. 112, 2020.</li>
+  <li>CAO, Z.; SIMON, T.; WEI, S.-E.; SHEIKH, Y. Realtime multi-person 2D pose estimation using part affinity fields. In: <i>IEEE CVPR</i>, 2017.</li>
+  <li>LIN, T.-Y. et al. Microsoft COCO: common objects in context. In: <i>ECCV</i>, 2014.</li>
+  <li>LUCAS, B. D.; KANADE, T. An iterative image registration technique with an application to stereo vision. In: <i>IJCAI</i>, 1981.</li>
+  <li>BOUGUET, J.-Y. <i>Pyramidal implementation of the Lucas Kanade feature tracker</i>. Intel Corporation, 2001.</li>
+  <li>SHI, J.; TOMASI, C. Good features to track. In: <i>IEEE CVPR</i>, 1994.</li>
+</ol>
+
+</body>
+</html>

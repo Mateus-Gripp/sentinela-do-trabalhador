@@ -1,0 +1,500 @@
+{
+  "kind": "academic_report_with_source_listings",
+  "snapshot_sha256": "39d4d65693cc11bc81cb977c2399bae2d9a93648a1231126fb859dc913ae6b32",
+  "generated_at": "2026-11-21T01:10:36.607813-03:00",
+  "submission_deadline": "2026-12-04T23:57:00-03:00",
+  "git_head": "164da62a25bd9cebf5b237173d6a0107db9fb96c",
+  "tracked_worktree_modified": true,
+  "report_source": "docs/academico/relatorio.html",
+  "report_sha256": "3cfc4187cbe949a14b1f5cd7a07012c2b3a115fa9edb8b408314c985426a5957",
+  "sources": [
+    {
+      "path": "server.py",
+      "group": "Aplicação e configuração",
+      "bytes": 34222,
+      "sha256": "40cec7b42d8f64e5ade0df469eb47cdac5786b2995d5f222deb4f59ac262d55c",
+      "lines": 836,
+      "notebook": false
+    },
+    {
+      "path": "detect.py",
+      "group": "Aplicação e configuração",
+      "bytes": 4507,
+      "sha256": "bbf9857bb724df0c652f98c2a8f7f29cecb77efbb2c365725a11801d7f4661ba",
+      "lines": 127,
+      "notebook": false
+    },
+    {
+      "path": "render.py",
+      "group": "Aplicação e configuração",
+      "bytes": 7268,
+      "sha256": "13f10a61e65cc896cb70f33179ec6d8592fdf8ddce5645eed95663e6fba143ca",
+      "lines": 197,
+      "notebook": false
+    },
+    {
+      "path": "config.py",
+      "group": "Aplicação e configuração",
+      "bytes": 7306,
+      "sha256": "19f49a610f4fe2875126f166cb428603b2209eaa43a312b3fb439acfc294f86c",
+      "lines": 160,
+      "notebook": false
+    },
+    {
+      "path": "auto_config.py",
+      "group": "Aplicação e configuração",
+      "bytes": 3802,
+      "sha256": "203cc5b9c6e1f30d91460506ae951927a9438144144284bed4333a55cfbfe419",
+      "lines": 116,
+      "notebook": false
+    },
+    {
+      "path": "iniciar.sh",
+      "group": "Aplicação e configuração",
+      "bytes": 842,
+      "sha256": "8690ea50067f5b0cb17c6258b32e9a346d75a5de5acaf0ce79a0025dcac42b30",
+      "lines": 19,
+      "notebook": false
+    },
+    {
+      "path": "iniciar.bat",
+      "group": "Aplicação e configuração",
+      "bytes": 4010,
+      "sha256": "c39a2225184151f5fad0b9f1689ccd542c5ced06802208c88d683a2176c5a7fc",
+      "lines": 162,
+      "notebook": false
+    },
+    {
+      "path": "pyproject.toml",
+      "group": "Aplicação e configuração",
+      "bytes": 639,
+      "sha256": "2059857ff6ab11ae557043bf744c839a432c75a9168d02c47034596c8e0e34d0",
+      "lines": 28,
+      "notebook": false
+    },
+    {
+      "path": "requirements.txt",
+      "group": "Aplicação e configuração",
+      "bytes": 168,
+      "sha256": "b1e53fbc6dd7d41bfacf8fba5b4ab98b3e485f155d38a7280ca01011bf351501",
+      "lines": 7,
+      "notebook": false
+    },
+    {
+      "path": "requirements-dev.txt",
+      "group": "Aplicação e configuração",
+      "bytes": 47,
+      "sha256": "ccffb1498ef4092d25db89b9e6c7b7eaca83624827ffbfa28aaff246ac1c19a1",
+      "lines": 4,
+      "notebook": false
+    },
+    {
+      "path": "core/__init__.py",
+      "group": "Núcleo de visão e acompanhamento",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "notebook": false
+    },
+    {
+      "path": "core/capture.py",
+      "group": "Núcleo de visão e acompanhamento",
+      "bytes": 3348,
+      "sha256": "356e1b8ad659426b5be228d13597dec594dd4a8d4e9c88254fb29062a6d7002c",
+      "lines": 96,
+      "notebook": false
+    },
+    {
+      "path": "core/detector.py",
+      "group": "Núcleo de visão e acompanhamento",
+      "bytes": 22304,
+      "sha256": "f805a42e28526ea8dbf79358567727359157a2491bbcb9b19c0efcf731579fce",
+      "lines": 568,
+      "notebook": false
+    },
+    {
+      "path": "core/motion.py",
+      "group": "Núcleo de visão e acompanhamento",
+      "bytes": 5171,
+      "sha256": "b186c6cc90ce2fe388b1ed0876b2fe3e816e675431e8dc9b7f04134cbae3c081",
+      "lines": 107,
+      "notebook": false
+    },
+    {
+      "path": "core/overlay.py",
+      "group": "Núcleo de visão e acompanhamento",
+      "bytes": 13859,
+      "sha256": "fb37b7d8a0cbc4af10cb4e7a4e6417c13e757a9ff42cd973ccedd64be9d0a8ce",
+      "lines": 320,
+      "notebook": false
+    },
+    {
+      "path": "core/playback.py",
+      "group": "Núcleo de visão e acompanhamento",
+      "bytes": 2985,
+      "sha256": "fe2bf6c15e7ce804ddb23dc57058cfa82311ea7a1c12557c838d15540ae4f9a9",
+      "lines": 87,
+      "notebook": false
+    },
+    {
+      "path": "core/remote.py",
+      "group": "Núcleo de visão e acompanhamento",
+      "bytes": 12628,
+      "sha256": "8d8bd9adaae21c4444ec3b90fbc21da75f450e13f72c3735289c6e2787327538",
+      "lines": 281,
+      "notebook": false
+    },
+    {
+      "path": "core/tracker.py",
+      "group": "Núcleo de visão e acompanhamento",
+      "bytes": 7374,
+      "sha256": "d744e836fd8d82a49f489ddbcbacc2e609111a99f1752576b12ff1d56ca74834",
+      "lines": 188,
+      "notebook": false
+    },
+    {
+      "path": "core/zones.py",
+      "group": "Núcleo de visão e acompanhamento",
+      "bytes": 4595,
+      "sha256": "c3d958754c53db7915be05749e5e8163003f71ab55735023d13adac03a5391b8",
+      "lines": 136,
+      "notebook": false
+    },
+    {
+      "path": "templates/index.html",
+      "group": "Interface e recursos vetoriais",
+      "bytes": 16271,
+      "sha256": "825449125b7e08b0b39dfec681cb00d6bd7426d4d26f4f62fe9651003f8c8064",
+      "lines": 211,
+      "notebook": false
+    },
+    {
+      "path": "templates/_icons.html",
+      "group": "Interface e recursos vetoriais",
+      "bytes": 261,
+      "sha256": "763951d24af74db2143cc8e928069fb37d82851a204297953894495ea7aba57c",
+      "lines": 3,
+      "notebook": false
+    },
+    {
+      "path": "static/dashboard.js",
+      "group": "Interface e recursos vetoriais",
+      "bytes": 28086,
+      "sha256": "3676769d4b7bff3a3152bf3a114449f450973e5bdca9bea71067da05a6214fe2",
+      "lines": 619,
+      "notebook": false
+    },
+    {
+      "path": "static/monitoring-state.js",
+      "group": "Interface e recursos vetoriais",
+      "bytes": 1106,
+      "sha256": "0c0f0a7dd6c779e4bfb75e356c6d236464a4c2efb6719d51f75e31fd14608aab",
+      "lines": 28,
+      "notebook": false
+    },
+    {
+      "path": "static/dashboard.css",
+      "group": "Interface e recursos vetoriais",
+      "bytes": 20934,
+      "sha256": "a51dfff84001d59963962ed3a313d6c51c2e55aef508c05037c3ff8f8f922e31",
+      "lines": 263,
+      "notebook": false
+    },
+    {
+      "path": "static/brand-mark.svg",
+      "group": "Interface e recursos vetoriais",
+      "bytes": 498,
+      "sha256": "ca435f723c1d457b2165f1a26603a9ca9d3f502e03856ab57c4c9b72cbb6bad2",
+      "lines": 6,
+      "notebook": false
+    },
+    {
+      "path": "static/icons/sprite.svg",
+      "group": "Interface e recursos vetoriais",
+      "bytes": 4228,
+      "sha256": "e7959518725f999bdfa4b56c2ac4ff4a287587a374fa910bcb798a7bc0577074",
+      "lines": 71,
+      "notebook": false
+    },
+    {
+      "path": "integrations/__init__.py",
+      "group": "Integração com GPU",
+      "bytes": 68,
+      "sha256": "b9144b7e2fad411845d969eea879fd41f546e284b608daa7295800519fbe01fe",
+      "lines": 1,
+      "notebook": false
+    },
+    {
+      "path": "integrations/kaggle/__init__.py",
+      "group": "Integração com GPU",
+      "bytes": 53,
+      "sha256": "40149db234ea4e4a4de092298b3af2654a32fbc0a0661334816290ecdd0c3a6c",
+      "lines": 1,
+      "notebook": false
+    },
+    {
+      "path": "integrations/kaggle/create_bundle.py",
+      "group": "Integração com GPU",
+      "bytes": 3729,
+      "sha256": "f8d75746d4dcf29031b725818f2d2fdbff431f3c4b7b796067bde0d190fd7d49",
+      "lines": 84,
+      "notebook": false
+    },
+    {
+      "path": "integrations/kaggle/publish.py",
+      "group": "Integração com GPU",
+      "bytes": 8774,
+      "sha256": "868e8e7d04273b30bda0ad5db28d0fd4b25d91f22e509a57d404e4ac537a4e27",
+      "lines": 215,
+      "notebook": false
+    },
+    {
+      "path": "integrations/kaggle/service.py",
+      "group": "Integração com GPU",
+      "bytes": 8584,
+      "sha256": "1af3d3f061749628cdf8de075430be1d5eb7a252bb6316a5f642587607e20158",
+      "lines": 217,
+      "notebook": false
+    },
+    {
+      "path": "integrations/kaggle/Sentinela_do_Trabalhador_GPU.ipynb",
+      "group": "Integração com GPU",
+      "bytes": 19392,
+      "sha256": "4508b1a43fc19508c4281a66720238ae263a743514886e6bf412cb4e6ec8cc8c",
+      "lines": 408,
+      "notebook": true
+    },
+    {
+      "path": "evaluation/__init__.py",
+      "group": "Avaliação",
+      "bytes": 78,
+      "sha256": "f0b7cbc822d154f8a4a39d40e43c6d356fd5bf31cdf89558511c9c635b91dbac",
+      "lines": 1,
+      "notebook": false
+    },
+    {
+      "path": "evaluation/evaluate.py",
+      "group": "Avaliação",
+      "bytes": 21100,
+      "sha256": "59ef82b3c4891737d1cef6f896f132bf3a188ff64ed5a0e9dc93beee43c4eb67",
+      "lines": 423,
+      "notebook": false
+    },
+    {
+      "path": "evaluation/config.json",
+      "group": "Avaliação",
+      "bytes": 480,
+      "sha256": "0a34c69b311e113783fb511d10f0eebac056d62a45c037ce836629f42ec5c524",
+      "lines": 20,
+      "notebook": false
+    },
+    {
+      "path": "evaluation/results/historical/manifest.json",
+      "group": "Avaliação",
+      "bytes": 1504,
+      "sha256": "999a9f21afcf5f740b0611a67848a0bcdb61552e9bee843f3bd3500a4fccc2a5",
+      "lines": 31,
+      "notebook": false
+    },
+    {
+      "path": "tests/__init__.py",
+      "group": "Testes automatizados",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_equipment_states.py",
+      "group": "Testes automatizados",
+      "bytes": 6229,
+      "sha256": "d87a52433f96d1982d767ff7af7bbb6b469dfd1d743f0917f4e4ce688229571c",
+      "lines": 156,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_evaluation.py",
+      "group": "Testes automatizados",
+      "bytes": 6137,
+      "sha256": "0fa054b5ebc1b25d1a62984dcda8062cd7f2201fbd9bfe988c90f50c531ff646",
+      "lines": 146,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_geometry.py",
+      "group": "Testes automatizados",
+      "bytes": 3434,
+      "sha256": "b57df81f99876d5b72f188900c0478dbafd6384c923d2c71dffd874014134cd2",
+      "lines": 90,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_gloves.py",
+      "group": "Testes automatizados",
+      "bytes": 6905,
+      "sha256": "e8f7359938d01973773301dc0ea93a33b1d81b7b35ee36f9ffdf20e2b43a65b7",
+      "lines": 186,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_inference.py",
+      "group": "Testes automatizados",
+      "bytes": 5567,
+      "sha256": "1c865bd4c0fcc671cd8d1fd33b65f87fae09b88d961457eb47b0a72b669f36b5",
+      "lines": 138,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_kaggle_bundle.py",
+      "group": "Testes automatizados",
+      "bytes": 7984,
+      "sha256": "83a10fc1fad77e1866b7241ba9b7d5981b9169729795e57a94dbc8d3e947762d",
+      "lines": 179,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_kaggle_publish.py",
+      "group": "Testes automatizados",
+      "bytes": 4142,
+      "sha256": "dd560286c84432dcaa33967d1dcdab038781a41a3fc0cf2982a25e709af6d5c1",
+      "lines": 105,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_kaggle_service.py",
+      "group": "Testes automatizados",
+      "bytes": 6668,
+      "sha256": "a75766ee8e337a2d14fd4d825870d1d2b96f7ca8a92f181f434f76f15d44e13a",
+      "lines": 170,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_monitoring_policy.py",
+      "group": "Testes automatizados",
+      "bytes": 3698,
+      "sha256": "320abc03fb3eb7237ed1c8984e41a8fb460f2b566f4d6723ca05fe416ef69df1",
+      "lines": 92,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_motion.py",
+      "group": "Testes automatizados",
+      "bytes": 3717,
+      "sha256": "05509ae1e29d8012eb9384d8ef12e1c772d16d4c4768d269e1028480fcf5c244",
+      "lines": 90,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_playback.py",
+      "group": "Testes automatizados",
+      "bytes": 3595,
+      "sha256": "0ebc2dbc30400e299d730197557920ea7e58b228c77dd0fd65a9ff5c11b493f5",
+      "lines": 89,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_realtime_remote.py",
+      "group": "Testes automatizados",
+      "bytes": 5599,
+      "sha256": "236c4a809da5af012d194cfdc2808456f173d02661d30beb0b1e1972bbc5a560",
+      "lines": 143,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_remote.py",
+      "group": "Testes automatizados",
+      "bytes": 6680,
+      "sha256": "bd0574a568da32f05f82b340c2bd4ae58c7505b2949f13e15875e74116a4ab3e",
+      "lines": 153,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_report_sources.py",
+      "group": "Testes automatizados",
+      "bytes": 1863,
+      "sha256": "e75ac226932c27a335ae357e00395366e6d8a93491d2fafbb53434a6177b8103",
+      "lines": 41,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_tracking.py",
+      "group": "Testes automatizados",
+      "bytes": 5572,
+      "sha256": "632def113ff6795d8f48171549940e5dfae442fa9cb3553a8c730f12951b26aa",
+      "lines": 144,
+      "notebook": false
+    },
+    {
+      "path": "tests/test_web.py",
+      "group": "Testes automatizados",
+      "bytes": 4770,
+      "sha256": "414721f9d266e9db0eef71b9684cd0469a54ee604a82334a50c1e73e9c23fc09",
+      "lines": 129,
+      "notebook": false
+    },
+    {
+      "path": "tests/dashboard.test.cjs",
+      "group": "Testes automatizados",
+      "bytes": 1275,
+      "sha256": "962b1bed66841f5f6b2e14222916f09885b200562ebda84ebabf400f9bc9584b",
+      "lines": 30,
+      "notebook": false
+    },
+    {
+      "path": "apresentacao/gerar_relatorio_fontes.py",
+      "group": "Geração deste documento",
+      "bytes": 13407,
+      "sha256": "514acad24819d32f2205277596860553b121dc90dd77544693d7b546db40da6c",
+      "lines": 284,
+      "notebook": false
+    },
+    {
+      "path": "apresentacao/exportar_pdf.py",
+      "group": "Geração deste documento",
+      "bytes": 4451,
+      "sha256": "aa0458e208a323c375ee011549df41a74a5c519cb9edaa51b39089ee045b77ed",
+      "lines": 89,
+      "notebook": false
+    },
+    {
+      "path": "NOTICE",
+      "group": "Licenças e avisos",
+      "bytes": 677,
+      "sha256": "94201aba3ef1cd7ce3afc604d73ed133cb23e667a54761176f5ad344a4d42e0a",
+      "lines": 15,
+      "notebook": false
+    },
+    {
+      "path": "LICENSE",
+      "group": "Licenças e avisos",
+      "bytes": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "lines": 661,
+      "notebook": false
+    },
+    {
+      "path": "static/icons/LICENSE",
+      "group": "Licenças e avisos",
+      "bytes": 3208,
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+      "lines": 43,
+      "notebook": false
+    }
+  ],
+  "environment_at_export": {
+    "ultralytics": "8.4.173",
+    "opencv-python": "5.0.0.93",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.2",
+    "flask": "3.1.3",
+    "pytest": "9.1.1",
+    "ruff": "0.16.10"
+  },
+  "environment_note": "Ambiente da exportação; não é o ambiente histórico da avaliação.",
+  "notebook_policy": "Células de código e texto, sem saídas de execução.",
+  "omitted_runtime_inputs": [
+    "Vídeos originais",
+    "Pesos públicos do YOLO",
+    "JSON de dados históricos (somente manifesto incorporado)"
+  ]
+}

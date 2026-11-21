@@ -62,10 +62,10 @@ class Detection:
     keypoints: list[tuple[float, float, float]] | None = None
     confidence: float = 0.0
 
-    has_vest: bool = False
-    has_helmet: bool = False
-    vest_score: float = 0.0
-    helmet_score: float = 0.0
+    has_vest: bool | None = False
+    has_helmet: bool | None = False
+    vest_score: float | None = 0.0
+    helmet_score: float | None = 0.0
 
     vest_roi: tuple[int, int, int, int] | None = None
     helmet_roi: tuple[int, int, int, int] | None = None
@@ -79,14 +79,26 @@ class Detection:
 
     track_id: int = -1
     violation_frames: int = 0
+    violation_seconds: float = 0.0
     zones: list[dict] = field(default_factory=list)
 
     @property
     def compliance_status(self) -> bool | None:
-        """Ausencia confirmada prevalece; luvas obrigatorias ocultas ficam pendentes."""
-        if not self.has_vest or not self.has_helmet:
+        """Combina a politica global com as exigencias das zonas ocupadas.
+
+        Uma ausencia estimada prevalece sobre uma leitura indisponivel; so
+        confirma conformidade quando todos os requisitos foram avaliados.
+        """
+        states = [self.has_vest, self.has_helmet]
+        if config.REQUIRE_GLOVES:
+            states.append(self.has_gloves)
+        if any(state is False for state in states) or any(
+                zone.get("missing") for zone in self.zones):
             return False
-        return self.has_gloves if config.REQUIRE_GLOVES else True
+        if any(state is None for state in states) or any(
+                zone.get("unknown") for zone in self.zones):
+            return None
+        return True
 
     @property
     def compliant(self) -> bool:
@@ -301,14 +313,24 @@ def assess_gloves(frame, box, kps):
     return glove_pair_status(states), states, scores, rois
 
 
-def vest_coverage(frame, roi) -> float:
-    """Fracao do tronco coberta por cor de colete refletivo."""
+def _equipment_patch(frame, roi, min_width: int, min_height: int):
+    """Nao transforma recorte indisponivel em cobertura zero/ausencia."""
+    if roi is None:
+        return None
     x1, y1, x2, y2 = roi
-    if x2 - x1 < 4 or y2 - y1 < 4:
-        return 0.0
+    h, w = frame.shape[:2]
+    if (x1 < 0 or y1 < 0 or x2 > w or y2 > h
+            or x2 - x1 < min_width or y2 - y1 < min_height):
+        return None
     patch = frame[y1:y2, x1:x2]
-    if patch.size == 0:
-        return 0.0
+    return patch if patch.size else None
+
+
+def vest_coverage(frame, roi) -> float | None:
+    """Cobertura de cor do tronco; None significa regiao indisponivel."""
+    patch = _equipment_patch(frame, roi, 4, 4)
+    if patch is None:
+        return None
 
     hsv = cv2.cvtColor(cv2.GaussianBlur(patch, (3, 3), 0), cv2.COLOR_BGR2HSV)
     mask = np.zeros(patch.shape[:2], np.uint8)
@@ -323,7 +345,7 @@ def vest_coverage(frame, roi) -> float:
     return np.count_nonzero(mask) / total if total else 0.0
 
 
-def helmet_coverage(frame, roi) -> float:
+def helmet_coverage(frame, roi) -> float | None:
     """Fracao da calota coberta por algo com aparencia de capacete.
 
     Mede dentro de uma meia-elipse, nao do retangulo, para o fundo atras
@@ -331,12 +353,9 @@ def helmet_coverage(frame, roi) -> float:
     que nao da estatistica suficiente, entao o recorte e ampliado antes
     da analise.
     """
-    x1, y1, x2, y2 = roi
-    if x2 - x1 < 5 or y2 - y1 < 3:
-        return 0.0
-    patch = frame[y1:y2, x1:x2]
-    if patch.size == 0:
-        return 0.0
+    patch = _equipment_patch(frame, roi, 5, 3)
+    if patch is None:
+        return None
 
     h, w = patch.shape[:2]
     if w < 64 or h < 40:
@@ -351,7 +370,7 @@ def helmet_coverage(frame, roi) -> float:
                 0, 180, 360, 255, -1)
     area = np.count_nonzero(dome)
     if area < 40:
-        return 0.0
+        return None
 
     hsv = cv2.cvtColor(cv2.GaussianBlur(patch, (3, 3), 0), cv2.COLOR_BGR2HSV)
     gray = cv2.cvtColor(patch, cv2.COLOR_BGR2GRAY)
@@ -467,9 +486,10 @@ class SentinelaDetector:
 
             found.append(Detection(
                 box=box, keypoints=kps, confidence=float(confs[i]),
-                has_vest=bool(v_score >= config.VEST_THRESH),
-                has_helmet=bool(h_score >= config.HELMET_THRESH),
-                vest_score=float(v_score), helmet_score=float(h_score),
+                has_vest=bool(v_score >= config.VEST_THRESH) if v_score is not None else None,
+                has_helmet=bool(h_score >= config.HELMET_THRESH) if h_score is not None else None,
+                vest_score=float(v_score) if v_score is not None else None,
+                helmet_score=float(h_score) if h_score is not None else None,
                 vest_roi=v_roi, helmet_roi=h_roi,
                 has_gloves=gloves, glove_states=glove_states,
                 glove_scores=glove_scores, glove_rois=glove_rois,
@@ -544,5 +564,5 @@ def pick_input_size(model, cap, total_frames: int,
         return config.INPUT_SIZE, 0.0
 
     median = float(np.median(heights))
-    size = config.INPUT_SIZE_NEAR if median >= 0.30 else config.INPUT_SIZE
+    size = config.INPUT_SIZE_NEAR if median >= config.NEAR_SCENE_RATIO else config.INPUT_SIZE
     return size, median

@@ -1,0 +1,31 @@
+{
+  "kind": "historical_evidence",
+  "source_directory": "output/relatorio",
+  "collected_with_current_code": false,
+  "original_collection_date": null,
+  "runtime_versions_recorded_at_collection": false,
+  "files": {
+    "avaliacao.json": {
+      "bytes": 349857,
+      "sha256": "980ab5e030e8f2779262119cf0b4883ee0158975d0fc5d3f6ccf16b97cf9dc95",
+      "purpose": "Predições e referências atribuídas no protocolo original de dois vídeos brutos."
+    },
+    "resultados.json": {
+      "bytes": 46942,
+      "sha256": "a962c9dd7f49be6aacb92cb2a96dce4e57d617c1e0da7f1d3949002462b337af",
+      "purpose": "Medições anteriores em vídeos de demonstração; não usar como validação de acurácia."
+    },
+    "tempos.json": {
+      "bytes": 571,
+      "sha256": "25dff457923a6997ade72794f8fa28d1ca040bf490fa4954e081684c5b5be76e",
+      "purpose": "Tempos medianos históricos em CPU, usados na Tabela 5 do relatório."
+    }
+  },
+  "privacy": "Somente coordenadas, IDs temporários, rótulos e medições. Sem imagens, credenciais ou identidade pessoal.",
+  "limitations": [
+    "Cópias byte a byte dos artefatos locais; o script original da coleta não estava disponível.",
+    "A recontagem reproduz números registrados, não a inferência histórica desde os vídeos.",
+    "Fonte e licença dos vídeos e separação da calibração ainda precisam de confirmação do autor.",
+    "Os registros não comprovam desempenho da versão corrigida. Uma nova execução gera outro resultado."
+  ]
+}

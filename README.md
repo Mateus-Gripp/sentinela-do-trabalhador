@@ -200,12 +200,15 @@ O resultado deve ser conferido por quem acompanha a operação.
 
 - A detecção de colete e capacete usa heurísticas; as demonstrações não constituem
   uma avaliação de precisão em campo.
-- A análise de luvas é um protótipo por cor. **Não avaliado** significa que faltou
-  informação para decidir e não equivale à ausência de luva.
+- A análise de luvas é um protótipo por cor. Nos três equipamentos, **não avaliado**
+  significa que faltou informação para decidir e não equivale à ausência.
 - Os IDs de rastreamento são temporários. O projeto não realiza reconhecimento
   facial nem vincula detecções a uma identidade pessoal.
 
 Os critérios e limitações estão detalhados no [guia de detecção](docs/deteccao.md).
+O [protocolo de avaliação](evaluation/README.md) separa a evidência histórica das
+novas medições. Os [documentos acadêmicos](docs/academico/README.md) reúnem a
+proposta e o relatório com suas pendências de preenchimento.
 
 <a id="licenca"></a>
 ## Licença

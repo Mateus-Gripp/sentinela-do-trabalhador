@@ -39,7 +39,7 @@ def next_color(zones: list) -> list:
 
 def person_zone_violations(detection, zones: list, frame_w: int, frame_h: int) -> list:
     """
-    Retorna zonas com EPI ausente ou avaliação de luvas pendente.
+    Retorna zonas com EPI ausente ou avaliação pendente.
     Usa o ponto médio dos pés (bottom-center da bounding box) como posição da pessoa.
     """
     x1, _, x2, y2 = detection.box
@@ -60,15 +60,15 @@ def person_zone_violations(detection, zones: list, frame_w: int, frame_h: int) -
             missing = []
             unknown = []
             requires = zone.get("requires", [])
-            if "vest" in requires and not detection.has_vest:
-                missing.append("COLETE")
-            if "helmet" in requires and not getattr(detection, "has_helmet", False):
-                missing.append("CAPACETE")
-            if "gloves" in requires:
-                if detection.has_gloves is False:
-                    missing.append("LUVAS")
-                elif detection.has_gloves is None:
-                    unknown.append("LUVAS")
+            for equipment, label, state in (
+                    ("vest", "COLETE", detection.has_vest),
+                    ("helmet", "CAPACETE", detection.has_helmet),
+                    ("gloves", "LUVAS", detection.has_gloves)):
+                if equipment in requires:
+                    if state is False:
+                        missing.append(label)
+                    elif state is None:
+                        unknown.append(label)
             if missing or unknown:
                 violations.append({**zone, "missing": missing, "unknown": unknown})
     return violations

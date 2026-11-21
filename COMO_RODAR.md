@@ -155,9 +155,11 @@ tem prioridade sobre a configuração local.
 O seletor de reprodução fica abaixo do vídeo. Os botões **Zonas** e **Ajustes** ficam
 acima dele. Os dialogs podem ser fechados com `Esc`.
 
-Os contadores gerais seguem as exigências globais. Os resultados específicos das
-zonas aparecem em cada pessoa. A avaliação experimental de luvas distingue presença,
-ausência provável e falta de informação; consulte o [guia de detecção](docs/deteccao.md).
+Os contadores e alertas combinam as exigências globais com as das zonas ocupadas.
+Os requisitos das zonas são adicionais. Um equipamento não avaliável mantém a
+conformidade inconclusiva, a menos que outro item exigido tenha ausência provável.
+Os resultados específicos das zonas aparecem em cada pessoa; consulte o
+[guia de detecção](docs/deteccao.md).
 
 ## Janela local e exportação
 

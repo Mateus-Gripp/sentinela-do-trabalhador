@@ -74,18 +74,18 @@ def detect_hardware() -> dict:
 
     recommended = {
         "low": {
-            "WEBCAM_WIDTH": 320, "WEBCAM_HEIGHT": 180,
-            "INPUT_SIZE": 320, "FRAME_SKIP": 8,
+            "FRAME_WIDTH": 320, "FRAME_HEIGHT": 180,
+            "INPUT_SIZE": 320,
             "STREAM_FPS": 12, "TORCH_THREADS": 1,
         },
         "medium": {
-            "WEBCAM_WIDTH": 640, "WEBCAM_HEIGHT": 480,
-            "INPUT_SIZE": 320, "FRAME_SKIP": 4,
+            "FRAME_WIDTH": 640, "FRAME_HEIGHT": 480,
+            "INPUT_SIZE": 320,
             "STREAM_FPS": 20, "TORCH_THREADS": 2,
         },
         "high": {
-            "WEBCAM_WIDTH": 1280, "WEBCAM_HEIGHT": 720,
-            "INPUT_SIZE": 416, "FRAME_SKIP": 2,
+            "FRAME_WIDTH": 1280, "FRAME_HEIGHT": 720,
+            "INPUT_SIZE": 416,
             "STREAM_FPS": 30, "TORCH_THREADS": 4,
         },
     }[profile]

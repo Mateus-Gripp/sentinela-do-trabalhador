@@ -6,6 +6,8 @@ limite quando a pessoa cruza sombra ou vira de lado. O voto de maioria
 so deve trocar o veredito quando a mudanca persiste.
 """
 
+import pytest
+
 import config
 from core.detector import Detection
 from core.tracker import Tracker, iou, summarize
@@ -65,6 +67,63 @@ def test_duracao_da_violacao_acumula():
     for _ in range(config.STABILIZE_WINDOW * 2):
         result = tracker.update([make(box, vest=False, helmet=False)])[0]
     assert result.violation_frames > 0
+
+
+def test_duracao_usa_timestamps_mesmo_com_taxa_variavel():
+    tracker = Tracker()
+    box = (100, 100, 150, 300)
+    for timestamp in (0.0, 0.125, 0.5, 2.0, 10.0):
+        result = tracker.update([make(box, vest=False)], fps=12, timestamp=timestamp)[0]
+        assert result.violation_seconds == timestamp
+    assert result.violation_frames == 5
+    assert tracker.violation_seconds(result, fps=100) == 10.0
+
+
+def test_duracao_reinicia_quando_regiao_fica_indisponivel():
+    tracker = Tracker()
+    box = (100, 100, 150, 300)
+    tracker.update([make(box, vest=False)], timestamp=0.0)
+    assert tracker.update([make(box, vest=False)], timestamp=5.0)[0].violation_seconds == 5.0
+    unknown = tracker.update([make(box, vest=None)], timestamp=6.0)[0]
+    assert unknown.has_vest is None
+    assert unknown.violation_frames == 0
+    assert unknown.violation_seconds == 0.0
+    resumed = tracker.update([make(box, vest=False)], timestamp=9.0)[0]
+    assert resumed.has_vest is False
+    assert resumed.violation_seconds == 0.0
+
+
+def test_duracao_nao_conta_intervalo_sem_pessoa_nem_reinicio_do_video():
+    tracker = Tracker()
+    box = (100, 100, 150, 300)
+    first = tracker.update([make(box, vest=False)], timestamp=10.0)[0]
+    tracker.update([], timestamp=12.0)
+    resumed = tracker.update([make(box, vest=False)], timestamp=15.0)[0]
+    assert resumed.track_id == first.track_id
+    assert resumed.violation_seconds == 0.0
+    assert tracker.update([make(box, vest=False)], timestamp=17.0)[0].violation_seconds == 2.0
+    assert tracker.update([make(box, vest=False)], timestamp=0.0)[0].violation_seconds == 0.0
+
+
+@pytest.mark.parametrize('timestamp', [float('nan'), float('inf')])
+def test_timestamp_invalido_e_rejeitado(timestamp):
+    with pytest.raises(ValueError, match='finito'):
+        Tracker().update([], timestamp=timestamp)
+
+
+@pytest.mark.parametrize('equipment', ['vest', 'helmet'])
+def test_regiao_desconhecida_limpa_historico_sem_herdar_presenca(equipment):
+    tracker = Tracker()
+    box = (100, 100, 150, 300)
+    for _ in range(config.STABILIZE_WINDOW):
+        tracker.update([make(box)])
+    result = tracker.update([make(box, **{equipment: None})])[0]
+    assert getattr(result, f'has_{equipment}') is None
+    counts = summarize([result])
+    assert counts['unknown'] == 1
+    assert counts['non_compliant'] == counts['no_vest'] == counts['no_helmet'] == 0
+    assert getattr(tracker.update([make(box, **{equipment: False})])[0],
+                   f'has_{equipment}') is False
 
 
 def test_conformidade_exige_as_duas_pecas():

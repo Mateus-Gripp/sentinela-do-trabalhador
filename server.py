@@ -103,14 +103,24 @@ class Pipeline:
         self._stream_fps = 0.0
         self._error: str | None = None
         self._status = "iniciando"
+        self._threads: list[threading.Thread] = []
 
     # ── ciclo de vida ─────────────────────────────────────────────────────────
     def start(self):
         for target in (self._capture_loop, self._encode_loop):
-            threading.Thread(target=target, daemon=True).start()
+            self._threads.append(threading.Thread(target=target, daemon=True))
         # Workers extras só atuam com detector remoto, escondendo a latência da rede.
         for worker in range(max(1, min(8, int(config.REMOTE_PARALLEL)))):
-            threading.Thread(target=self._detect_loop, args=(worker,), daemon=True).start()
+            self._threads.append(threading.Thread(target=self._detect_loop,
+                                                  args=(worker,), daemon=True))
+        for thread in self._threads:
+            thread.start()
+
+    def join(self):
+        """Aguarda captura e inferência terminarem antes de encerrar OpenCV/PyTorch."""
+        self._frame_consumed.set()
+        for thread in self._threads:
+            thread.join()
 
     def change_source(self, source, name):
         """A captura troca a fonte na própria thread, sem liberar câmera em uso."""
@@ -160,10 +170,11 @@ class Pipeline:
                         "glove_scores": [round(score, 3) if score is not None else None
                                          for score in d.glove_scores],
                         "zones": d.zones,
-                        "vest_score": round(d.vest_score, 3),
-                        "helmet_score": round(d.helmet_score, 3),
-                        "violation_seconds": round(
-                            d.violation_frames / max(config.STREAM_FPS, 1), 1),
+                        "vest_score": (round(d.vest_score, 3)
+                                       if d.vest_score is not None else None),
+                        "helmet_score": (round(d.helmet_score, 3)
+                                         if d.helmet_score is not None else None),
+                        "violation_seconds": round(d.violation_seconds, 1),
                     }
                     for d in self._detections
                 ],
@@ -239,10 +250,12 @@ class Pipeline:
                     with self._lock:
                         if generation == self._generation:
                             self._frame = frame
-                            self._video_time = source_frame / fps if is_file else 0.0
+                            source_time = (source_frame - 1) / fps if is_file else None
+                            self._video_time = source_time if source_time is not None else 0.0
                             self._sequence += 1
                             self._packet = VideoFrame(frame, gray, self._sequence,
-                                                      time.perf_counter(), generation)
+                                                      time.perf_counter(), generation,
+                                                      source_time)
                             self._history.append(MotionFrame(
                                 gray, frame.shape, self._sequence,
                                 self._packet.timestamp, generation))
@@ -315,8 +328,12 @@ class Pipeline:
                     continue
                 self._applied = (generation, packet.sequence)
                 # o tracker e por camera: identidades nao se misturam
-                detections = self._tracker.update(detections, config.STREAM_FPS)
-                zoned = _apply_zones(detections, frame.shape[1], frame.shape[0])
+                timestamp = (packet.source_time if packet.source_time is not None
+                             else packet.timestamp)
+                zoned = self._tracker.update(
+                    detections, timestamp=timestamp,
+                    zone_evaluator=lambda items, width=frame.shape[1], height=frame.shape[0]:
+                    _apply_zones(items, width, height))
 
                 now = time.perf_counter()
                 self._det_times = [t for t in self._det_times if now - t < 1.0] + [now]
@@ -394,8 +411,6 @@ class Pipeline:
 
 def _apply_zones(detections, width: int, height: int):
     """Anota cada deteccao com as zonas em que ela viola o exigido."""
-    if not _zones:
-        return detections
     try:
         from core.zones import person_zone_violations
     except ImportError:
@@ -785,7 +800,8 @@ def main() -> int:
     sources = args.source or [config.SOURCE]
     _zones = load_zones()
 
-    threading.Thread(target=_load_model, daemon=True).start()
+    model_thread = threading.Thread(target=_load_model, daemon=True)
+    model_thread.start()
 
     for cam_id, source in enumerate(sources):
         resolved = int(source) if str(source).isdigit() else source
@@ -805,6 +821,14 @@ def main() -> int:
         pass
     finally:
         _running = False
+        # Destruir o runtime enquanto uma thread está no OpenCV/PyTorch aborta
+        # o processo em algumas plataformas, mesmo após um Ctrl+C normal.
+        _model_ready.set()
+        model_thread.join()
+        for pipe in _pipelines:
+            pipe.join()
+        if isinstance(_detector, RemoteDetector):
+            _detector.close()
     return 0
 
 

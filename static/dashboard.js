@@ -65,7 +65,7 @@ const stream = document.getElementById('stream');
       if (!response.ok) throw new Error(result.error || 'Falha ao abrir vídeo.');
       videoMessage.textContent = 'Analisando: ' + result.name;
       reconnectStream();
-      lastBad = 0;
+      lastCompliance = null;
       showEmptyEvents();
       fetchStats();
     } catch (error) {
@@ -124,7 +124,7 @@ const stream = document.getElementById('stream');
   // stats poll
   const MAX_FPS = 30;
   const logArea = document.getElementById('log-area');
-  let lastBad = 0;
+  let lastCompliance = null;
 
   function showEmptyEvents() {
     const empty = document.createElement('div');
@@ -239,27 +239,28 @@ const stream = document.getElementById('stream');
       const alertBar = document.getElementById('alert-bar');
       if (d.non_compliant > 0) {
         const alertMessage = document.getElementById('alert-message');
-        const message = d.non_compliant === 1 ? 'Uma pessoa com EPI ausente na cena. Verifique a identificação no vídeo.'
-          : `${d.non_compliant} pessoas com EPI ausente na cena. Verifique as identificações no vídeo.`;
+        const message = d.non_compliant === 1 ? 'Uma pessoa com ausência provável de EPI na cena. Verifique a identificação no vídeo.'
+          : `${d.non_compliant} pessoas com ausência provável de EPI na cena. Verifique as identificações no vídeo.`;
         if (alertMessage.textContent !== message) alertMessage.textContent = message;
         alertBar.classList.add('show');
       } else alertBar.classList.remove('show');
 
-      // log de evento quando SEM EPI muda
-      if (d.non_compliant !== lastBad && d.total > 0) {
-        lastBad = d.non_compliant;
+      // Mudanças para inconclusivo também são eventos, sem anunciar conformidade.
+      const event = monitoringEvent(d, lastCompliance);
+      lastCompliance = d.total > 0 ? {
+        total: d.total, ok: d.ok, non_compliant: d.non_compliant, unknown: d.unknown,
+      } : null;
+      if (event) {
         const now = new Date();
-        const ok = d.non_compliant === 0;
         const entry = document.createElement('div');
         entry.className = 'log-entry';
         const dot = document.createElement('span');
-        dot.className = `log-dot ${ok ? 'ok' : 'bad'}`;
+        dot.className = `log-dot ${event.state}`;
         const description = document.createElement('span');
         const title = document.createElement('strong');
-        title.textContent = ok ? 'Conformidade restabelecida' : 'Atenção ao uso de EPI';
+        title.textContent = event.title;
         const detail = document.createElement('small');
-        detail.textContent = ok ? 'EPIs exigidos identificados em todas as pessoas.'
-          : `${d.non_compliant} pessoa(s) com EPI ausente na cena.`;
+        detail.textContent = event.detail;
         description.append(title, detail);
         const timestamp = document.createElement('time');
         timestamp.dateTime = now.toISOString();

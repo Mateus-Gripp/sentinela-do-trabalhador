@@ -5,6 +5,21 @@ e [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ---
 
+## Não lançado — revisão de 2026-11-21
+
+- A duração de violações passa a usar timestamps da fonte e começa em zero na
+  primeira observação não conforme. Conformidade, resultado inconclusivo,
+  desaparecimento da trilha e reinício da linha do tempo encerram a ocorrência.
+- Regiões indisponíveis de colete e capacete ficam não avaliadas; esse estado
+  não equivale a ausência e limpa o histórico do equipamento.
+- Requisitos de zonas passam a compor a conformidade e os alertas como
+  exigências adicionais à política global.
+- Eventos do painel distinguem conformidade restabelecida de avaliação pendente.
+- Proposta e relatório têm fontes versionadas em `docs/academico/`, com as
+  pendências pessoais preservadas e os resultados identificados como históricos.
+- A evidência histórica e um protocolo para novas avaliações ficam em
+  `evaluation/`; as correções não foram apresentadas como nova validação visual.
+
 ## [2.0.0] — 2026-09
 
 Reescrita do núcleo de detecção. A mudança que motiva a virada de versão

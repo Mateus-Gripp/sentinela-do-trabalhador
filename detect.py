@@ -18,6 +18,7 @@ import argparse
 import sys
 import time
 from datetime import datetime
+from pathlib import Path
 
 import cv2
 
@@ -71,6 +72,8 @@ def main() -> int:
     print("Carregando modelo (a primeira execucao baixa os pesos)...")
     detector = SentinelaDetector(imgsz=args.imgsz)
     tracker = Tracker()
+    is_file = isinstance(source, str) and Path(source).is_file()
+    source_fps = cap.get(cv2.CAP_PROP_FPS) or config.TARGET_FPS
 
     window = "Sentinela do Trabalhador  |  Q para sair"
     cv2.namedWindow(window, cv2.WINDOW_NORMAL)
@@ -86,7 +89,8 @@ def main() -> int:
                 break
 
             started = time.perf_counter()
-            detections = tracker.update(detector.detect(frame))
+            timestamp = frame_index / source_fps if is_file else started
+            detections = tracker.update(detector.detect(frame), timestamp=timestamp)
             elapsed = time.perf_counter() - started
             # media exponencial: numero estavel o suficiente para ler na tela
             instant = 1.0 / max(elapsed, 1e-6)

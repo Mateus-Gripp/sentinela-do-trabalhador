@@ -155,7 +155,7 @@ def main() -> int:
             frame = frame[top:top + height, :width]
 
         frame_started = time.perf_counter()
-        detections = tracker.update(detector.detect(frame), fps)
+        detections = tracker.update(detector.detect(frame), timestamp=index / fps)
         frame_fps = 1.0 / max(time.perf_counter() - frame_started, 1e-6)
 
         counts = summarize(detections)

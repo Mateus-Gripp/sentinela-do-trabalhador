@@ -14,6 +14,7 @@ class VideoFrame:
     sequence: int
     timestamp: float
     generation: int
+    source_time: float | None = None  # posição no arquivo; timestamp é da captura
 
     @property
     def shape(self):

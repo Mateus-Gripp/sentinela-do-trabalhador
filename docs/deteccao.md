@@ -31,7 +31,7 @@ ajudam a estimar as regiões das mãos.
 | Região | Equipamento | Informação usada |
 |---|---|---|
 | Tronco | Colete | Faixas de cor dentro da região estimada pela pose |
-| Cabeça | Capacete | Cobertura, forma e uniformidade da superfície |
+| Cabeça | Capacete | Cobertura e uniformidade dentro de uma máscara elíptica |
 | Mãos | Luvas experimentais | Cor configurada e indícios de pele exposta |
 
 Os pontos faciais servem como refinamento da estimativa da cabeça quando são
@@ -46,11 +46,19 @@ como os que podem aparecer em material refletivo sob iluminação irregular.
 A pontuação é comparada com `VEST_THRESH`. Ela representa cobertura de cor e não
 uma probabilidade de que a pessoa esteja usando o equipamento.
 
+Uma região indisponível ou pequena demais produz **não avaliado**, em vez de
+ausência. Uma região válida abaixo do limiar indica ausência provável pelas
+regras; roupas e objetos de cores semelhantes ainda podem confundir a análise.
+
 ## Capacete
 
 A região da cabeça é avaliada com uma máscara elíptica. A análise combina a
 aparência da superfície com exclusão de pele e cabelo antes de comparar o resultado
 com `HELMET_THRESH`.
+
+A elipse delimita onde medir; ela não verifica o contorno real de um capacete.
+A uniformidade é aproximada pelo desvio-padrão do brilho. Uma região indisponível
+ou pequena demais fica **não avaliada**.
 
 Os recortes definidos pela pose reduzem a influência de áreas próximas à cabeça,
 como paredes e teto. A estimativa pode falhar quando a cabeça está pequena, cortada,
@@ -89,7 +97,16 @@ e mantém um histórico para reduzir oscilações nos resultados.
 | `MotionPreview` | Acompanhar visualmente as marcações entre análises no modo Tempo real |
 
 Os IDs não são identidades pessoais. O sistema não realiza reconhecimento facial.
-A duração mostrada para uma ocorrência é uma estimativa derivada do acompanhamento.
+A votação usa `STABILIZE_RATIO`: com o padrão 0,40, três leituras positivas em
+seis bastam para presença; não é uma maioria estrita. Uma leitura não avaliada
+limpa o histórico daquele equipamento para não conservar um resultado antigo.
+
+A duração começa em zero na primeira análise não conforme. É calculada pela
+diferença entre timestamps: índice/FPS nominal para arquivos (taxa constante) e
+relógio monotônico de captura para câmera. Vídeos com taxa variável exigem
+timestamps PTS, cuja leitura não está implementada. A ocorrência é encerrada ao ficar conforme ou inconclusiva, perder
+a trilha ou reiniciar a linha do tempo. Esse intervalo mede as observações da
+trilha, sem determinar o instante exato em que o equipamento foi retirado.
 
 Filtros de proporção e coerência dos pontos do corpo reduzem detecções espúrias.
 Os limites usados estão em `MAX_ASPECT`, `MIN_KEYPOINTS` e `KEYPOINT_MIN_CONF`.
@@ -97,12 +114,17 @@ Eles não eliminam todos os falsos positivos.
 
 ## Conformidade e zonas
 
-Colete e capacete são avaliados independentemente. Luvas entram na conformidade
-geral quando `REQUIRE_GLOVES` está ativo. Uma conformidade inconclusiva é apresentada
-separadamente de uma ausência identificada.
+Colete e capacete são exigidos globalmente e avaliados independentemente. Luvas
+entram na política global quando `REQUIRE_GLOVES` está ativo. Os três equipamentos
+podem ficar não avaliados. Ausência provável de qualquer item exigido prevalece
+sobre pendências; sem ausência, uma pendência torna a conformidade inconclusiva.
 
-O editor de zonas adiciona requisitos a áreas específicas. Os resultados por zona
-aparecem nas detecções de cada pessoa; os contadores gerais seguem a política global.
+No painel web, o editor de zonas adiciona requisitos a áreas específicas. A janela
+local e a exportação não carregam esses polígonos. Os resultados por zona
+aparecem nas detecções de cada pessoa e também entram nos contadores e alertas.
+Os requisitos da zona somam-se à política global; uma zona não dispensa colete ou
+capacete exigidos globalmente. Por exemplo, luvas ausentes numa zona que as exige
+tornam a pessoa não conforme mesmo com `REQUIRE_GLOVES` desativado.
 
 ## Avaliar em outro ambiente
 
@@ -113,6 +135,10 @@ oclusão e aparência dos equipamentos.
 Os exemplos incluídos demonstram o funcionamento. Eles não estabelecem a precisão
 do sistema em uma operação real. A ferramenta apoia a observação e exige conferência
 dos resultados por quem acompanha a operação.
+
+O [protocolo de avaliação](../evaluation/README.md) preserva a evidência histórica
+e orienta avaliações novas com referências explícitas. Os números históricos não
+foram recalculados como se viessem da implementação atual.
 
 [Configuração](configuracao.md) · [Arquitetura](arquitetura.md) ·
 [Histórico de desenvolvimento](../CHANGELOG.md)

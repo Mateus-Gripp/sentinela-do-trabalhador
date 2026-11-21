@@ -78,8 +78,8 @@ GLOVE_MIN_RADIUS = 6  # pixels nativos; ampliar uma mao pequena nao cria detalhe
 REQUIRE_GLOVES = False  # zonas podem exigir luvas independentemente deste valor
 
 # ── estabilizacao temporal ────────────────────────────────────────────────────
-# Voto de maioria numa janela de frames evita que o rotulo pisque quando a
-# pessoa cruza sombra ou vira de lado.
+# Voto por limiar numa janela de análises reduz oscilações. Com razão 0.40,
+# três presenças em seis leituras bastam; não é uma maioria estrita.
 STABILIZE_WINDOW = 6
 STABILIZE_RATIO = 0.40
 

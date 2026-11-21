@@ -77,12 +77,14 @@ def _detection(item, factor=1.0):
         raise ValueError("detecção inválida")
     values = {"box": _box(item.get("box"), factor)}
     for key in ("has_vest", "has_helmet"):
-        if type(item.get(key)) is not bool:
+        if key not in item or (item[key] is not None and type(item[key]) is not bool):
             raise ValueError("veredito inválido")
         values[key] = item[key]
-    for key in ("confidence", "vest_score", "helmet_score"):
+    if "confidence" in item:
+        values["confidence"] = _score(item["confidence"])
+    for key in ("vest_score", "helmet_score"):
         if key in item:
-            values[key] = _score(item[key])
+            values[key] = _score(item[key]) if item[key] is not None else None
     for key in ("vest_roi", "helmet_roi"):
         if item.get(key) is not None:
             values[key] = _box(item[key], factor)

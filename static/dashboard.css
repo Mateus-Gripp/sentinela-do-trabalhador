@@ -140,6 +140,7 @@ h1 { font-size: clamp(1.625rem, 2.5vw, 2rem); font-weight: 650; line-height: 1.2
 .log-dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
 .log-dot.ok { background: var(--green); }
 .log-dot.bad { background: var(--yellow); }
+.log-dot.pending { background: var(--blue); }
 .gloves-body { padding: 0 22px 20px; }
 .glove-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .glove-counts > div { padding: 12px; border: 1px solid var(--border); background: var(--surface-inset); border-radius: 10px; min-width: 0; }

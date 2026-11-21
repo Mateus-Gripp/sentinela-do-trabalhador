@@ -41,6 +41,7 @@ python3 -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe -m ruff check .
 .\.venv\Scripts\python.exe -m pytest -q
+node --test tests/dashboard.test.cjs
 ```
 
 </details>
@@ -51,11 +52,15 @@ python3 -m venv .venv
 ```bash
 .venv/bin/python -m ruff check .
 .venv/bin/python -m pytest -q
+node --test tests/dashboard.test.cjs
 ```
 
 </details>
 
 O [CI](.github/workflows/ci.yml) executa lint e testes em Python 3.10 e 3.12.
+Os testes do painel usam o executor nativo do Node.js (Node 22 ou superior), sem
+pacotes npm adicionais. Eles verificam as transições entre ausência provável,
+estado inconclusivo e conformidade, incluindo os eventos apresentados ao usuário.
 Para testar a operação, use o vídeo incluído e siga o [guia de execução](COMO_RODAR.md).
 
 ## Ajustes no detector

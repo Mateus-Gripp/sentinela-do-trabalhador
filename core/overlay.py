@@ -143,8 +143,10 @@ def draw_detections(img, detections, fps: float, video_width: int):
         if x1 >= video_width - 8:  # coberta pelo painel lateral
             continue
 
-        head_color = YELLOW if det.has_helmet else RED
-        torso_color = GREEN if det.has_vest else RED
+        head_color = (YELLOW if det.has_helmet is True else
+                      RED if det.has_helmet is False else NEUTRAL)
+        torso_color = (GREEN if det.has_vest is True else
+                       RED if det.has_vest is False else NEUTRAL)
         box_color = (GREEN if det.compliant else
                      NEUTRAL if det.compliance_status is None else RED)
         glove_color = (GREEN if det.has_gloves is True else
@@ -161,7 +163,7 @@ def draw_detections(img, detections, fps: float, video_width: int):
                     color = GREEN if state is True else RED if state is False else NEUTRAL
                     draw_dashed_box(img, roi, color)
 
-        if not det.has_helmet and det.helmet_roi:
+        if det.has_helmet is False and det.helmet_roi:
             draw_missing_helmet(img, det.helmet_roi, scale)
 
         draw_skeleton(img, det.keypoints, head_color, torso_color, scale)
@@ -170,21 +172,28 @@ def draw_detections(img, detections, fps: float, video_width: int):
         # rotulos acima da cabeca; a marca de capacete ausente ocupa a
         # faixa logo acima do recorte, entao o texto sobe um pouco mais
         roi = det.helmet_roi or (x1, y1, x2, y2)
-        gap = int((roi[3] - roi[1]) * 0.9) + 14 if not det.has_helmet else 8
+        gap = int((roi[3] - roi[1]) * 0.9) + 14 if det.has_helmet is False else 8
         lx = int(np.clip(roi[0] - 4, 4, video_width - 136))
         ly = max(62, roi[1] - gap)
 
-        seconds = det.violation_frames / max(fps, 1.0)
+        seconds = det.violation_seconds
         suffix = f"  {seconds:.0f}s" if seconds >= 1.0 else ""
 
-        draw_label(img, "CAPACETE OK" if det.has_helmet else "SEM CAPACETE" + suffix,
-                   lx, ly - 21, YELLOW if det.has_helmet else RED,
-                   BLACK if det.has_helmet else WHITE)
-        draw_label(img, "COLETE OK" if det.has_vest else "SEM COLETE" + suffix,
-                   lx, ly, GREEN if det.has_vest else RED,
-                   BLACK if det.has_vest else WHITE)
+        helmet_label = ("CAPACETE OK" if det.has_helmet is True else
+                        "SEM CAPACETE" + suffix if det.has_helmet is False else
+                        "CAPACETE: NAO AVALIADO")
+        vest_label = ("COLETE OK" if det.has_vest is True else
+                      "SEM COLETE" + suffix if det.has_vest is False else
+                      "COLETE: NAO AVALIADO")
         glove_label = ("LUVAS DETECTADAS" if det.has_gloves is True else
                        "SEM LUVA (PROVAVEL)" if det.has_gloves is False else "LUVAS: NAO AVALIADAS")
+        label_width = max(cv2.getTextSize(text, FONT, 0.40, 1)[0][0]
+                          for text in (helmet_label, vest_label, glove_label)) + 14
+        lx = max(4, min(lx, video_width - label_width - 2))
+        draw_label(img, helmet_label, lx, ly - 21, head_color,
+                   BLACK if det.has_helmet is True else WHITE)
+        draw_label(img, vest_label, lx, ly, torso_color,
+                   BLACK if det.has_vest is True else WHITE)
         draw_label(img, glove_label, lx, min(img.shape[0] - 6, ly + 21),
                    glove_color, WHITE)
 

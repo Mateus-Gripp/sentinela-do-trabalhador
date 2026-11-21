@@ -64,6 +64,23 @@ def test_detection_and_per_request_settings_are_restored():
     assert before_gloves is config.REQUIRE_GLOVES
 
 
+def test_service_serializes_unavailable_equipment_as_null():
+    from core.remote import _detection
+
+    class UnavailableDetector(Detector):
+        def detect(self, frame, imgsz=None):
+            return [Detection((1, 2, 40, 45), has_vest=None, has_helmet=None,
+                              vest_score=None, helmet_score=None)]
+
+    client = create_app(UnavailableDetector(), TOKEN).test_client()
+    response = client.post("/detect", json=image_payload(), headers=HEADERS)
+    assert response.status_code == 200
+    payload, = response.json["detections"]
+    assert payload["has_vest"] is None and payload["has_helmet"] is None
+    assert payload["vest_score"] is None and payload["helmet_score"] is None
+    assert _detection(payload).compliance_status is None
+
+
 def test_settings_restored_when_inference_fails():
     class BrokenDetector(Detector):
         def detect(self, frame, imgsz=None):
