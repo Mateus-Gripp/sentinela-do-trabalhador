@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Resumo – Sentinela do Trabalhador</title>
+<style>
+  @font-face { font-family: "LM Roman 12"; src: url("fonts/lmroman12-regular.otf"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "LM Roman 12"; src: url("fonts/lmroman12-bold.otf"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "LM Roman 12"; src: url("fonts/lmroman12-italic.otf"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "LM Roman 12"; src: url("fonts/lmroman10-bolditalic.otf"); font-weight: 700; font-style: italic; }
+  @font-face { font-family: "LM Mono 12"; src: url("fonts/lmmono12-regular.otf"); }
+  @font-face { font-family: "LM Math"; src: url("fonts/latinmodern-math.otf");
+               unicode-range: U+0370-03FF, U+2190-21FF, U+2200-22FF, U+27E8-27E9; }
+  @page { size: A4; margin: 1.2cm 1.4cm 1.1cm; }
+  :root { color-scheme: light; }
+  html, body { background: #fff; color: #000; margin: 0; }
+  body { font-family: "LM Roman 12", "LM Math", "Latin Modern Roman", serif;
+         font-size: 9.1pt; line-height: 1.19; text-align: justify; hyphens: auto; }
+  header { text-align: center; margin-bottom: 7pt; }
+  header .inst { font-size: 8.6pt; letter-spacing: .02em; }
+  header h1 { font-size: 15pt; margin: 4pt 0 2pt; line-height: 1.15; }
+  header .sub { font-size: 10.5pt; font-style: italic; margin: 0 0 3pt; }
+  header .autor { font-size: 9.2pt; }
+  header .video { font-size: 9pt; margin-top: 2pt; }
+  hr { border: 0; border-top: .6pt solid #000; margin: 5pt 0 7pt; }
+  .cols { column-count: 2; column-gap: 0.6cm; }
+  h2 { font-size: 10.4pt; margin: 6pt 0 2pt; break-after: avoid; }
+  h2:first-child { margin-top: 0; }
+  p { margin: 0 0 4pt; text-indent: 0; }
+  code { font-family: "LM Mono 12", monospace; font-size: 8.8pt; }
+  figure { margin: 3pt 0 5pt; break-inside: avoid; }
+  figure img { width: 100%; height: 5.4cm; object-fit: cover; object-position: center 35%; display: block; }
+  figcaption { font-size: 8.2pt; line-height: 1.18; margin-top: 2pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.3pt; margin: 2pt 0 2pt; break-inside: avoid; }
+  th, td { padding: 1.2pt 2pt; text-align: center; }
+  th:first-child, td:first-child { text-align: left; }
+  thead tr { border-top: .8pt solid #000; border-bottom: .5pt solid #000; }
+  tbody tr:last-child { border-bottom: .8pt solid #000; }
+  .tb { break-inside: avoid; }
+  .cap { font-size: 8.2pt; margin: 0 0 4pt; line-height: 1.18; }
+  ul { margin: 0 0 4pt; padding-left: 12pt; }
+  li { margin: 0 0 1.5pt; }
+  .eq { text-align: center; margin: 2pt 0 4pt; }
+</style>
+</head>
+<body>
+<header>
+  <div class="inst">UNIVERSIDADE FEDERAL DE SANTA CATARINA · EEL7815 – Projeto Nível I em Cont. e Proc. de Sinais I · 2026.2</div>
+  <h1>Sentinela do Trabalhador</h1>
+  <div class="sub">Verificação automatizada do uso de EPI em vídeo por estimativa de pose e segmentação de cor</div>
+  <div class="autor">Mateus Gripp Pereira (23150245) · Prof. Joceli Mayer</div>
+  <div class="video">Vídeo: <!--LINK_VIDEO-->____________________________________</div>
+</header>
+<hr>
+<div class="cols">
+
+<h2>1. Problema e objetivo</h2>
+<p>A NR-6 obriga o uso de Equipamento de Proteção Individual (EPI), mas a conferência costuma depender de supervisão humana intermitente, mesmo em locais que já têm câmeras. O projeto analisa vídeo de câmera ou de arquivo e indica, <em>para cada pessoa</em>, se ela usa <strong>capacete</strong> e <strong>colete refletivo</strong>, há quanto tempo está fora de conformidade e se viola exigências de zonas desenhadas na imagem. Luvas existem como protótipo, sem avaliação quantitativa. O sistema é uma ferramenta de apoio: não faz reconhecimento facial nem identifica pessoas.</p>
+
+<h2>2. Método</h2>
+<p><strong>Pose.</strong> O modelo pré-treinado YOLOv8n-pose (COCO, sem treinamento próprio) localiza pessoas e 17 pontos corporais. A rede não sabe o que é EPI; a decisão é feita por PDI clássico nas regiões guiadas pela pose.</p>
+<p><strong>Regiões.</strong> Ombros e quadris delimitam o tronco (colete); a distância do topo da caixa aos ombros estima a calota da cabeça (capacete), medida numa meia-elipse.</p>
+<p><strong>Colete.</strong> Filtro gaussiano 3×3, conversão para HSV, segmentação de faixas laranja, amarela (até o amarelo-limão) e vermelha e fechamento morfológico (elipse 5×5). Se a cor dominante é laranja ou vermelha, a região precisa de pigmento vivo (saturação ≥ 112 e brilho ≥ 110), o que exclui roupa bege, marrom ou ferrugem.</p>
+<p><strong>Capacete.</strong> Remoção de pele e cabelo; uma faixa de cor só é aceita se a superfície for de plástico: uniforme (desvio do brilho ≤ 62), saturada (média ≥ 150) e lisa (média do |Laplaciano| ≤ 40). Boné, gorro e touca de tecido falham nesses testes; o branco tem regra própria.</p>
+<p><strong>Decisão.</strong> Limiarização da fração coberta <em>c</em> da região <em>R</em> pela máscara <em>M</em>:</p>
+<p class="eq"><em>c</em> = |<em>M</em> ∩ <em>R</em>| / |<em>R</em>|, &nbsp; EPI presente ⇔ <em>c</em> ≥ τ &nbsp; (τ<sub>colete</sub> = 0,09; τ<sub>capacete</sub> = 0,24)</p>
+<p><strong>Tempo.</strong> Um rastreador por IoU (≥ 0,20) mantém a identidade temporária; um voto nas últimas 6 análises (3 positivas bastam) evita que o rótulo pisque. Entre análises, o desenho acompanha a pessoa por fluxo óptico de Lucas–Kanade piramidal, sem alterar o veredito.</p>
+<p><strong>Sistema.</strong> Python, OpenCV, Ultralytics e Flask, com painel web (MJPEG), zonas por polígono, eventos e inferência opcional em GPU T4 remota (Kaggle).</p>
+
+
+<h2>3. Avaliação</h2>
+<p>Dois vídeos do Pexels (galpão e obra; 369 quadros analisados, 4 pessoas), com referência por inspeção visual e atribuição das duas maiores caixas às pessoas da esquerda e da direita. Nos <strong>738 pares</strong> pessoa–quadro atribuídos, os vereditos estáveis coincidiram com a referência:</p>
+<div class="tb"><table>
+  <thead><tr><th>Colete (positivo = sem colete)</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th></tr></thead>
+  <tbody><tr><td>Seleção automática de resolução</td><td>211</td><td>0</td><td>0</td><td>527</td></tr></tbody>
+</table>
+<p class="cap"><strong>Tabela 1</strong> – A pessoa de jaleco foi sinalizada em 211 de 211 quadros; ninguém de colete gerou alarme. Capacete: 738/738 reconhecidos como presentes.</p></div>
+<p>Reexecutado com o código final (29/11/2026, com as regras de superfície), o protocolo manteve todos os vereditos estáveis, caixas extras e alertas.</p>
+
+<h2>4. Falhas observadas</h2>
+<ul>
+  <li><strong>Localização:</strong> na obra, o braço vermelho de uma escavadeira foi tomado por pessoa; a cor passou como colete e gerou alerta falso de “sem capacete” em 13 de 158 quadros a 768 px (2 com a resolução automática de 1280 px). O voto não segura trilhas novas.</li>
+  <li><strong>Classificação:</strong> a margem estreita do colete no galpão (jaleco até 0,088 × colete amarelo-limão a partir de 0,103, limiar 0,090) passou a 0,059 × 0,682 com a regra de pigmento e a faixa amarela ampliada; os 2 erros brutos a 1280 px deixaram de ocorrer.</li>
+</ul>
+
+<h2>5. Testes novos</h2>
+<p>Como a amostra não tinha ninguém sem capacete, 27 vídeos do Pexels e do Mixkit (cabeça descoberta, boné, gorro, touca, roupas coloridas) foram processados. A cabeça descoberta foi sinalizada, mas a regra só de cor aceitava gorro como capacete e uniforme bege como colete, o que motivou as regras de superfície. Nos 18 vídeos não usados no ajuste, a fração de análises coincidente com a referência visual passou de 44% para 88% (colete) e de 74% para 83% (capacete). Tecido vermelho liso (boné e camisa) continua confundido com EPI. Sem anotação quadro a quadro, não é taxa de acerto.</p>
+
+<h2>6. Desempenho</h2>
+<div class="tb"><table>
+  <thead><tr><th>Entrada (CPU i7-10510U)</th><th>640 px</th><th>768 px</th><th>1280 px</th></tr></thead>
+  <tbody><tr><td>Tempo mediano por análise</td><td>≈ 142 ms</td><td>≈ 188 ms</td><td>≈ 458 ms</td></tr>
+         <tr><td>Análises por segundo</td><td>≈ 7,0</td><td>≈ 5,3</td><td>≈ 2,2</td></tr></tbody>
+</table>
+<p class="cap"><strong>Tabela 2</strong> – Quase todo o custo é da rede; as regras de cor custam poucos milissegundos. Com GPU T4 remota e 4 requisições simultâneas, o registro relata ≈ 12 análises/s (sem dados brutos).</p></div>
+
+<h2>7. Conclusão</h2>
+<p>Pose pré-treinada combinada com PDI clássico (HSV, morfologia, limiarização, textura e fluxo óptico) verifica capacete e colete em CPU comum, com painel em tempo real. Na avaliação histórica os vereditos coincidiram com a referência, e os testes novos mostraram que medir a superfície, além da cor, reduz a confusão com roupa comum. Próximos passos: um classificador treinado para a forma (tecido vermelho, capacete de perfil), anotação quadro a quadro dos vídeos novos e alerta só após algumas análises da trilha.</p>
+
+<figure>
+  <img src="../../apresentacao/img/captura-galpao-recorte.png" alt="Captura do galpão com rótulos de EPI">
+  <figcaption><strong>Figura 1</strong> – Galpão: à esquerda, pessoa de jaleco sinalizada <em>sem colete</em>; à direita, capacete e colete reconhecidos. Vídeo Pexels nº 10817415.</figcaption>
+</figure>
+
+</div>
+</body>
+</html>
