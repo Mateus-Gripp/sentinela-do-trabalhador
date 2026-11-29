@@ -67,6 +67,27 @@ KEYPOINT_MIN_CONF = 0.15
 # que 9% da faixa; o valor baixo tolera oclusao parcial por carga ou volante.
 VEST_THRESH = 0.09
 
+# Colete com cor dominante quente (laranja, vermelho: mediana H < 17 ou > 160):
+# a regiao precisa de pigmento vivo. Uniformes bege/marrom ficaram com saturacao
+# media 79-106 e um macacao ferrugem com brilho ~97; coletes laranja, 127-228 e
+# brilho >= 121. Abaixo disso a cobertura vale 0 (aparencia de roupa comum).
+# Medido em 29/11/2026 nos videos de ajuste (evaluation/candidatos-pexels.md).
+VEST_WARM_HUE_MAX = 17
+VEST_WARM_MIN_SAT = 112
+VEST_WARM_MIN_VAL = 110
+# Limite superior da faixa amarela. Era 32; o colete amarelo-limao do galpao
+# tem matiz mediana 33-34 e so parte dele entrava na mascara.
+VEST_YELLOW_HUE_MAX = 38
+
+# Capacete colorido e tinta plastica: saturacao media alta e superficie lisa.
+# Bone, gorro e touca de tecido ficaram com saturacao 84-107 e textura
+# (media do |Laplaciano| na mascara) de ate ~50-84; capacetes, 204-243 e 10-28.
+HELMET_MIN_SAT = 150
+HELMET_MAX_TEXTURE = 40.0
+# Capacete branco: touca descartavel branca passava pela regra de brilho; o
+# plastico branco ficou com textura <= ~9 e a touca em ~17.
+HELMET_WHITE_MAX_TEXTURE = 14.0
+
 # Cobertura de capacete na calota da cabeca. Observacao pontual durante o
 # desenvolvimento: com capacete a cobertura ficou entre 0.29 e 0.82; cabeca
 # descoberta deu 0.00 depois de excluir pele e cabelo. A avaliacao historica

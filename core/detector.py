@@ -42,10 +42,11 @@ HIP_L, HIP_R = 11, 12
 
 # Colete laranja/amarelo refletivo sob luz fluorescente de galpao. A faixa e
 # larga porque o material refletivo estoura a saturacao de forma irregular.
+# O limite amarelo vem de config para incluir o amarelo-limao.
 VEST_HSV = (
     ((0, 80, 70), (20, 255, 255)),
     ((0, 50, 70), (12, 255, 255)),
-    ((14, 70, 70), (32, 255, 255)),
+    ((14, 70, 70), (config.VEST_YELLOW_HUE_MAX, 255, 255)),
     ((160, 80, 70), (180, 255, 255)),
 )
 
@@ -342,7 +343,22 @@ def vest_coverage(frame, roi) -> float | None:
     mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
 
     total = patch.shape[0] * patch.shape[1]
-    return np.count_nonzero(mask) / total if total else 0.0
+    covered = np.count_nonzero(mask)
+    if not total:
+        return 0.0
+    if covered > 20:
+        # Laranja/vermelho dominante: roupa bege, marrom ou ferrugem tem o
+        # mesmo matiz do colete, mas o pigmento e apagado ou escuro. A regiao
+        # inteira precisa ter a saturacao e o brilho de um tecido de alta
+        # visibilidade; o amarelo segue so pela faixa de matiz.
+        pixels = hsv[mask > 0]
+        hue = float(np.median(pixels[:, 0]))
+        warm = hue < config.VEST_WARM_HUE_MAX or hue > 160
+        dull = (pixels[:, 1].mean() < config.VEST_WARM_MIN_SAT
+                or pixels[:, 2].mean() < config.VEST_WARM_MIN_VAL)
+        if warm and dull:
+            return 0.0
+    return covered / total
 
 
 def helmet_coverage(frame, roi) -> float | None:
@@ -381,6 +397,14 @@ def helmet_coverage(frame, roi) -> float | None:
     rejected = skin | hair_dark | hair_dull
 
     best = 0.0
+    # energia de alta frequencia: malha de gorro e rede de touca tem muita,
+    # plastico moldado quase nenhuma
+    laplacian = np.abs(cv2.Laplacian(gray.astype(np.float32), cv2.CV_32F, ksize=3))
+    core = np.ones((3, 3), np.uint8)
+
+    def texture(mask) -> float:
+        inner = cv2.erode(mask, core)  # a borda da mascara nao e textura
+        return float(laplacian[inner > 0].mean()) if np.count_nonzero(inner) else 0.0
 
     # capacete colorido: matiz industrial, saturado e de superficie lisa
     for low, high in HELMET_HUES:
@@ -394,6 +418,11 @@ def helmet_coverage(frame, roi) -> float | None:
         pixels = gray[mask > 0]
         if len(pixels) == 0 or np.std(pixels) > 62:
             continue  # textura alta = cabelo, nao plastico
+        # tinta plastica e bem mais saturada que bone, gorro ou touca de tecido
+        if hsv[..., 1][mask > 0].mean() < config.HELMET_MIN_SAT:
+            continue
+        if texture(mask) > config.HELMET_MAX_TEXTURE:
+            continue
         best = max(best, coverage)
 
     # capacete branco: quase sem saturacao, mas muito claro e uniforme
@@ -403,7 +432,8 @@ def helmet_coverage(frame, roi) -> float | None:
     coverage = np.count_nonzero(white) / area
     if coverage >= 0.28:
         pixels = gray[white > 0]
-        if len(pixels) > 0 and np.std(pixels) <= 46:
+        if (len(pixels) > 0 and np.std(pixels) <= 46
+                and texture(white) <= config.HELMET_WHITE_MAX_TEXTURE):
             best = max(best, coverage)
 
     return best
