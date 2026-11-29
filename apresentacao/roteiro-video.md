@@ -1,10 +1,10 @@
-# Roteiro do vídeo (versão 3, 3 min 50 s)
+# Roteiro do vídeo (versão 4, 3 min 46 s)
 
 Narração com voz neural pt-BR (Microsoft Antonio, via edge-tts), sem o nome do autor no texto falado; o nome aparece no letreiro.
 Números conforme `apresentacao/evidencias.md` e `evaluation/results/melhoria-2026-11-29/README.md` (testes novos com referência visual, sem anotação quadro a quadro).
 
 ## 0:00 · Gancho
-Tela: Demo do galpão processada pelo código atual, com letreiro de nome e disciplina.
+Tela: Demo do galpão processada pelo código final, com letreiro de nome e disciplina.
 
 > Uma câmera. Duas pessoas num corredor de armazém. Uma delas está sem colete. E o sistema percebe isso sozinho, em tempo real, rodando num notebook comum, sem placa de vídeo. Este é o Sentinela do Trabalhador.
 
@@ -33,15 +33,15 @@ Tela: Slide 3.
 
 > E foi o que eu fiz. Em dois vídeos, com trezentos e sessenta e nove quadros e quatro pessoas, os vereditos estáveis bateram com a referência em todos os setecentos e trinta e oito pares. A pessoa de jaleco foi sinalizada em duzentos e onze de duzentos e onze quadros. Mas havia um ponto cego: ninguém ali estava sem capacete.
 
-## 2:31 · 27 vídeos novos e melhoria
-Tela: Grade dos vídeos; cabeça descoberta; antes/depois (gorro azul e uniforme bege); cartão da superfície (capacete, gorro, touca); cartão de resultado; entregador de vermelho (limitação).
+## 2:31 · 27 vídeos novos, superfície e rede
+Tela: Grade; cabeça descoberta; antes/depois (gorro azul e uniforme bege); cartão da superfície; cartão da rede; resultado em três etapas; entregador de vermelho.
 
-> Então fui atrás desse ponto cego, com vinte e sete vídeos novos: cabeça descoberta, boné, gorro, touca, roupas coloridas. Com a cabeça descoberta, o sistema acertou. Mas um gorro azul virava capacete, e um uniforme bege virava colete. A regra media só cor. Então eu ensinei o sistema a olhar a superfície. Capacete é plástico: muito saturado e liso. Gorro e touca são tecido, com trama. E colete tem pigmento vivo, não bege nem ferrugem. Nos vídeos de teste, o colete certo foi de quarenta e quatro para oitenta e oito por cento, e o capacete, de setenta e quatro para oitenta e três. Sem mudar nenhum veredito da avaliação original. O que resta é o vermelho: boné e camisa vermelhos ainda parecem equipamento.
+> Então fui atrás desse ponto cego, com vinte e sete vídeos novos. Com a cabeça descoberta, o sistema acertou. Mas um gorro azul virava capacete, e um uniforme bege virava colete: a regra media só cor. Primeiro, ensinei o sistema a olhar a superfície: capacete é plástico, saturado e liso; gorro e touca são tecido, com trama. Depois, treinei uma rede pequena, com uma base pública de canteiros de obra, que só pode vetar o que a cor aprovou. Nos vídeos de teste, que a rede nunca viu, o colete certo foi de quarenta e quatro para noventa e cinco por cento, e o capacete, de setenta e quatro para oitenta e sete. Sem mudar nenhum veredito da avaliação original. A camisa vermelha deixou de ser colete. O boné vermelho, ainda não.
 
-## 3:23 · Conclusão
+## 3:21 · Conclusão
 Tela: Cartão de conclusão.
 
-> Resumindo: pose pré-treinada e processamento de imagens clássico, medindo cor, saturação e textura, verificam capacete e colete em tempo real, numa CPU comum. Os próximos passos: um classificador treinado para reconhecer a forma, e resolver o vermelho; e anotar os vídeos novos quadro a quadro, para transformar essa melhora em métrica. Sentinela do Trabalhador: um segundo par de olhos para quem trabalha.
+> Resumindo: pose pré-treinada, processamento de imagens clássico e uma rede pequena de verificação já separam roupa comum de equipamento, em tempo real, numa CPU comum. Os próximos passos: mais bonés e chapéus no treino da rede, e anotar os vídeos novos quadro a quadro, para transformar essa melhora em métrica. Sentinela do Trabalhador: um segundo par de olhos para quem trabalha.
 
 ## Depois de gravar
 
