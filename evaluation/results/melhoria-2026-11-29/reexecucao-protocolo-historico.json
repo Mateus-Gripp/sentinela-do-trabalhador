@@ -1,6 +1,6 @@
 {
  "kind": "historical_protocol_rerun_current_code",
- "created_utc": "2026-11-29T21:36:36+00:00",
+ "created_utc": "2026-11-29T23:09:31+00:00",
  "protocol": "um a cada 2 quadros; maior lado 1280; duas maiores caixas -> esquerda/direita; referências constantes do registro histórico",
  "inputs": {
   "galpao": {
@@ -67,9 +67,9 @@
    "torch": "2.14.1+cpu"
   },
   "source_sha256": {
-   "core/detector.py": "da00f68056af53d4ef202aa1eee21d91acba624d4bf4138604f6b525bbfd60c5",
+   "core/detector.py": "15ac24f5942c8b7542818348f9460a115540a6612dba3d82cb0e0a1af6e7ea3b",
    "core/tracker.py": "2280bbccf4428d10763daf183fde35b6ba76e47f3bb31ec55c5cd6771e985bf4",
-   "config.py": "d02bf2f7328bf65f7e6f9641d84e9318fca56e9a0bcb80598697385b5829f8a5",
+   "config.py": "5af772073eac2902e6b906addbb47c3da341b4ffe1e4cc4ee5336fc53ecfce4e",
    "evaluation/evaluate.py": "6d961b1226a323dd10a36ca01a171690aaacd3e1f0a6cdadc333085658cd23c2"
   }
  },
@@ -132,15 +132,15 @@
       },
       "helmet": {
        "TP": 0,
-       "FP": 1,
+       "FP": 4,
        "FN": 0,
-       "TN": 421,
+       "TN": 418,
        "abstained": 0,
        "unlabeled": 0,
        "precision_absence": 0.0,
        "recall_absence_classified": null,
        "f1_absence_classified": 0.0,
-       "accuracy_classified": 0.9976303317535545
+       "accuracy_classified": 0.990521327014218
       }
      },
      "stable": {
@@ -195,15 +195,15 @@
       },
       "helmet": {
        "TP": 0,
-       "FP": 1,
+       "FP": 8,
        "FN": 0,
-       "TN": 421,
+       "TN": 414,
        "abstained": 0,
        "unlabeled": 0,
        "precision_absence": 0.0,
        "recall_absence_classified": null,
        "f1_absence_classified": 0.0,
-       "accuracy_classified": 0.9976303317535545
+       "accuracy_classified": 0.981042654028436
       }
      },
      "stable": {
@@ -378,7 +378,7 @@
     "vest_stable": 0,
     "helmet_stable": 0,
     "vest_raw": 0,
-    "helmet_raw": 1
+    "helmet_raw": 4
    },
    "vest_score_abs_diff_max": 0.6008855154965212,
    "vest_score_abs_diff_median": 0.14595941230164783
@@ -389,7 +389,7 @@
     "vest_stable": 0,
     "helmet_stable": 0,
     "vest_raw": 2,
-    "helmet_raw": 1
+    "helmet_raw": 8
    },
    "vest_score_abs_diff_max": 0.5978642210869699,
    "vest_score_abs_diff_median": 0.15822502771032187
@@ -440,7 +440,7 @@
     "sizes": {
      "768": {
       "summary": {
-       "ms_median": 83.65488399977039,
+       "ms_median": 97.77679999933753,
        "frames_with_2": 211,
        "detections": 430,
        "unassigned": 8,
@@ -471,7 +471,7 @@
          },
          "vest_raw_acc": 1.0,
          "vest_stable_acc": 1.0,
-         "helmet_raw_acc": 0.995260663507109,
+         "helmet_raw_acc": 0.981042654028436,
          "helmet_stable_acc": 1.0,
          "vest_abstained_stable": 0,
          "helmet_abstained_stable": 0,
@@ -7900,7 +7900,7 @@
         "vest_score": 0.75,
         "helmet_score": 0.5191301954307734,
         "vest_raw": true,
-        "helmet_raw": true,
+        "helmet_raw": false,
         "vest_stable": true,
         "helmet_stable": true
        },
@@ -7936,7 +7936,7 @@
         "vest_score": 0.7339855578849289,
         "helmet_score": 0.5170860927152318,
         "vest_raw": true,
-        "helmet_raw": true,
+        "helmet_raw": false,
         "vest_stable": true,
         "helmet_stable": true
        },
@@ -8170,7 +8170,7 @@
         "vest_score": 0.7329938271604939,
         "helmet_score": 0.5662549129702414,
         "vest_raw": true,
-        "helmet_raw": true,
+        "helmet_raw": false,
         "vest_stable": true,
         "helmet_stable": true
        },
@@ -8232,7 +8232,7 @@
      },
      "1280": {
       "summary": {
-       "ms_median": 232.15949999939767,
+       "ms_median": 239.15579999993497,
        "frames_with_2": 211,
        "detections": 424,
        "unassigned": 2,
@@ -8245,7 +8245,7 @@
          },
          "vest_raw_acc": 1.0,
          "vest_stable_acc": 1.0,
-         "helmet_raw_acc": 1.0,
+         "helmet_raw_acc": 0.985781990521327,
          "helmet_stable_acc": 1.0,
          "vest_abstained_stable": 0,
          "helmet_abstained_stable": 0,
@@ -8263,7 +8263,7 @@
          },
          "vest_raw_acc": 1.0,
          "vest_stable_acc": 1.0,
-         "helmet_raw_acc": 0.995260663507109,
+         "helmet_raw_acc": 0.976303317535545,
          "helmet_stable_acc": 1.0,
          "vest_abstained_stable": 0,
          "helmet_abstained_stable": 0,
@@ -8798,7 +8798,7 @@
         "vest_score": 0.0,
         "helmet_score": 0.5833333333333334,
         "vest_raw": false,
-        "helmet_raw": true,
+        "helmet_raw": false,
         "vest_stable": false,
         "helmet_stable": true
        },
@@ -8834,7 +8834,7 @@
         "vest_score": 0.0,
         "helmet_score": 0.5881674990395698,
         "vest_raw": false,
-        "helmet_raw": true,
+        "helmet_raw": false,
         "vest_stable": false,
         "helmet_stable": true
        },
@@ -8870,7 +8870,7 @@
         "vest_score": 0.0,
         "helmet_score": 0.6159591194968553,
         "vest_raw": false,
-        "helmet_raw": true,
+        "helmet_raw": false,
         "vest_stable": false,
         "helmet_stable": true
        },
@@ -15440,7 +15440,7 @@
         "vest_score": 0.7282975987560181,
         "helmet_score": 0.4998724164327635,
         "vest_raw": true,
-        "helmet_raw": true,
+        "helmet_raw": false,
         "vest_stable": true,
         "helmet_stable": true
        },
@@ -15548,7 +15548,7 @@
         "vest_score": 0.7381245311327832,
         "helmet_score": 0.5128805620608899,
         "vest_raw": true,
-        "helmet_raw": true,
+        "helmet_raw": false,
         "vest_stable": true,
         "helmet_stable": true
        },
@@ -15638,7 +15638,7 @@
         "vest_score": 0.7328569748294519,
         "helmet_score": 0.4543141337034467,
         "vest_raw": true,
-        "helmet_raw": true,
+        "helmet_raw": false,
         "vest_stable": true,
         "helmet_stable": true
        },
@@ -15674,7 +15674,7 @@
         "vest_score": 0.7196464114272333,
         "helmet_score": 0.44934313070585613,
         "vest_raw": true,
-        "helmet_raw": true,
+        "helmet_raw": false,
         "vest_stable": true,
         "helmet_stable": true
        },
@@ -15933,7 +15933,7 @@
     "sizes": {
      "768": {
       "summary": {
-       "ms_median": 90.23239050020493,
+       "ms_median": 111.28140600067127,
        "frames_with_2": 158,
        "detections": 329,
        "unassigned": 13,
@@ -21907,7 +21907,7 @@
      },
      "1280": {
       "summary": {
-       "ms_median": 223.8528590005444,
+       "ms_median": 244.22540799969283,
        "frames_with_2": 158,
        "detections": 320,
        "unassigned": 4,

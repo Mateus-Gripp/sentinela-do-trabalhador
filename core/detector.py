@@ -456,6 +456,8 @@ class SentinelaDetector:
         self.model = YOLO(path, task="pose")
         self.imgsz = imgsz or config.INPUT_SIZE
         self.device = device
+        from core.appearance import AppearanceClassifier
+        self.appearance = AppearanceClassifier.load()
 
     def detect(self, frame: np.ndarray, imgsz: int | None = None) -> list[Detection]:
         h, w = frame.shape[:2]
@@ -514,10 +516,25 @@ class SentinelaDetector:
             h_score = helmet_coverage(frame, h_roi)
             gloves, glove_states, glove_scores, glove_rois = assess_gloves(frame, box, kps)
 
+            has_vest = bool(v_score >= config.VEST_THRESH) if v_score is not None else None
+            has_helmet = bool(h_score >= config.HELMET_THRESH) if h_score is not None else None
+            # A rede aprendida so veta um "presente" da regra de cor quando esta
+            # muito segura de que o recorte e bone/gorro/touca ou roupa comum.
+            net = getattr(self, "appearance", None)
+            if net is not None:
+                if has_helmet:
+                    p = net.helmet_prob(frame, head_geometry(box, kps))
+                    if p is not None and p < config.APPEARANCE_VETO:
+                        has_helmet = False
+                if has_vest:
+                    p = net.vest_prob(frame, v_roi)
+                    if p is not None and p < config.APPEARANCE_VETO:
+                        has_vest = False
+
             found.append(Detection(
                 box=box, keypoints=kps, confidence=float(confs[i]),
-                has_vest=bool(v_score >= config.VEST_THRESH) if v_score is not None else None,
-                has_helmet=bool(h_score >= config.HELMET_THRESH) if h_score is not None else None,
+                has_vest=has_vest,
+                has_helmet=has_helmet,
                 vest_score=float(v_score) if v_score is not None else None,
                 helmet_score=float(h_score) if h_score is not None else None,
                 vest_roi=v_roi, helmet_roi=h_roi,

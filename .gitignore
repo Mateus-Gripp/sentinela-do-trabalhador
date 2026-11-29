@@ -38,7 +38,11 @@ zones.json
 *.onnx
 *.engine
 *_openvino_model/
-models/
+models/*
+# Excecao: classificadores de aparencia treinados no projeto (nao ha download)
+!models/README.md
+!models/epi_cabeca_mnv3s.pt
+!models/epi_tronco_mnv3s.pt
 
 # Saidas de processamento
 *_epi.mp4

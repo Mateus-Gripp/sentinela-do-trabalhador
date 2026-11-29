@@ -88,6 +88,16 @@ HELMET_MAX_TEXTURE = 40.0
 # plastico branco ficou com textura <= ~9 e a touca em ~17.
 HELMET_WHITE_MAX_TEXTURE = 14.0
 
+# Classificador aprendido (core/appearance.py): MobileNetV3-small no recorte da
+# cabeca e do tronco. So veta um "presente" da regra de cor quando a
+# probabilidade do EPI fica abaixo de APPEARANCE_VETO. Sem os pesos, o sistema
+# segue apenas com as regras de cor. Limiar escolhido em 29/11/2026: com 0,10
+# nenhum par historico mudou e os videos de teste melhoraram.
+APPEARANCE_NET = os.getenv("EPI_APPEARANCE_NET", "1") != "0"
+APPEARANCE_HEAD_WEIGHTS = ROOT / "models" / "epi_cabeca_mnv3s.pt"
+APPEARANCE_TORSO_WEIGHTS = ROOT / "models" / "epi_tronco_mnv3s.pt"
+APPEARANCE_VETO = 0.10
+
 # Cobertura de capacete na calota da cabeca. Observacao pontual durante o
 # desenvolvimento: com capacete a cobertura ficou entre 0.29 e 0.82; cabeca
 # descoberta deu 0.00 depois de excluir pele e cabelo. A avaliacao historica
