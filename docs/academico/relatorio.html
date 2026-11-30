@@ -81,6 +81,8 @@
   code { font-size: 10.5pt; }
   pre.code { font-size: 9pt; line-height: 1.25; white-space: pre-wrap; word-break: break-all; margin: 0 0 8pt; }
   h3.src { font-size: 11pt; margin: 14px 0 3px; }
+  table.small { font-size: 9.5pt; }
+  table.small td, table.small th { padding: 2pt 4pt; }
 </style>
 </head>
 <body>
@@ -110,7 +112,7 @@
 <p>O Sentinela do Trabalhador analisa vídeo de câmera ou de arquivo e indica, para cada pessoa visível, se ela usa capacete e colete refletivo, há quanto tempo está fora de conformidade e se viola exigências de zonas definidas na imagem. O problema reúne desafios clássicos de processamento de imagens: variação de iluminação e de cor dos equipamentos, oclusões, pessoas pequenas em planos abertos e a distinção entre um EPI ausente e um EPI não visível.</p>
 <p>O sistema é uma ferramenta de apoio, não um laudo de conformidade. Ele não realiza reconhecimento facial nem associa pessoas a identidades: o rastreamento mantém apenas um número temporário enquanto a pessoa está no quadro.</p>
 <p><b>Autoria.</b> O desenvolvimento e a integração do projeto são apresentados como trabalho individual de Mateus Gripp Pereira. O modelo de pose pré-treinado, as bibliotecas e os demais componentes de terceiros são identificados ao longo do relatório; seu uso não constitui treinamento ou autoria própria desses componentes.</p>
-<p>O relatório está organizado da seguinte forma. A Seção 2 apresenta a fundamentação teórica. A Seção 3 descreve o sistema e seus algoritmos, incluindo as regras de superfície e a rede de verificação da revisão final (Seção 3.8). A Seção 4 detalha a metodologia de avaliação, e as Seções 5 e 6 trazem os resultados e a discussão. O Apêndice A explica como executar o sistema, e o Apêndice B organiza seus arquivos. O código-fonte completo está disponível no repositório do projeto [10], na versão marcada para esta entrega (<code>entrega-eel7815-final</code>); o Apêndice B relaciona os arquivos com seus endereços.</p>
+<p>O relatório está organizado da seguinte forma. A Seção 2 apresenta a fundamentação teórica. A Seção 3 descreve o sistema e seus algoritmos, incluindo as regras de superfície e a rede de verificação da revisão final (Seção 3.8) e o treinamento dessas redes (Seção 3.9). A Seção 4 detalha a metodologia de avaliação, e as Seções 5 e 6 trazem os resultados e a discussão. O Apêndice A é um guia de uso de toda a plataforma (painel, zonas, ajustes, GPU do Kaggle, exportação, API, avaliação, treino e testes), e o Apêndice B organiza seus arquivos. O código-fonte completo está disponível no repositório do projeto [10], na versão marcada para esta entrega (<code>entrega-eel7815-final</code>); o Apêndice B relaciona os arquivos com seus endereços.</p>
 
 <h2>2. Fundamentação teórica</h2>
 <h3>2.1 Detecção de pessoas e estimativa de pose</h3>
@@ -174,10 +176,6 @@
 <p><b>Capacete.</b> Recortes válidos pequenos são ampliados para pelo menos 64 × 40 px. São removidos da análise pixels compatíveis com as regras de pele (matiz alaranjada com saturação entre 35 e 175) e de cabelo (pixels escuros ou pouco saturados). Para cada faixa de matiz de capacete industrial (laranja, amarelo, verde, azul e vermelho), mede-se a cobertura dentro da meia-elipse. Só são aceitas faixas com cobertura de pelo menos 0,22 e desvio padrão do brilho até 62, usado como aproximação de uniformidade da superfície. Essa heurística busca reduzir confusão com cabelo, mas não garante distinguir materiais ou objetos. O capacete branco é tratado à parte: pixels claros e pouco saturados, com cobertura de pelo menos 0,28 e desvio padrão até 46. A pontuação final é a maior cobertura aceita, e o capacete é considerado presente se ela for de pelo menos 0,24.</p>
 <p><b>Luvas (protótipo).</b> Dentro de uma elipse central da região da mão, mede-se a fração da cor-alvo (azul, H em [90, 135]) e a fração de pele. A mão é classificada como "com luva" se a cor-alvo for de pelo menos 0,35 e a pele estiver abaixo de 0,45. É classificada como "sem luva" no caso inverso; nos demais casos, fica "não avaliada". O par é "sem luva" se qualquer mão estiver descoberta, e "com luva" apenas se as duas tiverem luva. Esses limites não foram calibrados em vídeo.</p>
 
-<h3>3.8 Regras de superfície e rede de verificação (revisão final)</h3>
-<p>Os testes da Seção 5.10 mostraram que cor sozinha não separa equipamento de roupa comum. A revisão final acrescenta três critérios às regras da Seção 3.4. <b>Capacete colorido:</b> além do matiz, a máscara precisa ter saturação média de pelo menos 150 (tinta plástica) e textura de até 40, medida como a média de |∇²I| (Laplaciano 3 × 3) no interior erodido da máscara; boné, gorro e touca de tecido têm saturação de 84 a 107 ou trama com textura de 50 a 84. <b>Capacete branco:</b> textura de até 14, o que exclui a rede de toucas descartáveis. <b>Colete:</b> a faixa amarela vai até H = 38, incluindo o amarelo-limão; e, quando a cor dominante do tronco é quente (mediana de H abaixo de 17 ou acima de 160), a região precisa de saturação média ≥ 112 e brilho médio ≥ 110, o que exclui tecido bege, marrom e ferrugem.</p>
-<p><b>Rede de verificação.</b> Duas MobileNetV3-small [14], iniciadas com pesos do ImageNet, foram ajustadas em recortes de 96 × 96 px: cabeça (capacete × sem capacete) e tronco (colete × sem colete). Os recortes vêm da base Construction Site Safety (Roboflow, CC BY 4.0) [15], de 590 bonés e chapéus do Open Images V7 [16], usados como "sem capacete", e de 8 vídeos de ajuste; os vídeos históricos e os de teste ficaram fora do treino. A rede só <i>veta</i> um "presente" da regra de cor quando a probabilidade do EPI é menor que 0,10; nunca cria um EPI. A rede de cabeça treinada com bonés julga apenas com o rosto de frente (nariz e os dois olhos com confiança ≥ 0,5): de costas, ela confundia o capacete do galpão com boné. De lado ou de costas, julga uma rede treinada sem os bonés. O custo é de cerca de 19 ms por quadro na CPU. Sem os pesos, o sistema volta às regras de cor e superfície, que também são as únicas usadas no modo GPU remota.</p>
-
 <p><b>Estados na revisão atual.</b> Colete e capacete aceitam presente, ausência provável e não avaliado. Uma região inválida ou pequena demais fica não avaliada e limpa o histórico daquele equipamento. As máscaras continuam sendo heurísticas de aparência; a elipse delimita a medição, sem reconhecer o contorno real de um capacete.</p>
 <h3>3.5 Rastreamento, duração da não conformidade e zonas</h3>
 <p>Cada detecção é associada à trilha existente de maior IoU, desde que acima de 0,20; caso contrário, cria-se uma nova trilha. Trilhas sem correspondência por mais de 18 análises são descartadas, o que tolera oclusões curtas. Os vereditos de colete e capacete são estabilizados pela votação descrita na Seção 2.3. Na revisão atual, uma leitura "não avaliada" limpa o histórico do respectivo equipamento, para não manter um resultado antigo. A votação usa limiar de 0,40; com seis leituras, três positivas bastam para presença. A duração é da não conformidade da pessoa, com um único cronômetro por trilha: se a ausência passa de um equipamento para outro sem análise conforme intermediária, o tempo continua. Por isso a sobreposição a mostra num rótulo próprio ("PESSOA NAO CONFORME: N s"), e os rótulos de colete e capacete indicam apenas o estado de cada EPI. Na sequência em que o colete é ausente até a análise 11 e o capacete passa a ausente estável na análise 9, o cronômetro marca 13 s na análise 13; esse valor não é a duração da ausência do capacete. A duração começa em zero na primeira leitura não conforme e usa timestamps da fonte, em vez de dividir análises pela taxa de exibição. Usa índice/FPS nominal para arquivos (supondo taxa constante) e relógio monotônico de captura para câmeras, com reinício em conformidade, resultado inconclusivo, perda da trilha ou reinício da linha do tempo. No painel web, as zonas são polígonos desenhados na interface; seus requisitos somam-se aos globais e entram na conformidade e nos alertas. A janela local e a exportação não carregam essas zonas. Uma ausência provável prevalece sobre pendências; sem ausência, informação insuficiente mantém a pessoa inconclusiva. A posição usada para entrar na zona é o ponto central da base da caixa (os pés).</p>
@@ -187,6 +185,34 @@
 
 <h3>3.7 Inferência em GPU remota</h3>
 <p>Opcionalmente, a análise de cada quadro é executada numa GPU NVIDIA T4 em um notebook do Kaggle. O computador local envia o quadro em JPEG por HTTPS, através de um túnel temporário, e recebe as detecções em JSON; o rastreamento, as zonas e a exibição continuam locais. O serviço exige um token aleatório gerado a cada sessão, valida o tamanho e o formato das imagens e aceita somente as configurações de algoritmo previstas pelo protocolo. O cliente valida cada campo da resposta. O serviço devolve <code>inference_ms</code>, que mede somente a chamada de detecção na GPU; a duração total da requisição, observada no cliente, inclui também decodificação, serialização, túnel e internet, e já contém esse tempo. Como cada requisição completa leva centenas de milissegundos, a configuração padrão, também usada no ensaio da Seção 5.6, mantém quatro análises em andamento ao mesmo tempo (<code>REMOTE_PARALLEL</code>, aceito pelo servidor de 1 a 8) e reaproveita a conexão HTTPS. No modo tempo real, o quadro é reduzido ao tamanho de entrada desse modo antes do envio, e as coordenadas recebidas são reescaladas. Respostas que chegam fora de ordem são descartadas, para o rastreador nunca voltar no tempo.</p>
+
+<h3>3.8 Regras de superfície e rede de verificação (revisão final)</h3>
+<p>Os testes da Seção 5.10 mostraram que cor sozinha não separa equipamento de roupa comum. A revisão final acrescenta três critérios às regras da Seção 3.4. <b>Capacete colorido:</b> além do matiz, a máscara precisa ter saturação média de pelo menos 150 (tinta plástica) e textura de até 40, medida como a média de |∇²I| (Laplaciano 3 × 3) no interior erodido da máscara; boné, gorro e touca de tecido têm saturação de 84 a 107 ou trama com textura de 50 a 84. <b>Capacete branco:</b> textura de até 14, o que exclui a rede de toucas descartáveis. <b>Colete:</b> a faixa amarela vai até H = 38, incluindo o amarelo-limão; e, quando a cor dominante do tronco é quente (mediana de H abaixo de 17 ou acima de 160), a região precisa de saturação média ≥ 112 e brilho médio ≥ 110, o que exclui tecido bege, marrom e ferrugem.</p>
+<p><b>Rede de verificação.</b> Duas MobileNetV3-small [14], iniciadas com pesos do ImageNet, foram ajustadas em recortes de 96 × 96 px: cabeça (capacete × sem capacete) e tronco (colete × sem colete). Os recortes vêm da base Construction Site Safety (Roboflow, CC BY 4.0) [15], de 590 bonés e chapéus do Open Images V7 [16], usados como "sem capacete", e de 8 vídeos de ajuste; os vídeos históricos e os de teste ficaram fora do treino. A rede só <i>veta</i> um "presente" da regra de cor quando a probabilidade do EPI é menor que 0,10; nunca cria um EPI. A rede de cabeça treinada com bonés julga apenas com o rosto de frente (nariz e os dois olhos com confiança ≥ 0,5): de costas, ela confundia o capacete do galpão com boné. De lado ou de costas, julga uma rede treinada sem os bonés. O custo é de cerca de 19 ms por quadro na CPU. Sem os pesos, o sistema volta às regras de cor e superfície, que também são as únicas usadas no modo GPU remota.</p>
+
+<h3>3.9 Treinamento das redes de verificação</h3>
+<p><b>Objetivo e papel no sistema.</b> As redes não detectam pessoas nem substituem as regras de cor: recebem o recorte que a pose já delimitou e respondem uma pergunta binária (há capacete nesta cabeça? há colete neste tronco?). Seu único efeito possível é transformar um "presente" da regra de cor em "ausente" quando a probabilidade do EPI é menor que 0,10 (<code>APPEARANCE_VETO</code>). Foram treinadas três redes, todas no projeto e na CPU do notebook de desenvolvimento (Intel i7-10510U, sem GPU), cada uma em 4 a 5 minutos.</p>
+<p class="tcap">Tabela 3b – Redes de verificação treinadas.</p>
+<table><tr><th>Arquivo</th><th>Recorte</th><th>Classes</th><th>Quando julga</th></tr>
+<tr><td><code>epi_tronco_mnv3s.pt</code></td><td>tronco (<code>vest_roi</code>)</td><td>colete × sem colete</td><td>sempre que a cor aprova o colete</td></tr>
+<tr><td><code>epi_cabeca_mnv3s.pt</code></td><td>cabeça (<code>head_geometry</code>, folga de 10%)</td><td>capacete × sem capacete, com bonés como negativos</td><td>rosto de frente: nariz e os dois olhos com confiança ≥ 0,5</td></tr>
+<tr><td><code>epi_cabeca_lado_mnv3s.pt</code></td><td>cabeça</td><td>capacete × sem capacete, sem bonés</td><td>cabeça de lado ou de costas</td></tr></table>
+<p><b>Dados.</b> Três fontes, todas com licença que permite o uso: (i) a base <i>Construction Site Safety</i> [15], com caixas das classes Hardhat, NO-Hardhat, Safety Vest e NO-Safety Vest em canteiros de obra; (ii) 590 recortes da classe "Hat" do Open Images V7 [16] (conjuntos de validação e teste, sem caixas de grupo, desenho ou corte, com largura ≥ 6% e altura ≥ 4% da imagem), usados como "sem capacete" apenas na rede de cabeça de frente — antes do treino, os recortes que a rede anterior via como capacete foram revistos à mão e 14 capacetes rotulados como chapéu foram apagados; (iii) recortes por pose de 8 vídeos de ajuste dos 27 novos (Seção 5.10), com rótulo constante por pessoa. Os 2 vídeos da avaliação histórica e os 19 vídeos de teste não entraram no treino.</p>
+<p class="tcap">Tabela 3c – Número de recortes por classe (treino / validação).</p>
+<table><tr><th>Rede</th><th>Sem EPI</th><th>Com EPI</th><th>Composição</th></tr>
+<tr><td>Tronco</td><td>4.399 / 164</td><td>2.960 / 64</td><td>base de obras 6.918; vídeos de ajuste 669</td></tr>
+<tr><td>Cabeça de lado</td><td>2.539 / 117</td><td>2.820 / 83</td><td>base de obras 4.949; vídeos de ajuste 610</td></tr>
+<tr><td>Cabeça de frente</td><td>3.050 / 196</td><td>2.820 / 83</td><td>idem + 590 bonés e chapéus do Open Images</td></tr></table>
+<p><b>Recorte e pré-processamento.</b> Cada região vira um quadrado centrado (lado igual ao maior lado da região, mais a folga), com borda replicada quando sai do quadro, redimensionado para 96 × 96 px por interpolação por área (<code>core/appearance.py</code>, <code>square_crop</code>). A mesma função gera os recortes do treino e do uso, para que a rede veja na operação o mesmo enquadramento que viu no treino. A entrada é normalizada pela média e pelo desvio padrão do ImageNet.</p>
+<p><b>Arquitetura e otimização.</b> MobileNetV3-small [14] do <i>torchvision</i>, iniciada com os pesos do ImageNet e com a última camada trocada por uma saída de 2 classes (≈ 1,5 milhão de parâmetros; 6 MB por rede). Treino de 8 épocas com AdamW (taxa 10<sup>−3</sup>, decaimento 10<sup>−4</sup>), escalonamento <i>one-cycle</i>, lotes de 64, entropia cruzada com suavização de rótulos de 0,05 e amostragem ponderada para equilibrar as classes. Aumentos de dados: recorte aleatório redimensionado (75–100% da área), espelhamento horizontal e variação de brilho, contraste, saturação e matiz. Guarda-se a época de maior acerto na validação.</p>
+<p class="tcap">Tabela 3d – Validação das redes nos recortes separados (época final).</p>
+<table><tr><th>Rede</th><th>Acerto</th><th>Matriz [real × previsto] (sem, com)</th></tr>
+<tr><td>Tronco</td><td>97,4%</td><td>[[160, 4], [2, 62]]</td></tr>
+<tr><td>Cabeça de lado</td><td>98,0%</td><td>[[115, 2], [2, 81]]</td></tr>
+<tr><td>Cabeça de frente</td><td>98,6%</td><td>[[195, 1], [3, 80]]</td></tr></table>
+<p>Esses números são otimistas: a validação inclui quadros dos mesmos vídeos de ajuste usados no treino, e quadros vizinhos são quase iguais. A medida que importa é a dos vídeos de teste e da avaliação histórica (Seção 5.10).</p>
+<p><b>Escolha do limiar e do ângulo.</b> O limiar de veto foi comparado nos vídeos de ajuste com valores de 0,05 a 0,25; 0,10 deu o melhor equilíbrio entre vetar boné e roupa e preservar EPIs reais, e com ele nenhum veredito estável da avaliação histórica mudou. Com a rede de cabeça que aprendeu bonés valendo para todos os ângulos, 171 pares históricos passariam a "sem capacete", porque o capacete verde do galpão visto de costas se parece com um boné; com o rosto exigido só pelo nariz e um olho, ainda 9 pares mudavam; com nariz e os dois olhos, nenhum. Por isso a rede de frente só julga com o rosto visível, e a de lado assume os demais ângulos. O custo no uso é de cerca de 4 ms por recorte e 19 ms por quadro (71 → 90 ms por análise na CPU, galpão a 768 px).</p>
+<p><b>Reprodução.</b> Os scripts estão em <code>treino/</code> (<code>recortes.py</code> gera os recortes; <code>treinar.py cab</code> ou <code>tro</code> treina), com o passo a passo e as listas de vídeos em <code>treino/README.md</code> e o registro dos pesos (SHA256) em <code>models/README.md</code>.</p>
 
 <h2>4. Metodologia da avaliação histórica</h2>
 <p>Os arquivos de resultados originais são preservados com hashes em <a href="https://github.com/Mateus-Gripp/sentinela-do-trabalhador/blob/entrega-eel7815-final/evaluation/README.md"><code>evaluation/</code></a>. O protocolo novo permite referências explícitas e associação por IoU. Recontar o histórico não equivale a executar novamente o detector atual.</p>
@@ -264,6 +290,35 @@
 <tr><td>Ajuste (7 vídeos)</td><td>Capacete</td><td>80%</td><td>98%</td><td>98%</td><td>98%</td></tr>
 <tr><td>Ajuste (8 vídeos)</td><td>Colete</td><td>50%</td><td>77%</td><td>88%</td><td>88%</td></tr></table>
 <p>A cabeça descoberta foi sinalizada como "sem capacete" em todos os vídeos em que aparece. As maiores mudanças vieram de casos que a regra de cor aceitava: gorro azul de malha (0% → 100%), uniformes bege e marrom como colete (0% → 86–100%), macacão ferrugem (0% → 100%), camisa vermelha de entregador como colete (0% → 71%) e boné vermelho liso como capacete (4% → 78%). Um vídeo piorou na última etapa: um homem ajustando com as duas mãos um capacete laranja, de frente, caiu de 58% para 37%. Continuam fora do alcance o colete amarelo-limão numa pessoa muito pequena e parte das análises do boné vermelho de lado.</p>
+<p class="tcap">Tabela 9 – Resultado por vídeo: fração das análises da pessoa principal coincidente com a referência (só cor → versão final). Referência: capacete / colete.</p>
+<table class="small"><tr><th>Vídeo</th><th>Cena</th><th>Conjunto</th><th>Ref.</th><th>Capacete</th><th>Colete</th></tr>
+<tr><td>Pexels 31007051</td><td>Fábrica têxtil, touca</td><td>teste</td><td>não / não</td><td>69% → <b>89%</b></td><td>100% → <b>100%</b></td></tr>
+<tr><td>Mixkit 31136</td><td>Entregador de camisa e boné vermelhos</td><td>teste</td><td>não / não</td><td>4% → <b>78%</b></td><td>0% → <b>71%</b></td></tr>
+<tr><td>Pexels 32707653</td><td>Ferroviários de colete laranja (boné e capacete)</td><td>teste</td><td>— / sim</td><td>—</td><td>100% → <b>100%</b></td></tr>
+<tr><td>Pexels 34572304</td><td>Homem de boné, plano fechado</td><td>teste</td><td>não / —</td><td>100% → <b>100%</b></td><td>—</td></tr>
+<tr><td>Pexels 35379366</td><td>Obra noturna</td><td>teste</td><td>sim / sim</td><td>100% → <b>100%</b></td><td>100% → <b>100%</b></td></tr>
+<tr><td>Pexels 4281405</td><td>Três pessoas vistas do alto</td><td>teste</td><td>não / não</td><td>67% → <b>90%</b></td><td>30% → <b>99%</b></td></tr>
+<tr><td>Pexels 4292299</td><td>Homem de gorro azul, de costas</td><td>teste</td><td>não / não</td><td>0% → <b>100%</b></td><td>0% → <b>100%</b></td></tr>
+<tr><td>Pexels 4292300</td><td>Homem no corredor do armazém</td><td>teste</td><td>não / não</td><td>100% → <b>100%</b></td><td>0% → <b>100%</b></td></tr>
+<tr><td>Pexels 4293550</td><td>Três pessoas no corredor do armazém</td><td>teste</td><td>não / não</td><td>87% → <b>100%</b></td><td>0% → <b>100%</b></td></tr>
+<tr><td>Pexels 4293956</td><td>Armazém, gorro azul e gorro vermelho</td><td>teste</td><td>não / não</td><td>10% → <b>63%</b></td><td>0% → <b>100%</b></td></tr>
+<tr><td>Pexels 4294438</td><td>Armazém, gorro bege</td><td>teste</td><td>não / não</td><td>91% → <b>100%</b></td><td>0% → <b>86%</b></td></tr>
+<tr><td>Pexels 4295734</td><td>Empilhadeira, gorro</td><td>teste</td><td>não / não</td><td>89% → <b>100%</b></td><td>0% → <b>100%</b></td></tr>
+<tr><td>Mixkit 4705</td><td>Armazém, camisa azul, plano fechado</td><td>teste</td><td>não / não</td><td>74% → <b>86%</b></td><td>33% → <b>100%</b></td></tr>
+<tr><td>Pexels 5100046</td><td>Homem colocando o capacete laranja</td><td>teste</td><td>sim / não</td><td>58% → <b>37%</b></td><td>36% → <b>52%</b></td></tr>
+<tr><td>Pexels 5215218</td><td>Marceneiro de cabelo grisalho</td><td>teste</td><td>não / não</td><td>100% → <b>100%</b></td><td>100% → <b>100%</b></td></tr>
+<tr><td>Pexels 6473954</td><td>Mulher com tablet, roupa comum</td><td>teste</td><td>não / não</td><td>100% → <b>100%</b></td><td>58% → <b>100%</b></td></tr>
+<tr><td>Mixkit 776</td><td>Marceneiro, cabeça fora do quadro</td><td>teste</td><td>— / não</td><td>—</td><td>34% → <b>100%</b></td></tr>
+<tr><td>Pexels 8487450</td><td>Colete amarelo, capacete na mão</td><td>teste</td><td>não / sim</td><td>100% → <b>100%</b></td><td>100% → <b>100%</b></td></tr>
+<tr><td>Pexels 8964933</td><td>Obra, capacete e colete (controle)</td><td>teste</td><td>sim / sim</td><td>100% → <b>100%</b></td><td>100% → <b>100%</b></td></tr>
+<tr><td>Pexels 30283099</td><td>Linha de montagem; colete laranja, sem capacete</td><td>ajuste</td><td>não / sim</td><td>100% → <b>100%</b></td><td>100% → <b>100%</b></td></tr>
+<tr><td>Pexels 31373748</td><td>Fábrica têxtil, touca descartável</td><td>ajuste</td><td>não / não</td><td>28% → <b>100%</b></td><td>91% → <b>100%</b></td></tr>
+<tr><td>Pexels 36783844</td><td>Aeroporto, colete amarelo-limão, pessoa pequena</td><td>ajuste</td><td>— / sim</td><td>—</td><td>0% → <b>0%</b></td></tr>
+<tr><td>Pexels 38225293</td><td>Pedreiro de boné preto</td><td>ajuste</td><td>não / não</td><td>47% → <b>100%</b></td><td>100% → <b>100%</b></td></tr>
+<tr><td>Pexels 4293960</td><td>Duas pessoas com caixas, gorros</td><td>ajuste</td><td>não / não</td><td>100% → <b>100%</b></td><td>0% → <b>100%</b></td></tr>
+<tr><td>Pexels 6195152</td><td>Macacão laranja-ferrugem</td><td>ajuste</td><td>não / não</td><td>100% → <b>100%</b></td><td>0% → <b>100%</b></td></tr>
+<tr><td>Mixkit 778</td><td>Marceneiro de boné azul</td><td>ajuste</td><td>não / não</td><td>100% → <b>100%</b></td><td>6% → <b>100%</b></td></tr>
+<tr><td>Pexels 8471080</td><td>Mulher com capacete branco na cabeça e outros na mão</td><td>ajuste</td><td>sim / não</td><td>84% → <b>84%</b></td><td>100% → <b>100%</b></td></tr></table>
 <p>A avaliação histórica foi reexecutada com o código final (<code>evaluation/results/melhoria-2026-11-29/</code>). <b>Nenhum veredito estabilizado mudou</b>: colete TP 211, FP 0, FN 0 e TN 527; capacete TN 738; caixas extras e alertas falsos idênticos. A margem do colete no galpão a 768 px passou de 0,088 × 0,103 (jaleco × colete, limiar 0,090) para 0,059 × 0,682, e os 2 erros brutos de colete a 1280 px deixaram de ocorrer. Algumas leituras brutas de capacete visto de costas passaram a ser vetadas (até 2,4% das análises), sem efeito no veredito estável. Duas ideias clássicas para o boné foram testadas e descartadas por não separarem os casos: a cor das mangas (há jaquetas de alta visibilidade com manga, e o braço de pessoas pequenas cai sobre o colete) e a altura da cabeça acima dos olhos (o boné vermelho ficou com razão 0,92, acima de vários capacetes).</p>
 
 
@@ -295,32 +350,117 @@
   <li>KUZNETSOVA, A. et al. The Open Images Dataset V4. <i>International Journal of Computer Vision</i>, 2020. Anotações CC BY 4.0; imagens CC BY 2.0. Classe "Hat".</li>
 </ol>
 
-<h2 class="newpage">Apêndice A – Como executar</h2>
-<p>Requisitos: Python 3.10 ou superior. Instalação num ambiente virtual, em Linux:</p>
-<pre class="code">python3 -m venv .venv
+<h2 class="newpage">Apêndice A – Guia de uso da plataforma</h2>
+<p>Este apêndice descreve tudo o que a plataforma oferece e como usar cada parte: instalação, painel web, zonas, ajustes, GPU do Kaggle, janela local, exportação de vídeo, API, avaliação, treino das redes e testes. Os comandos partem da raiz do projeto, em Linux ou WSL; no Windows, troque <code>.venv/bin/python</code> por <code>.\.venv\Scripts\python.exe</code>.</p>
+
+<h3>A.1 Instalação</h3>
+<p>Requisitos: Git, Python 3.10 ou superior (3.12 no desenvolvimento) e internet na primeira execução, para instalar as dependências e baixar o modelo de pose. GPU é opcional.</p>
+<pre class="code">git clone https://github.com/Mateus-Gripp/sentinela-do-trabalhador.git
+cd sentinela-do-trabalhador
+python3 -m venv .venv
 .venv/bin/python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 .venv/bin/python -m pip install -r requirements.txt</pre>
-<ul>
-  <li><code>./iniciar.sh demo</code> ou <code>./iniciar.sh web --source &lt;vídeo ou câmera&gt;</code>: inicia a interface em http://localhost:5000. O botão <b>Abrir vídeo</b> troca o arquivo analisado.</li>
-  <li><code>./iniciar.sh render entrada.mp4 saida.mp4</code>: grava um vídeo anotado, com resolução escolhida automaticamente.</li>
-  <li><code>./iniciar.sh kaggle-publicar</code>: publica o código e o notebook na conta Kaggle do usuário. Depois de executar o notebook com GPU, a URL e o token exibidos são informados em <b>Configurações → Processamento</b>.</li>
-  <li>Ajustes locais vão em <code>settings_local.json</code>, que sobrescreve os valores de <code>config.py</code>.</li>
-</ul>
-<p>Verificação de comportamento e recontagem dos registros históricos, a partir da raiz do projeto:</p>
+<p>Os pesos do YOLOv8n-pose (<code>yolov8n-pose.pt</code>) são baixados automaticamente na primeira execução. Os pesos das redes de verificação já vêm no repositório, em <code>models/</code>; sem eles, o sistema funciona só com as regras de cor e superfície. No Windows, o menu <code>iniciar.bat</code> prepara o ambiente e oferece as mesmas opções do atalho abaixo.</p>
+
+<h3>A.2 Modos de execução</h3>
+<p class="tcap">Tabela A1 – Atalho <code>./iniciar.sh</code> e comandos equivalentes.</p>
+<table><tr><th>Comando</th><th>O que faz</th></tr>
+<tr><td><code>./iniciar.sh demo</code></td><td>Painel web com o vídeo de demonstração do galpão (<code>demo/corredor_armazem.mp4</code>)</td></tr>
+<tr><td><code>./iniciar.sh web --source &lt;fonte&gt;</code></td><td>Painel web com outra fonte: arquivo, índice de webcam (<code>0</code>, <code>1</code>…) ou URL RTSP de câmera IP</td></tr>
+<tr><td><code>./iniciar.sh webcam</code></td><td>Janela local do sistema operacional, sem navegador (<code>detect.py</code>)</td></tr>
+<tr><td><code>./iniciar.sh render entrada.mp4 saida.mp4</code></td><td>Grava um vídeo anotado (<code>render.py</code>)</td></tr>
+<tr><td><code>./iniciar.sh kaggle</code></td><td>Gera o notebook e o pacote ZIP da GPU remota em <code>output/kaggle/</code></td></tr>
+<tr><td><code>./iniciar.sh kaggle-publicar</code></td><td>Publica o pacote e o notebook, privados, na conta Kaggle do usuário</td></tr></table>
+<p>O servidor também aceita <code>--port</code> (porta, padrão 5000) e <code>--host</code>. Repetir <code>--source</code> abre várias câmeras. O painel fica em <b>http://localhost:5000</b>; <code>Ctrl+C</code> no terminal encerra.</p>
+
+<h3>A.3 Painel web</h3>
+<figure><img src="img/guia-painel.png" alt="Visão geral do painel"><figcaption>Figura A1 – Visão geral: cartões de contagem, alerta e vídeo analisado.</figcaption></figure>
+<p><b>Cabeçalho.</b> Abas <b>Visão geral</b>, <b>Monitoramento</b> e <b>Eventos</b>; o selo <b>IA: local</b> ou <b>IA: GPU Kaggle</b> indica onde a análise roda; o relógio mostra a hora local.</p>
+<p><b>Cartões de contagem.</b> <i>Pessoas monitoradas</i> (na imagem atual), <i>Em conformidade</i> (todos os EPIs exigidos detectados), <i>Requer atenção</i> (ausência provável de algum EPI) e <i>Não avaliadas</i> (conformidade inconclusiva, por exemplo cabeça fora do quadro). Uma faixa de alerta aparece quando há pessoa não conforme.</p>
+<p><b>Abrir vídeo.</b> Troca a fonte por um arquivo do computador (MP4, AVI, MOV, MKV, WebM ou M4V, até 1 GB) sem reiniciar o servidor.</p>
+<figure><img src="img/guia-monitoramento.png" alt="Área de monitoramento"><figcaption>Figura A2 – Monitoramento: vídeo com as marcações, modo de reprodução, conformidade, desempenho, eventos e luvas.</figcaption></figure>
+<p><b>Vídeo anotado.</b> Cada pessoa recebe o esqueleto da pose e rótulos por EPI: <span style="white-space:nowrap">CAPACETE OK</span> / SEM CAPACETE, COLETE OK / SEM COLETE e o estado das luvas. O rótulo <b>PESSOA NÃO CONFORME: N s</b> mostra há quanto tempo a pessoa está fora de conformidade. O botão de tela cheia amplia o vídeo (<code>Esc</code> volta).</p>
+<p><b>Modo de reprodução.</b> <i>Tempo real</i> segue o relógio do vídeo e acompanha as pessoas por fluxo óptico entre as análises; <i>Quadro a quadro</i> espera a análise de cada imagem (mais lento na CPU, útil para conferir resultados).</p>
+<p><b>Painéis laterais.</b> <i>Conformidade</i>: percentual das pessoas com os EPIs exigidos. <i>Desempenho</i>: quadros exibidos por segundo e análises de IA por segundo, medidos na sessão. <i>Eventos recentes</i>: alertas com horário, mantidos na sessão do navegador (até 20). <i>Avaliação de luvas</i> (experimental): par detectado, ausência provável e não avaliadas, por pessoa.</p>
+
+<h3>A.4 Zonas de segurança</h3>
+<figure><img src="img/guia-zonas.png" alt="Editor de zonas"><figcaption>Figura A3 – Editor de zonas: polígono desenhado no corredor, EPIs exigidos e lista de zonas ativas.</figcaption></figure>
+<p>Clique em <b>Zonas</b> (acima do vídeo). No quadro congelado, clique para adicionar os vértices e dê um duplo clique para fechar o polígono. Dê um nome à área, marque os EPIs obrigatórios (colete, capacete, luvas) e a cor, e clique em <b>Salvar zona</b>. A lista <b>Zonas ativas</b> permite apagar cada zona; <b>Limpar pontos</b> recomeça o desenho e <b>Concluir</b> fecha o editor. A pessoa está na zona quando o ponto central da base da sua caixa (os pés) cai dentro do polígono; as exigências da zona somam-se às globais e entram nos contadores e alertas. As zonas ficam salvas em <code>zones.json</code> e valem só para o painel web.</p>
+
+<h3>A.5 Ajustes</h3>
+<figure><img src="img/guia-ajustes.png" alt="Diálogo de configurações"><figcaption>Figura A4 – Ajustes: processamento (local ou GPU do Kaggle), câmera e desempenho.</figcaption></figure>
+<p class="tcap">Tabela A2 – Seções do diálogo <b>Ajustes</b>.</p>
+<table><tr><th>Seção</th><th>Campos</th></tr>
+<tr><td>Processamento</td><td><i>Executar análise em</i>: <b>Este computador</b> ou <b>GPU do Kaggle</b>; links para baixar o notebook e o pacote; URL e token do notebook; <b>Testar conexão</b> e <b>Aplicar processamento</b> (troca sem reiniciar)</td></tr>
+<tr><td>Câmera</td><td>Fonte salva (índice, arquivo ou RTSP) e resolução de captura (320 × 180 a 1920 × 1080)</td></tr>
+<tr><td>Desempenho</td><td>Quadros por segundo da exibição (padrão 12), threads de processamento (padrão 2) e aceleração OpenVINO</td></tr>
+<tr><td>Detecção de EPI</td><td>Confiança mínima de pessoa (0,20), cobertura mínima do colete (0,09) e da luva (0,35), e se as luvas entram na conformidade</td></tr></table>
+<p><b>Salvar ajustes</b> grava em <code>settings_local.json</code> (fora do Git); alguns itens exigem reiniciar o servidor. O mesmo arquivo pode ser editado à mão com qualquer parâmetro listado em <code>_OVERRIDABLE</code> no fim de <code>config.py</code>, por exemplo <code>{"CONF_THRESH": 0.5, "REQUIRE_GLOVES": true}</code>. Variáveis de ambiente opcionais: <code>EPI_MODEL_PATH</code>, <code>EPI_PORT</code>, <code>EPI_TORCH_THREADS</code>, <code>EPI_USE_OPENVINO</code>, <code>EPI_INFERENCE_PROVIDER</code> e <code>EPI_APPEARANCE_NET=0</code> (desliga as redes de verificação). O argumento <code>--source</code> tem prioridade sobre a fonte salva.</p>
+
+<h3>A.6 Inferência na GPU do Kaggle</h3>
+<p>Com a GPU remota, o computador envia cada quadro em JPEG por HTTPS a um notebook do Kaggle com GPU NVIDIA T4 e recebe as detecções; captura, rastreamento, zonas e exibição continuam locais, e o serviço não grava o vídeo.</p>
+<ol>
+  <li><b>Gerar o pacote.</b> Em <b>Ajustes → Processamento</b>, escolha <b>GPU do Kaggle</b> e use <i>baixar notebook</i> e <i>baixar pacote ZIP</i>, ou rode <code>./iniciar.sh kaggle</code> (arquivos em <code>output/kaggle/</code>). O ZIP leva só código e licença, sem vídeos, credenciais, ajustes locais nem pesos.</li>
+  <li><b>Publicar (recomendado).</b> Gere um token em kaggle.com → Settings → API, salve-o em <code>~/.kaggle/access_token</code> (permissão 600) e rode <code>./iniciar.sh kaggle-publicar</code>. O comando cria ou atualiza o dataset privado <code>&lt;usuário&gt;/sentinela-do-trabalhador-gpu</code> e o notebook privado <code>sentinela-do-trabalhador-gpu-service</code>, já com GPU, Internet e o dataset anexados, sem gastar cota. Alternativa manual: importar o notebook, criar o dataset privado com o ZIP e anexá-lo.</li>
+  <li><b>Executar.</b> No notebook, confira em <i>Settings</i> que <b>GPU T4</b> e <b>Internet</b> estão ativas (Internet exige conta com telefone verificado) e use <b>Run All</b>. A célula de conexão mostra uma <b>URL</b> (túnel Cloudflare temporário) e um <b>Token</b> da sessão.</li>
+  <li><b>Conectar.</b> No painel, cole URL e token em <b>Ajustes → Processamento</b>, clique em <b>Testar conexão</b> (a mensagem identifica a GPU) e em <b>Aplicar processamento</b>. O cabeçalho passa a mostrar <b>IA: GPU Kaggle</b>.</li>
+  <li><b>Encerrar.</b> Para voltar à CPU, escolha <b>Este computador</b> e aplique. No notebook, defina <code>ENCERRAR = True</code> na última célula e execute-a. Cada nova sessão gera nova URL e novo token.</li>
+</ol>
+<p>O token do notebook autentica só aquele serviço temporário (não é a chave da conta Kaggle) e fica em <code>settings_local.json</code>, que a interface não devolve. Até <code>REMOTE_PARALLEL</code> análises (padrão 4, de 1 a 8) ficam em andamento ao mesmo tempo, e respostas fora de ordem são descartadas. No registro histórico, sem dados brutos, isso levou de ≈ 2 para ≈ 12 análises/s (Seção 5.6). O pacote aceita só código Python até 10 MB; por isso, <b>na GPU remota valem as regras de cor e superfície, sem as redes de verificação</b>. Regere e republique o pacote sempre que o detector mudar.</p>
+
+<h3>A.7 Janela local e exportação de vídeo</h3>
+<p><code>detect.py</code> (ou <code>./iniciar.sh webcam</code>) abre uma janela do sistema com a fonte configurada: <code>Q</code> ou <code>Esc</code> encerram, <code>Espaço</code> pausa e <code>Z</code> mostra ou oculta as regiões de análise. Requer sessão gráfica.</p>
+<p><code>render.py entrada.mp4 [saida.mp4]</code> grava o vídeo anotado com um painel lateral de contagens. Opções: <code>--imgsz</code> (fixa a entrada do modelo; sem ela, a escolha é automática pela altura das pessoas), <code>--camera-name</code> (rótulo do cabeçalho), <code>--no-zones</code> (oculta as regiões de análise), <code>--blur X1,Y1,X2,Y2</code> (desfoca uma área, como marca d'água), <code>--crop-top/--crop-bottom/--crop-right N</code> (cortes antes da análise) e <code>--clock-start HH:MM:SS</code>. Zonas do painel não são usadas na janela local nem na exportação.</p>
+
+<h3>A.8 API do servidor</h3>
+<p class="tcap">Tabela A3 – Rotas principais (detalhes em <code>docs/api.md</code>).</p>
+<table><tr><th>Rota</th><th>Uso</th></tr>
+<tr><td><code>GET /video_feed</code></td><td>Vídeo anotado em MJPEG</td></tr>
+<tr><td><code>GET /stats</code></td><td>Contagens, conformidade, taxas e estado de cada pessoa (EPIs, pontuações, duração, zonas)</td></tr>
+<tr><td><code>GET /health</code></td><td>Saúde do servidor</td></tr>
+<tr><td><code>GET/POST /api/zones</code></td><td>Lista, cria (<code>add</code>), altera (<code>update</code>), apaga (<code>delete</code>) ou substitui (<code>replace_all</code>) zonas</td></tr>
+<tr><td><code>POST /api/video</code></td><td>Envia um arquivo de vídeo como nova fonte</td></tr>
+<tr><td><code>GET/POST /api/inference</code>, <code>POST /api/inference/test</code></td><td>Consulta, troca e testa o processamento local ou Kaggle</td></tr>
+<tr><td><code>GET/POST /api/settings</code></td><td>Lê e grava os ajustes locais</td></tr></table>
+
+<h3>A.9 Avaliação e reprodução dos resultados</h3>
+<pre class="code">python3 -m evaluation.evaluate historical          # recontagem dos registros históricos
+python3 -m evaluation.rerun --galpao &lt;10817415.mp4&gt; --obra &lt;8965526.mp4&gt; \
+        --saida evaluation/results/current/reexecucao.json   # protocolo histórico com o código atual
+python3 -m evaluation.annotation modelo ...       # prepara anotação manual de um vídeo novo
+python3 -m evaluation.annotation verificar ...    # confere a anotação
+python3 -m evaluation.evaluate video ...          # avalia com as anotações
+python3 -m evaluation.remote_timing --video ... --saida ...   # tempos brutos da GPU remota</pre>
+<p>A recontagem confere os registros preservados; a reexecução roda o detector atual nos dois vídeos originais, conferidos por SHA256 (Seções 5.8 e 5.10). Os resultados da revisão final, incluindo a comparação dos 27 vídeos, estão em <code>evaluation/results/melhoria-2026-11-29/</code>, e a lista dos vídeos, com links e licenças, em <code>evaluation/candidatos-pexels.md</code>. Os arquivos de <code>evaluation/results/historical/</code> não devem ser alterados.</p>
+
+<h3>A.10 Treino das redes de verificação</h3>
+<p>Numa pasta de trabalho com a base Construction Site Safety em <code>css/</code>, os vídeos de ajuste em <code>videos/</code> e <code>yolov8n-pose.pt</code>, execute <code>python treino/recortes.py</code> e depois <code>python treino/treinar.py cab</code> e <code>python treino/treinar.py tro</code>. Copie os pesos resultantes para <code>models/</code> com os nomes da Tabela 3b. A inclusão dos bonés do Open Images está descrita em <code>treino/README.md</code>. Detalhes e resultados na Seção 3.9.</p>
+
+<h3>A.11 Testes e verificação</h3>
 <pre class="code">.venv/bin/python -m pip install -r requirements-dev.txt
 .venv/bin/python -m ruff check .
 .venv/bin/python -m pytest -q
-node --test tests/dashboard.test.cjs
-python3 -m evaluation.evaluate historical</pre>
-<p>Os testes JavaScript exigem também Node.js, usado pelo comando <code>node</code>. A recontagem histórica confere os registros preservados; ela não executa novamente a inferência antiga. A reexecução da Seção 5.8 usa <code>python3 -m evaluation.rerun</code> com os dois vídeos originais e os pesos locais do modelo. Uma nova avaliação usa vídeos originais, caixas e estados de EPI anotados por uma pessoa, conforme o formato documentado em <code>evaluation/README.md</code>; <code>python3 -m evaluation.annotation modelo</code> prepara o arquivo de anotação e <code>verificar</code> o confere antes da avaliação. Pesos do modelo e vídeos são entradas externas ao código do repositório.</p>
+node --test tests/dashboard.test.cjs</pre>
+<p>Os testes JavaScript exigem Node.js. Na revisão final passaram 238 testes Python e 4 JavaScript (Seção 5.9); eles verificam comportamento de software, não acurácia.</p>
+
+<h3>A.12 Problemas comuns</h3>
+<table><tr><th>Situação</th><th>O que fazer</th></tr>
+<tr><td><code>ModuleNotFoundError</code></td><td>Instale <code>requirements.txt</code> com o mesmo Python de <code>.venv</code></td></tr>
+<tr><td>Porta 5000 ocupada</td><td>Use <code>--port 5001</code> e abra http://localhost:5001</td></tr>
+<tr><td>Webcam não abre (sobretudo no WSL)</td><td>Confira o índice; no WSL a câmera do Windows pode não estar disponível — use um arquivo ou câmera IP</td></tr>
+<tr><td>Vídeo lento</td><td>Use <i>Tempo real</i>, compare as taxas de exibição e de análise, reduza a resolução de captura ou use a GPU remota</td></tr>
+<tr><td>Sessão do Kaggle terminou</td><td>Escolha <b>Este computador</b> e aplique; para voltar à GPU, execute o notebook de novo e informe a nova URL e o token</td></tr>
+<tr><td>Mãos "não avaliadas"</td><td>Esperado quando as mãos são pequenas, ocultas ou de cor diferente da configurada</td></tr></table>
 
 <h2 class="newpage">Apêndice B – Programas fontes</h2>
 <p>Os programas fontes completos estão no repositório do projeto, na versão marcada para esta entrega:</p>
 <p style="text-align:center"><a href="https://github.com/Mateus-Gripp/sentinela-do-trabalhador/tree/entrega-eel7815-final">github.com/Mateus-Gripp/sentinela-do-trabalhador/tree/entrega-eel7815-final</a></p>
-<p>A tabela relaciona os principais arquivos; cada nome é um link para o arquivo nessa versão. O núcleo do processamento de imagens, descrito na Seção 3, está em <code>config.py</code> e nos módulos de <code>core/</code>: <code>detector.py</code> (pose, regiões, segmentação HSV e decisão por EPI), <code>tracker.py</code> (rastreamento, votação e duração), <code>zones.py</code>, <code>motion.py</code>, <code>playback.py</code> e <code>capture.py</code>.</p>
+<p>A tabela relaciona os principais arquivos; cada nome é um link para o arquivo nessa versão. O núcleo do processamento de imagens, descrito na Seção 3, está em <code>config.py</code> e nos módulos de <code>core/</code>: <code>detector.py</code> (pose, regiões, segmentação HSV e decisão por EPI), <code>appearance.py</code> (redes de verificação), <code>tracker.py</code> (rastreamento, votação e duração), <code>zones.py</code>, <code>motion.py</code>, <code>playback.py</code> e <code>capture.py</code>.</p>
 <table><tr><th>Arquivo ou pasta</th><th>Responsabilidade</th></tr>
 <tr><td><a href="https://github.com/Mateus-Gripp/sentinela-do-trabalhador/blob/entrega-eel7815-final/config.py"><code>config.py</code></a></td><td>Configuração e limites</td></tr>
 <tr><td><a href="https://github.com/Mateus-Gripp/sentinela-do-trabalhador/blob/entrega-eel7815-final/core/detector.py"><code>core/detector.py</code></a></td><td>Pose, regiões, máscaras e estados de EPI</td></tr>
+<tr><td><a href="https://github.com/Mateus-Gripp/sentinela-do-trabalhador/blob/entrega-eel7815-final/core/appearance.py"><code>core/appearance.py</code></a></td><td>Redes de verificação: recorte e veto de capacete e colete</td></tr>
+<tr><td><a href="https://github.com/Mateus-Gripp/sentinela-do-trabalhador/tree/entrega-eel7815-final/models"><code>models/</code></a>, <a href="https://github.com/Mateus-Gripp/sentinela-do-trabalhador/tree/entrega-eel7815-final/treino"><code>treino/</code></a></td><td>Pesos das três redes e scripts de treino</td></tr>
 <tr><td><a href="https://github.com/Mateus-Gripp/sentinela-do-trabalhador/blob/entrega-eel7815-final/core/tracker.py"><code>core/tracker.py</code></a></td><td>IoU, estabilização, duração e contadores</td></tr>
 <tr><td><a href="https://github.com/Mateus-Gripp/sentinela-do-trabalhador/blob/entrega-eel7815-final/core/zones.py"><code>core/zones.py</code></a></td><td>Polígonos e requisitos locais</td></tr>
 <tr><td><a href="https://github.com/Mateus-Gripp/sentinela-do-trabalhador/blob/entrega-eel7815-final/core/motion.py"><code>core/motion.py</code></a>, <a href="https://github.com/Mateus-Gripp/sentinela-do-trabalhador/blob/entrega-eel7815-final/core/playback.py"><code>core/playback.py</code></a>, <a href="https://github.com/Mateus-Gripp/sentinela-do-trabalhador/blob/entrega-eel7815-final/core/capture.py"><code>core/capture.py</code></a></td><td>Aquisição, linha do tempo e acompanhamento entre análises</td></tr>
