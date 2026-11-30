@@ -142,7 +142,7 @@
 <p>A suíte automatizada verifica geometria, rastreamento, zonas, estados inconclusivos, duração, fluxo óptico, a interface web e o protocolo com a GPU remota. A execução histórica tinha 144 testes aprovados; consulte o CI e execute <code>.venv/bin/python -m pytest -q</code> para verificar a revisão atual. Esses testes verificam comportamento de software, não acurácia em campo.</p>
 <h3>3.4 O que o projeto não entrega</h3>
 <ul>
-  <li><b>Avaliação exploratória limitada.</b> Na etapa inicial desta proposta não havia medida de acerto. Uma avaliação posterior, preservada no relatório e em <a href="https://github.com/Mateus-Gripp/sentinela-do-trabalhador/blob/entrega-eel7815/evaluation/README.md"><code>evaluation/</code></a>, analisou dois clipes, quatro pessoas e 738 pares pessoa–quadro atribuídos pelo protocolo (as duas maiores caixas de cada quadro, da esquerda para a direita), sem caixas humanas independentes para validar essa associação. Não incluiu ninguém sem capacete, e detecções extras ficaram fora da matriz das pessoas de referência. Ela não estabelece acurácia geral. A reexecução desse protocolo com o código corrigido reproduziu os mesmos resultados, o que mostra que as correções não alteraram os vereditos nessas cenas, sem ampliar a amostra. A separação entre ajuste e avaliação é declarada no registro histórico, sem um histórico completo de calibração que a comprove.</li>
+  <li><b>Avaliação exploratória limitada.</b> Na etapa inicial desta proposta não havia medida de acerto. Uma avaliação posterior, preservada no relatório e em <a href="https://github.com/Mateus-Gripp/sentinela-do-trabalhador/blob/entrega-eel7815-final/evaluation/README.md"><code>evaluation/</code></a>, analisou dois clipes, quatro pessoas e 738 pares pessoa–quadro atribuídos pelo protocolo (as duas maiores caixas de cada quadro, da esquerda para a direita), sem caixas humanas independentes para validar essa associação. Não incluiu ninguém sem capacete, e detecções extras ficaram fora da matriz das pessoas de referência. Ela não estabelece acurácia geral. A reexecução desse protocolo com o código corrigido reproduziu os mesmos resultados, o que mostra que as correções não alteraram os vereditos nessas cenas, sem ampliar a amostra. A separação entre ajuste e avaliação é declarada no registro histórico, sem um histórico completo de calibração que a comprove.</li>
   <li><b>Nenhum modelo foi treinado pelo autor.</b> O YOLOv8n-pose é usado com os pesos públicos pré-treinados no COCO e reconhece apenas pessoas e pontos corporais; os EPIs são decididos pela análise de cor.</li>
   <li><b>Luvas</b> são um protótipo sem calibração em vídeo real.</li>
   <li><b>Limitações observadas:</b> com entrada de 768 px, usada no modo tempo real na configuração padrão, pessoas distantes em planos abertos deixam de ser detectadas. Coletes fora do padrão laranja/amarelo e capacetes escuros ou sujos podem não ser reconhecidos.</li>
@@ -158,7 +158,7 @@
   <li><b>Estimativa de pose:</b> OpenPose [9] e YOLOv8-pose [6], treinados no COCO [10], fornecem pontos corporais que permitem localizar cabeça, tronco e mãos de cada pessoa.</li>
   <li><b>Fluxo óptico:</b> o método de Lucas–Kanade piramidal [11, 12], com pontos de Shi–Tomasi [13], acompanha o movimento entre quadros.</li>
 </ul>
-<p>O projeto combina estimativa de pose pré-treinada com processamento clássico de imagens, sem exigir banco de imagens rotulado nem treinamento.</p>
+<p>O projeto combina estimativa de pose pré-treinada com processamento clássico de imagens. Na versão proposta, não há treinamento; a revisão final (Seção 4.3) acrescenta uma rede pequena de verificação, ajustada com bases públicas.</p>
 
 <h3>4.2 Metodologia implementada</h3>
 <figure>
@@ -196,11 +196,16 @@
   <figcaption>Figura 2 – Interface do sistema num vídeo de demonstração de CFTV de galpão.</figcaption>
 </figure>
 
+<h3>4.3 Atualização da metodologia (29/11/2026)</h3>
+<p>Os testes com 27 vídeos públicos de pessoas sem capacete, de boné, gorro e roupas coloridas mostraram que a segmentação só por cor aceitava gorro como capacete e uniforme bege como colete. A metodologia final acrescenta: (a) <b>descritores de superfície</b> — saturação média e textura (média do |Laplaciano|) na máscara do capacete, e saturação e brilho mínimos para coletes de cor quente; (b) uma <b>rede de verificação</b> (MobileNetV3-small) para os recortes de cabeça e tronco, ajustada com a base Construction Site Safety (CC BY 4.0) e com bonés e chapéus do Open Images, que só pode vetar um EPI aprovado pela cor. Nos 19 vídeos de teste, a concordância com a referência visual passou de 44% para 95% (colete) e de 74% para 91% (capacete), sem alterar nenhum veredito da avaliação histórica (738 de 738 pares).</p>
+
 <h2>5. Materiais e Ferramentas</h2>
 <table>
   <tr><th style="width:24%">Recurso</th><th>Descrição e uso</th><th style="width:17%">Estágio</th></tr>
   <tr><td>Imagens</td><td>Um clipe original do corredor de armazém e duas versões derivadas (identificada e captura em tempo real), distribuídos em <code>demo/</code>. O relatório histórico também registra um clipe de obra. Os dois vídeos brutos vêm do banco Pexels (nº 10817415 e 8965526), sob a licença do site. A avaliação utiliza referências por inspeção visual, sem banco de treinamento anotado.</td><td class="ok">Disponível</td></tr>
   <tr><td>Modelo</td><td>YOLOv8n-pose com pesos públicos pré-treinados no COCO, baixados automaticamente.</td><td class="ok">Em uso</td></tr>
+  <tr><td>Rede de verificação</td><td>MobileNetV3-small (torchvision), ajustada em recortes da base Construction Site Safety (Roboflow, CC BY 4.0), de bonés e chapéus do Open Images (CC BY) e de 8 vídeos de ajuste; pesos em <code>models/</code>.</td><td class="ok">Em uso (revisão final)</td></tr>
+  <tr><td>Vídeos de teste</td><td>27 vídeos do Pexels e do Mixkit com cabeça descoberta, boné, gorro, touca e roupas coloridas (<code>evaluation/candidatos-pexels.md</code>).</td><td class="ok">Processados</td></tr>
   <tr><td>Bibliotecas</td><td>Python 3.12, OpenCV 5.0, Ultralytics 8.4 (AGPL-3.0), PyTorch 2.14, NumPy 2.5, Flask 3.1, pytest e ruff, e a CLI do Kaggle 2.2.</td><td class="ok">Instaladas</td></tr>
   <tr><td>Hardware local</td><td>Notebook com Intel Core i7-10510U (4 núcleos / 8 threads) e 15 GB de RAM, sem GPU dedicada, rodando Ubuntu no WSL2.</td><td class="ok">Disponível</td></tr>
   <tr><td>GPU em nuvem</td><td>NVIDIA Tesla T4 em Kaggle Notebooks, com cota gratuita de 30 h por semana.</td><td class="ok">Configurada e testada</td></tr>

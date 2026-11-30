@@ -28,7 +28,7 @@ STEM = "relatorio-com-fontes"
 # curto; interface, servidor, GPU remota, avaliação e testes ficam no repositório.
 FIXED_SOURCES = (
     ("Núcleo do processamento", (
-        "config.py", "core/detector.py", "core/tracker.py", "core/zones.py",
+        "config.py", "core/detector.py", "core/appearance.py", "core/tracker.py", "core/zones.py",
         "core/motion.py", "core/playback.py", "core/capture.py",
     )),
 )
@@ -37,7 +37,7 @@ REPOSITORY = "https://github.com/Mateus-Gripp/sentinela-do-trabalhador"
 # Na versão com fontes, a Introdução aponta para o Apêndice C deste PDF.
 INTRO_REPOSITORY = (
     "O código-fonte completo está disponível no repositório do projeto [10], na versão "
-    "marcada para esta entrega (<code>entrega-eel7815</code>); o Apêndice B relaciona os "
+    "marcada para esta entrega (<code>entrega-eel7815-final</code>); o Apêndice B relaciona os "
     "arquivos com seus endereços.")
 INTRO_APPENDIX = (
     "O Apêndice C transcreve o código do núcleo do processamento de imagens "
@@ -189,7 +189,7 @@ def build_document(report, sources, metadata):
         '<h2 class="newpage" id="programas-fontes">Apêndice C – Programas fontes do núcleo</h2>'
         '<p>Este apêndice transcreve, como texto selecionável, os programas do núcleo do '
         'processamento: parâmetros (<code>config.py</code>), detecção de pessoas, regiões guiadas '
-        'por pose, segmentação HSV e decisão por EPI (<code>core/detector.py</code>), rastreamento, '
+        'por pose, segmentação HSV e decisão por EPI (<code>core/detector.py</code>), rede de verificação (<code>core/appearance.py</code>), rastreamento, '
         'votação temporal e duração (<code>core/tracker.py</code>), zonas, fluxo óptico, linha do '
         'tempo e captura. A numeração é local a cada arquivo. Os demais programas (interface web, '
         'servidor, desenho dos rótulos, GPU remota, avaliação e testes automatizados) estão no '

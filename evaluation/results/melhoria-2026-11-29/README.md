@@ -19,7 +19,7 @@ original media só **cor**.
 Duas MobileNetV3-small (pesos ImageNet) ajustadas em recortes de 96 × 96 px da
 cabeça (capacete × sem capacete) e do tronco (colete × sem colete). Dados: base
 Construction Site Safety (Roboflow, **CC BY 4.0**) e recortes por pose dos 8 vídeos
-de ajuste. Os 2 vídeos históricos e os 18 de teste **não** entraram no treino.
+de ajuste. Os 2 vídeos históricos e os 19 de teste **não** entraram no treino.
 A rede só **veta** um "presente" da regra de cor quando a probabilidade do EPI
 fica abaixo de 0,10; nunca transforma ausência em presença. Treino e crédito da
 base em `models/README.md` e `treino/`.
@@ -64,7 +64,7 @@ quadro; não é taxa de acerto).
 
 | Conjunto | Capacete: cor → superfície → rede → com bonés | Colete: cor → superfície → rede |
 |---|---|---|
-| Teste (18 vídeos fora do ajuste e do treino) | 74% → 83% → 87% → **91%** | 44% → 88% → **95%** |
+| Teste (19 vídeos fora do ajuste e do treino; 17 com rótulo de capacete, 18 de colete) | 74% → 83% → 87% → **91%** | 44% → 88% → **95%** |
 | Ajuste (8 vídeos; a rede foi treinada com eles) | 80% → 98% → 98% → 98% | 50% → 77% → 88% |
 
 Exemplos: **boné vermelho do entregador, capacete 4% → 21% → 21% → 78%**; camisa

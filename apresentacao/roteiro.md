@@ -34,22 +34,28 @@ Nota: não misturar esta medição com as 8–9 análises/s da demonstração ne
 
 ## Slide 6
 
-Fala (0:30): Em resumo: com pose e PDI clássico, os vereditos estáveis coincidiram com a referência nos pares atribuídos das cenas testadas, e a avaliação mostrou onde o sistema falha. Reexecutei o mesmo protocolo com o código corrigido e o resultado foi idêntico. Os próximos passos são avaliar vídeos com pessoas sem capacete, corrigir a faixa de cor do colete e só alertar quando a trilha tiver algumas análises. Obrigado.
+Fala (0:50): A amostra histórica não tinha ninguém sem capacete, então testei 27 vídeos novos, separados antes de qualquer ajuste: 8 para ajuste e 19 só para teste. Com a regra só de cor, gorro azul virava capacete e uniforme bege virava colete. Acrescentei medidas de superfície, saturação e textura, e uma rede pequena que só pode vetar o que a cor aprovou, treinada com bases públicas e com quase seiscentos bonés como exemplos negativos. Nos vídeos de teste, o colete foi de 44 para 95 por cento e o capacete de 74 para 91, e a avaliação original não mudou. É concordância com referência visual por vídeo, não taxa de acerto.
 
-Fontes: apresentacao/evidencias.md e evaluation/README.md.  Depois deste slide vêm 4 slides de reserva, só para perguntas.
+Nota: um vídeo piorou (capacete ajustado com as mãos, 58% → 37%). A rede de cabeça com bonés só julga com nariz e os dois olhos visíveis; de costas ela confundia o capacete do galpão com boné (171 pares mudavam). Fontes: evaluation/results/melhoria-2026-11-29/README.md, models/README.md.
 
 ## Slide 7
 
-Reserva. Fontes: apresentacao/evidencias.md e evaluation/README.md.  Comando da recontagem em apresentacao/evidencias.md.
+Fala (0:30): Em resumo: com pose, PDI clássico e uma rede pequena que só veta, o sistema confere capacete e colete em CPU comum. A avaliação histórica coincidiu com a referência e continuou igual na revisão final; os testes novos mostraram onde a cor falhava e quanto a superfície e a rede corrigiram. Os próximos passos são anotar os vídeos novos quadro a quadro, para ter taxas de acerto, ampliar o treino com capacetes de lado e só alertar quando a trilha tiver algumas análises. Obrigado.
+
+Fontes: apresentacao/evidencias.md e evaluation/README.md.  Depois deste slide vêm 4 slides de reserva, só para perguntas.
 
 ## Slide 8
 
-Reserva. Fontes: apresentacao/evidencias.md e evaluation/README.md.  A captura do sistema mostrava 9 análises/s, provavelmente da mesma execução de demonstração (o JSON registra mediana 8).
+Reserva. Fontes: apresentacao/evidencias.md e evaluation/README.md.  Comando da recontagem em apresentacao/evidencias.md.
 
 ## Slide 9
 
-Reserva. Fontes: apresentacao/evidencias.md e evaluation/README.md.
+Reserva. Fontes: apresentacao/evidencias.md e evaluation/README.md.  A captura do sistema mostrava 9 análises/s, provavelmente da mesma execução de demonstração (o JSON registra mediana 8).
 
 ## Slide 10
+
+Reserva. Fontes: apresentacao/evidencias.md e evaluation/README.md.
+
+## Slide 11
 
 Reserva. Fontes: apresentacao/evidencias.md e evaluation/README.md. Capturas antigas usam o contador anterior e anexavam os segundos ao rótulo do EPI; a revisão atual mostra a duração da pessoa num rótulo separado (PESSOA NAO CONFORME).

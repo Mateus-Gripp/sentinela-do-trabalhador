@@ -313,33 +313,58 @@ const ALT_CAPTURA = "Duas pessoas de costas num corredor de armazém; a da esque
     "Fontes: apresentacao/evidencias.md e evaluation/README.md.");
 }
 
-// ── Slide 6 · Conclusão (fontes em evidencias.md) ───────────
+// ── Slide 6 · Testes novos e revisão final (evaluation/results/melhoria-2026-11-29) ──
 {
-  const s = base("CONCLUSÃO", "Os vereditos coincidiram nos pares atribuídos, também com o código corrigido; faltam cenas variadas e pessoas sem capacete");
+  const s = base("TESTES NOVOS · REVISÃO FINAL", "Superfície e uma rede que só veta corrigiram a maior parte das confusões da cor");
+  tabela(s, [
+    ["19 vídeos de teste", "Só cor", "+ superfície", "+ rede que só veta"],
+    ["Colete", "44%", "88%", "95%"],
+    ["Capacete", "74%", "83%", "91%"],
+    ["Boné vermelho (capacete)", "4%", "21%", "78%"],
+    ["Camisa vermelha (colete)", "0%", "0%", "71%"],
+  ], 1.9, [4.133, 2.6, 2.6, 2.8], 17);
+  s.addText([
+    ...bullets([
+      "Superfície: capacete exige saturação ≥ 150 e textura (|Laplaciano|) ≤ 40; colete quente exige pigmento vivo; amarelo até H 38.",
+      "Rede: MobileNetV3 pequena em recortes de cabeça e tronco (Construction Site Safety, CC BY 4.0; 590 bonés do Open Images). Só veta se P(EPI) < 0,10; a da cabeça só julga com o rosto de frente.",
+      "Avaliação histórica: nenhum veredito estável mudou (738 de 738). Piorou: capacete sendo ajustado com as mãos (58% → 37%).",
+    ], 16),
+  ], { x: MX, y: 4.55, w: W - 2 * MX, h: 2.3, fontFace: FONT, valign: "top", margin: 0 });
+  s.addNotes(
+    "Fala (0:50): A amostra histórica não tinha ninguém sem capacete, então testei 27 vídeos novos, separados antes de qualquer ajuste: 8 para ajuste e 19 só para teste. " +
+    "Com a regra só de cor, gorro azul virava capacete e uniforme bege virava colete. Acrescentei medidas de superfície, saturação e textura, e uma rede pequena que só pode vetar o que a cor aprovou, treinada com bases públicas e com quase seiscentos bonés como exemplos negativos. " +
+    "Nos vídeos de teste, o colete foi de 44 para 95 por cento e o capacete de 74 para 91, e a avaliação original não mudou. É concordância com referência visual por vídeo, não taxa de acerto.\n\n" +
+    "Nota: um vídeo piorou (capacete ajustado com as mãos, 58% → 37%). A rede de cabeça com bonés só julga com nariz e os dois olhos visíveis; de costas ela confundia o capacete do galpão com boné (171 pares mudavam). " +
+    "Fontes: evaluation/results/melhoria-2026-11-29/README.md, models/README.md.");
+}
+
+// ── Slide 7 · Conclusão (fontes em evidencias.md) ───────────
+{
+  const s = base("CONCLUSÃO", "Pose, PDI e uma rede que só veta conferem os EPIs em CPU; falta anotar quadro a quadro");
   const colW = (W - 2 * MX - 0.4) / 2;
   card(s, MX, 1.9, colW, 3.0, C.green);
   s.addText([
     { text: "Entregue", options: { bold: true, color: C.green, fontSize: 22, breakLine: true } },
     ...bullets([
       "Colete e capacete por pessoa, com pose + PDI clássico",
-      "Painel web com alerta",
-      "Testes automatizados de lógica e regressão (não acurácia)",
+      "Superfície e rede de verificação contra boné e roupa comum",
+      "Painel web com alerta; 238 testes de software (não acurácia)",
     ], 20),
   ], { x: MX + 0.2, y: 2.0, w: colW - 0.4, h: 2.8, fontFace: FONT, valign: "top", margin: 0 });
   card(s, MX + colW + 0.4, 1.9, colW, 3.0, C.yellow);
   s.addText([
     { text: "Próximos passos (planejado)", options: { bold: true, color: C.yellow, fontSize: 22, breakLine: true } },
     ...bullets([
-      "Vídeos com pessoas sem capacete",
-      "Ampliar a faixa de cor do colete e medir falsos positivos",
+      "Anotar os 27 vídeos novos quadro a quadro",
+      "Mais capacetes de lado e ajustados com as mãos no treino",
       "Exigir idade mínima da trilha antes do alerta",
     ], 20),
   ], { x: MX + colW + 0.6, y: 2.0, w: colW - 0.4, h: 2.8, fontFace: FONT, valign: "top", margin: 0 });
-  s.addText("Limites: amostra pequena (4 pessoas, ≈ 27 s), só arquivos de vídeo, luvas não avaliadas.", {
+  s.addText("Limites: 4 pessoas no histórico; testes novos sem anotação quadro a quadro.", {
     x: MX, y: 5.2, w: W - 2 * MX, h: 0.5, fontFace: FONT, fontSize: 20, color: C.muted, margin: 0 });
   s.addNotes(
-    "Fala (0:30): Em resumo: com pose e PDI clássico, os vereditos estáveis coincidiram com a referência nos pares atribuídos das cenas testadas, e a avaliação mostrou onde o sistema falha. Reexecutei o mesmo protocolo com o código corrigido e o resultado foi idêntico. " +
-    "Os próximos passos são avaliar vídeos com pessoas sem capacete, corrigir a faixa de cor do colete e só alertar quando a trilha tiver algumas análises. Obrigado.\n\n" +
+    "Fala (0:30): Em resumo: com pose, PDI clássico e uma rede pequena que só veta, o sistema confere capacete e colete em CPU comum. A avaliação histórica coincidiu com a referência e continuou igual na revisão final; os testes novos mostraram onde a cor falhava e quanto a superfície e a rede corrigiram. " +
+    "Os próximos passos são anotar os vídeos novos quadro a quadro, para ter taxas de acerto, ampliar o treino com capacetes de lado e só alertar quando a trilha tiver algumas análises. Obrigado.\n\n" +
     "Fontes: apresentacao/evidencias.md e evaluation/README.md.  Depois deste slide vêm 4 slides de reserva, só para perguntas.");
 }
 

@@ -26,7 +26,7 @@ de lado ou de costas, a rede treinada sem eles.
   como "sem capacete". 14 capacetes rotulados como chapéu foram retirados à mão.
 - Recortes por pose de 8 vídeos de **ajuste** do Pexels e do Mixkit
   (`evaluation/candidatos-pexels.md`). Os 2 vídeos da avaliação histórica e os
-  18 vídeos de teste **não** entraram no treino.
+  19 vídeos de teste **não** entraram no treino.
 
 Validação nos recortes separados: 99% (cabeça com bonés), 98% (cabeça de lado) e 97% (tronco). Esse número é
 otimista, porque a validação inclui quadros dos mesmos vídeos de ajuste. A

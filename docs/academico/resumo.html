@@ -84,8 +84,16 @@
   <li><strong>Classificação:</strong> a margem estreita do colete no galpão (jaleco até 0,088 × colete amarelo-limão a partir de 0,103, limiar 0,090) passou a 0,059 × 0,682 com a regra de pigmento e a faixa amarela ampliada; os 2 erros brutos a 1280 px deixaram de ocorrer.</li>
 </ul>
 
-<h2>5. Testes novos</h2>
-<p>Como a amostra não tinha ninguém sem capacete, 27 vídeos do Pexels e do Mixkit (cabeça descoberta, boné, gorro, touca, roupas coloridas) foram processados. A cabeça descoberta foi sinalizada, mas a regra só de cor aceitava gorro como capacete e uniforme bege como colete, o que motivou as regras de superfície e a rede. Nos 18 vídeos fora do ajuste e do treino, a fração de análises coincidente com a referência visual passou de 44% para 95% (colete) e de 74% para 91% (capacete); a camisa vermelha deixou de ser colete (0% → 71%) e o boné vermelho, de capacete (21% → 78%). Um capacete sendo ajustado com as mãos piorou (58% → 37%). Sem anotação quadro a quadro, não é taxa de acerto.</p>
+<h2>5. Testes novos e revisão final</h2>
+<p>A amostra histórica não tinha ninguém sem capacete. Foram processados 27 vídeos do Pexels e do Mixkit (cabeça descoberta, boné, gorro, touca, roupas coloridas): 8 de ajuste e 19 de teste, fora do ajuste e do treino da rede.</p>
+<div class="tb"><table>
+  <thead><tr><th>19 vídeos de teste</th><th>Só cor</th><th>+ superfície</th><th>+ rede</th></tr></thead>
+  <tbody><tr><td>Colete</td><td>44%</td><td>88%</td><td><b>95%</b></td></tr>
+         <tr><td>Capacete</td><td>74%</td><td>83%</td><td><b>91%</b></td></tr>
+         <tr><td>Boné vermelho (capacete)</td><td>4%</td><td>21%</td><td><b>78%</b></td></tr>
+         <tr><td>Camisa vermelha (colete)</td><td>0%</td><td>0%</td><td><b>71%</b></td></tr></tbody>
+</table>
+<p class="cap"><strong>Tabela 2</strong> – Fração das análises da pessoa principal coincidente com a referência visual (média sobre os vídeos com rótulo: 17 para capacete e 18 para colete; sem anotação quadro a quadro, não é taxa de acerto). Piorou um capacete sendo ajustado com as mãos (58% → 37%).</p></div>
 
 <h2>6. Desempenho</h2>
 <div class="tb"><table>
@@ -93,7 +101,7 @@
   <tbody><tr><td>Tempo mediano por análise</td><td>≈ 142 ms</td><td>≈ 188 ms</td><td>≈ 458 ms</td></tr>
          <tr><td>Análises por segundo</td><td>≈ 7,0</td><td>≈ 5,3</td><td>≈ 2,2</td></tr></tbody>
 </table>
-<p class="cap"><strong>Tabela 2</strong> – Quase todo o custo é da rede; as regras de cor custam poucos milissegundos. Com GPU T4 remota e 4 requisições simultâneas, o registro relata ≈ 12 análises/s (sem dados brutos).</p></div>
+<p class="cap"><strong>Tabela 3</strong> – Quase todo o custo é da rede; as regras de cor custam poucos milissegundos. Com GPU T4 remota e 4 requisições simultâneas, o registro relata ≈ 12 análises/s (sem dados brutos).</p></div>
 
 <h2>7. Conclusão</h2>
 <p>Pose pré-treinada, PDI clássico (HSV, morfologia, limiarização, textura e fluxo óptico) e uma rede pequena de verificação conferem capacete e colete em CPU comum, com painel em tempo real. Na avaliação histórica os vereditos coincidiram com a referência; nos testes novos, medir a superfície e verificar com a rede reduziu a confusão com roupa comum. Próximos passos: mais exemplos de capacete de lado e ajustado com as mãos, anotação quadro a quadro dos vídeos novos e alerta só após algumas análises da trilha.</p>
