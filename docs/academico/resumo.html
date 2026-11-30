@@ -15,7 +15,7 @@
   :root { color-scheme: light; }
   html, body { background: #fff; color: #000; margin: 0; }
   body { font-family: "LM Roman 12", "LM Math", "Latin Modern Roman", serif;
-         font-size: 8.9pt; line-height: 1.18; text-align: justify; hyphens: auto; }
+         font-size: 9.2pt; line-height: 1.2; text-align: justify; hyphens: auto; }
   header { text-align: center; margin-bottom: 7pt; }
   header .inst { font-size: 8.6pt; letter-spacing: .02em; }
   header h1 { font-size: 15pt; margin: 4pt 0 2pt; line-height: 1.15; }
@@ -29,7 +29,7 @@
   p { margin: 0 0 4pt; text-indent: 0; }
   code { font-family: "LM Mono 12", monospace; font-size: 8.8pt; }
   figure { margin: 3pt 0 5pt; break-inside: avoid; }
-  figure img { width: 100%; height: 4.9cm; object-fit: cover; object-position: center 35%; display: block; }
+  figure img { width: 100%; height: 4.0cm; object-fit: cover; object-position: center 35%; display: block; }
   figcaption { font-size: 8.2pt; line-height: 1.18; margin-top: 2pt; }
   table { width: 100%; border-collapse: collapse; font-size: 8.3pt; margin: 2pt 0 2pt; break-inside: avoid; }
   th, td { padding: 1.2pt 2pt; text-align: center; }
@@ -62,7 +62,7 @@
 <p><strong>Regiões.</strong> Ombros e quadris delimitam o tronco (colete); a distância do topo da caixa aos ombros estima a calota da cabeça (capacete), medida numa meia-elipse.</p>
 <p><strong>Colete.</strong> Filtro gaussiano 3×3, conversão para HSV, segmentação de faixas laranja, amarela (até o amarelo-limão) e vermelha e fechamento morfológico (elipse 5×5). Se a cor dominante é laranja ou vermelha, a região precisa de pigmento vivo (saturação ≥ 112 e brilho ≥ 110), o que exclui roupa bege, marrom ou ferrugem.</p>
 <p><strong>Capacete.</strong> Remoção de pele e cabelo; uma faixa de cor só é aceita se a superfície for de plástico: uniforme (desvio do brilho ≤ 62), saturada (média ≥ 150) e lisa (média do |Laplaciano| ≤ 40). Boné, gorro e touca de tecido falham nesses testes; o branco tem regra própria.</p>
-<p><strong>Rede de verificação.</strong> Duas MobileNetV3 pequenas, ajustadas em recortes de cabeça e tronco da base Construction Site Safety (Roboflow, CC BY 4.0), só podem <em>vetar</em> um “presente” da regra de cor quando P(EPI) &lt; 0,10; nunca criam um EPI. Custo: ≈ 19 ms por quadro.</p>
+<p><strong>Rede de verificação.</strong> Duas MobileNetV3 pequenas, ajustadas em recortes de cabeça e tronco da base Construction Site Safety (Roboflow, CC BY 4.0) e em 590 bonés e chapéus do Open Images como negativos, só podem <em>vetar</em> um “presente” da regra de cor quando P(EPI) &lt; 0,10; nunca criam um EPI. A rede que aprendeu bonés só julga com o rosto de frente; de costas, ela confundia capacete com boné. Custo: ≈ 19 ms por quadro.</p>
 <p><strong>Decisão.</strong> Limiarização da fração coberta <em>c</em> da região <em>R</em> pela máscara <em>M</em>:</p>
 <p class="eq"><em>c</em> = |<em>M</em> ∩ <em>R</em>| / |<em>R</em>|, &nbsp; EPI presente ⇔ <em>c</em> ≥ τ &nbsp; (τ<sub>colete</sub> = 0,09; τ<sub>capacete</sub> = 0,24)</p>
 <p><strong>Tempo.</strong> Um rastreador por IoU (≥ 0,20) mantém a identidade temporária; um voto nas últimas 6 análises (3 positivas bastam) evita que o rótulo pisque. Entre análises, o desenho acompanha a pessoa por fluxo óptico de Lucas–Kanade piramidal, sem alterar o veredito.</p>
@@ -85,7 +85,7 @@
 </ul>
 
 <h2>5. Testes novos</h2>
-<p>Como a amostra não tinha ninguém sem capacete, 27 vídeos do Pexels e do Mixkit (cabeça descoberta, boné, gorro, touca, roupas coloridas) foram processados. A cabeça descoberta foi sinalizada, mas a regra só de cor aceitava gorro como capacete e uniforme bege como colete, o que motivou as regras de superfície e a rede. Nos 18 vídeos fora do ajuste e do treino, a fração de análises coincidente com a referência visual passou de 44% para 95% (colete) e de 74% para 87% (capacete); a camisa vermelha deixou de ser colete (0% → 71%). O boné vermelho liso continua confundido com capacete. Sem anotação quadro a quadro, não é taxa de acerto.</p>
+<p>Como a amostra não tinha ninguém sem capacete, 27 vídeos do Pexels e do Mixkit (cabeça descoberta, boné, gorro, touca, roupas coloridas) foram processados. A cabeça descoberta foi sinalizada, mas a regra só de cor aceitava gorro como capacete e uniforme bege como colete, o que motivou as regras de superfície e a rede. Nos 18 vídeos fora do ajuste e do treino, a fração de análises coincidente com a referência visual passou de 44% para 95% (colete) e de 74% para 91% (capacete); a camisa vermelha deixou de ser colete (0% → 71%) e o boné vermelho, de capacete (21% → 78%). Um capacete sendo ajustado com as mãos piorou (58% → 37%). Sem anotação quadro a quadro, não é taxa de acerto.</p>
 
 <h2>6. Desempenho</h2>
 <div class="tb"><table>
@@ -96,12 +96,8 @@
 <p class="cap"><strong>Tabela 2</strong> – Quase todo o custo é da rede; as regras de cor custam poucos milissegundos. Com GPU T4 remota e 4 requisições simultâneas, o registro relata ≈ 12 análises/s (sem dados brutos).</p></div>
 
 <h2>7. Conclusão</h2>
-<p>Pose pré-treinada, PDI clássico (HSV, morfologia, limiarização, textura e fluxo óptico) e uma rede pequena de verificação conferem capacete e colete em CPU comum, com painel em tempo real. Na avaliação histórica os vereditos coincidiram com a referência; nos testes novos, medir a superfície e verificar com a rede reduziu a confusão com roupa comum. Próximos passos: mais bonés e chapéus no treino, anotação quadro a quadro dos vídeos novos e alerta só após algumas análises da trilha.</p>
+<p>Pose pré-treinada, PDI clássico (HSV, morfologia, limiarização, textura e fluxo óptico) e uma rede pequena de verificação conferem capacete e colete em CPU comum, com painel em tempo real. Na avaliação histórica os vereditos coincidiram com a referência; nos testes novos, medir a superfície e verificar com a rede reduziu a confusão com roupa comum. Próximos passos: mais exemplos de capacete de lado e ajustado com as mãos, anotação quadro a quadro dos vídeos novos e alerta só após algumas análises da trilha.</p>
 
-<figure>
-  <img src="../../apresentacao/img/captura-galpao-recorte.png" alt="Captura do galpão com rótulos de EPI">
-  <figcaption><strong>Figura 1</strong> – Galpão: à esquerda, pessoa de jaleco sinalizada <em>sem colete</em>; à direita, capacete e colete reconhecidos. Vídeo Pexels nº 10817415.</figcaption>
-</figure>
 
 </div>
 </body>

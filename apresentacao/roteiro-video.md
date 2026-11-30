@@ -1,4 +1,4 @@
-# Roteiro do vídeo (versão 4, 3 min 46 s)
+# Roteiro do vídeo (versão 5, 3 min 43 s)
 
 Narração com voz neural pt-BR (Microsoft Antonio, via edge-tts), sem o nome do autor no texto falado; o nome aparece no letreiro.
 Números conforme `apresentacao/evidencias.md` e `evaluation/results/melhoria-2026-11-29/README.md` (testes novos com referência visual, sem anotação quadro a quadro).
@@ -34,14 +34,14 @@ Tela: Slide 3.
 > E foi o que eu fiz. Em dois vídeos, com trezentos e sessenta e nove quadros e quatro pessoas, os vereditos estáveis bateram com a referência em todos os setecentos e trinta e oito pares. A pessoa de jaleco foi sinalizada em duzentos e onze de duzentos e onze quadros. Mas havia um ponto cego: ninguém ali estava sem capacete.
 
 ## 2:31 · 27 vídeos novos, superfície e rede
-Tela: Grade; cabeça descoberta; antes/depois (gorro azul e uniforme bege); cartão da superfície; cartão da rede; resultado em três etapas; entregador de vermelho.
+Tela: Grade; antes/depois; cartão da superfície; cartão da rede (bonés do Open Images); resultado; entregador de vermelho (boné e camisa vetados); resultado.
 
-> Então fui atrás desse ponto cego, com vinte e sete vídeos novos. Com a cabeça descoberta, o sistema acertou. Mas um gorro azul virava capacete, e um uniforme bege virava colete: a regra media só cor. Primeiro, ensinei o sistema a olhar a superfície: capacete é plástico, saturado e liso; gorro e touca são tecido, com trama. Depois, treinei uma rede pequena, com uma base pública de canteiros de obra, que só pode vetar o que a cor aprovou. Nos vídeos de teste, que a rede nunca viu, o colete certo foi de quarenta e quatro para noventa e cinco por cento, e o capacete, de setenta e quatro para oitenta e sete. Sem mudar nenhum veredito da avaliação original. A camisa vermelha deixou de ser colete. O boné vermelho, ainda não.
+> Então fui atrás desse ponto cego, com vinte e sete vídeos novos. Um gorro azul virava capacete, e um uniforme bege virava colete: a regra media só cor. Primeiro, ensinei o sistema a olhar a superfície: plástico é saturado e liso; tecido tem trama. Depois, treinei uma rede pequena, que só pode vetar o que a cor aprovou, e dei a ela quase seiscentos bonés e chapéus como exemplos do que não é capacete. Nos vídeos de teste, que a rede nunca viu, o colete certo foi de quarenta e quatro para noventa e cinco por cento, e o capacete, de setenta e quatro para noventa e um. O boné vermelho foi de vinte e um para setenta e oito. E nenhum veredito da avaliação original mudou.
 
 ## 3:21 · Conclusão
 Tela: Cartão de conclusão.
 
-> Resumindo: pose pré-treinada, processamento de imagens clássico e uma rede pequena de verificação já separam roupa comum de equipamento, em tempo real, numa CPU comum. Os próximos passos: mais bonés e chapéus no treino da rede, e anotar os vídeos novos quadro a quadro, para transformar essa melhora em métrica. Sentinela do Trabalhador: um segundo par de olhos para quem trabalha.
+> Resumindo: pose pré-treinada, processamento de imagens clássico e uma rede pequena de verificação já separam boné, gorro e roupa comum de equipamento de proteção, em tempo real, numa CPU comum. Os próximos passos: mais dados de capacete visto de lado e sendo ajustado com as mãos, e anotar os vídeos novos quadro a quadro, para transformar essa melhora em métrica. Sentinela do Trabalhador: um segundo par de olhos para quem trabalha.
 
 ## Depois de gravar
 
