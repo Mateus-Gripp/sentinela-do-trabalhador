@@ -1,6 +1,6 @@
 {
  "kind": "historical_protocol_rerun_current_code",
- "created_utc": "2026-11-29T23:09:31+00:00",
+ "created_utc": "2026-11-30T01:14:28+00:00",
  "protocol": "um a cada 2 quadros; maior lado 1280; duas maiores caixas -> esquerda/direita; referências constantes do registro histórico",
  "inputs": {
   "galpao": {
@@ -67,9 +67,9 @@
    "torch": "2.14.1+cpu"
   },
   "source_sha256": {
-   "core/detector.py": "15ac24f5942c8b7542818348f9460a115540a6612dba3d82cb0e0a1af6e7ea3b",
+   "core/detector.py": "e7f479a8ca2ea1461a8833b43e2e37e951bbb4c693180058858e031a03ac1745",
    "core/tracker.py": "2280bbccf4428d10763daf183fde35b6ba76e47f3bb31ec55c5cd6771e985bf4",
-   "config.py": "5af772073eac2902e6b906addbb47c3da341b4ffe1e4cc4ee5336fc53ecfce4e",
+   "config.py": "a197c8362efb6404dcd07fcfe84edc482b1950cb80e79e42e60feef492e2e6ca",
    "evaluation/evaluate.py": "6d961b1226a323dd10a36ca01a171690aaacd3e1f0a6cdadc333085658cd23c2"
   }
  },
@@ -440,7 +440,7 @@
     "sizes": {
      "768": {
       "summary": {
-       "ms_median": 97.77679999933753,
+       "ms_median": 105.18564900121419,
        "frames_with_2": 211,
        "detections": 430,
        "unassigned": 8,
@@ -8232,7 +8232,7 @@
      },
      "1280": {
       "summary": {
-       "ms_median": 239.15579999993497,
+       "ms_median": 259.79692499822704,
        "frames_with_2": 211,
        "detections": 424,
        "unassigned": 2,
@@ -15933,7 +15933,7 @@
     "sizes": {
      "768": {
       "summary": {
-       "ms_median": 111.28140600067127,
+       "ms_median": 122.00284649952664,
        "frames_with_2": 158,
        "detections": 329,
        "unassigned": 13,
@@ -21907,7 +21907,7 @@
      },
      "1280": {
       "summary": {
-       "ms_median": 244.22540799969283,
+       "ms_median": 264.3065044994728,
        "frames_with_2": 158,
        "detections": 320,
        "unassigned": 4,

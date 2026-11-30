@@ -43,7 +43,7 @@ def square_crop(frame, x1, y1, x2, y2, pad: float):
 class AppearanceClassifier:
     """Duas redes binarias: capacete na cabeca e colete no tronco."""
 
-    def __init__(self, head_path: Path, torso_path: Path):
+    def __init__(self, head_path: Path, torso_path: Path, head_side_path: Path | None = None):
         import torch
         from torch import nn
         from torchvision.models import mobilenet_v3_small
@@ -56,6 +56,7 @@ class AppearanceClassifier:
 
         self._torch = torch
         self.head = load(head_path)
+        self.head_side = load(head_side_path) if head_side_path else None
         self.torso = load(torso_path)
 
     @classmethod
@@ -66,7 +67,8 @@ class AppearanceClassifier:
         head, torso = Path(config.APPEARANCE_HEAD_WEIGHTS), Path(config.APPEARANCE_TORSO_WEIGHTS)
         if not (head.is_file() and torso.is_file()):
             return None
-        return cls(head, torso)
+        side = Path(config.APPEARANCE_HEAD_SIDE_WEIGHTS)
+        return cls(head, torso, side if side.is_file() else None)
 
     def _prob(self, net, crop) -> float | None:
         if crop is None:
@@ -77,10 +79,17 @@ class AppearanceClassifier:
             logits = net(self._torch.from_numpy(np.ascontiguousarray(x)))
         return float(logits.softmax(1)[0, 1])
 
-    def helmet_prob(self, frame, head) -> float | None:
-        """head = (centro_x, meia_largura, topo, queixo) de head_geometry."""
+    def helmet_prob(self, frame, head, frontal: bool = True) -> float | None:
+        """head = (centro_x, meia_largura, topo, queixo) de head_geometry.
+
+        De frente julga a rede que aprendeu bones; de lado ou de costas, a rede
+        treinada sem eles (ou nenhuma, se os pesos nao existirem).
+        """
+        net = self.head if frontal else self.head_side
+        if net is None:
+            return None
         cx, half_w, top, chin = head
-        return self._prob(self.head, square_crop(frame, cx - half_w, top, cx + half_w, chin, 0.10))
+        return self._prob(net, square_crop(frame, cx - half_w, top, cx + half_w, chin, 0.10))
 
     def vest_prob(self, frame, roi) -> float | None:
         if roi is None:

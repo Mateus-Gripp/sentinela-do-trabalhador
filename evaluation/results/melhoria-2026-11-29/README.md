@@ -24,6 +24,20 @@ A rede só **veta** um "presente" da regra de cor quando a probabilidade do EPI
 fica abaixo de 0,10; nunca transforma ausência em presença. Treino e crédito da
 base em `models/README.md` e `treino/`.
 
+### Etapa 3: bonés como exemplos negativos
+
+A primeira rede de cabeça não separava o boné vermelho liso: na base de treino,
+"sem capacete" é quase sempre cabelo. Foram acrescentados **590 recortes de chapéus
+e bonés do Open Images** (classe "Hat"; anotações CC BY 4.0, imagens CC BY 2.0),
+depois de retirar à mão 14 que eram capacetes rotulados como chapéu. O vídeo do
+entregador continuou fora do treino.
+
+Com essa rede valendo para todos os ângulos, 171 pares históricos passaram a
+"sem capacete": de costas, o capacete verde do galpão parece um boné. Por isso a
+rede nova só julga com o **rosto de frente** (nariz e os dois olhos com confiança
+≥ 0,5); de lado ou de costas julga a rede anterior. Com um olho só, ainda 9 pares
+mudavam; com os dois, nenhum.
+
 Duas ideias clássicas foram testadas e **descartadas** por não separarem os casos:
 cor das mangas (o braço de pessoas pequenas cai sobre o colete, e há jaquetas de
 alta visibilidade com manga) e altura da cabeça acima dos olhos (o boné vermelho
@@ -31,7 +45,7 @@ ficou com razão 0,92, acima de vários capacetes, 0,61–0,95).
 
 ## Avaliação histórica (mesmo protocolo, mesmos 738 pares)
 
-`reexecucao-protocolo-historico.json`, gerado com o código final (etapas 1 e 2):
+`reexecucao-protocolo-historico.json`, gerado com o código final (etapas 1 a 3):
 
 - Vereditos estáveis: **nenhum mudou**. Colete TP 211 / FP 0 / FN 0 / TN 527; capacete TN 738.
 - Caixas extras e alertas falsos: iguais ao registro anterior.
@@ -48,20 +62,24 @@ ficou com razão 0,92, acima de vários capacetes, 0,61–0,95).
 em que o veredito coincide com a referência **visual** (sem anotação quadro a
 quadro; não é taxa de acerto).
 
-| Conjunto | Capacete: original → superfície → rede | Colete: original → superfície → rede |
+| Conjunto | Capacete: cor → superfície → rede → com bonés | Colete: cor → superfície → rede |
 |---|---|---|
-| Teste (18 vídeos fora do ajuste e do treino) | 74% → 83% → **87%** | 44% → 88% → **95%** |
-| Ajuste (8 vídeos; a rede foi treinada com eles) | 80% → 98% → 98% | 50% → 77% → 88% |
+| Teste (18 vídeos fora do ajuste e do treino) | 74% → 83% → 87% → **91%** | 44% → 88% → **95%** |
+| Ajuste (8 vídeos; a rede foi treinada com eles) | 80% → 98% → 98% → 98% | 50% → 77% → 88% |
 
-Nenhum vídeo piorou. Exemplos: camisa vermelha do entregador, colete 0% → 0% → 71%;
-gorro vermelho do armazém, capacete 10% → 10% → 45%; gorro azul 0% → 100%;
-uniformes bege/marrom 0% → 86–100%.
+Exemplos: **boné vermelho do entregador, capacete 4% → 21% → 21% → 78%**; camisa
+vermelha do entregador, colete 0% → 71%; gorro vermelho do armazém 10% → 63%;
+gorro azul 0% → 100%; uniformes bege/marrom 0% → 86–100%.
+
+Um vídeo piorou na etapa 3: **5100046**, homem colocando um capacete laranja com as
+duas mãos sobre ele, de frente; a rede com bonés vetou o capacete real em parte das
+análises (58% → 37%).
 
 ## O que continua errado
 
-- **Boné vermelho liso do entregador** (31136): 21%; nem a rede o separa de um capacete.
+- **Boné vermelho do entregador** (31136): 78%; ainda passa como capacete em parte das análises, sobretudo de lado.
+- **Capacete sendo ajustado com as mãos** (5100046): 37%; mãos e capacete juntos confundem a rede.
 - **Pessoa muito pequena** (aeroporto): o colete amarelo-limão ocupa poucos pixels.
-- **Capacete de perfil** (5100046): continua caindo para "ausente" em parte das análises.
 
 ## Limitações desta avaliação
 

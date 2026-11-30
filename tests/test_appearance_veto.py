@@ -34,14 +34,16 @@ class FakeNet:
     def __init__(self, helmet, vest):
         self.helmet, self.vest = helmet, vest
 
-    def helmet_prob(self, frame, head):
-        return self.helmet
+    def helmet_prob(self, frame, head, frontal=True):
+        return self.helmet if frontal else self.side
+
+    side = None
 
     def vest_prob(self, frame, roi):
         return self.vest
 
 
-def _detect(monkeypatch, vest_cov, helmet_cov, net):
+def _detect(monkeypatch, vest_cov, helmet_cov, net, face=True):
     boxes = Boxes(cls=Array([0]), xyxy=Array([[10, 10, 60, 90]]), conf=Array([.9]))
     detector = SentinelaDetector.__new__(SentinelaDetector)
     detector.model = lambda *a, **k: [SimpleNamespace(boxes=boxes, keypoints=None)]
@@ -49,6 +51,7 @@ def _detect(monkeypatch, vest_cov, helmet_cov, net):
     monkeypatch.setattr(config, "TORCH_THREADS", 0)
     monkeypatch.setattr(detector_module, "vest_coverage", lambda *a: vest_cov)
     monkeypatch.setattr(detector_module, "helmet_coverage", lambda *a: helmet_cov)
+    monkeypatch.setattr(detector_module, "_face_visible", lambda kps: face)
     det, = detector.detect(np.zeros((120, 120, 3), np.uint8))
     return det
 
@@ -57,6 +60,25 @@ def _detect(monkeypatch, vest_cov, helmet_cov, net):
 def test_confident_negative_vetoes_color_positive(monkeypatch, p, expected):
     det = _detect(monkeypatch, 0.5, 0.5, FakeNet(p, p))
     assert det.has_helmet is expected and det.has_vest is expected
+
+
+def test_head_without_face_uses_the_side_network(monkeypatch):
+    net = FakeNet(0.01, 0.01)
+    det = _detect(monkeypatch, 0.5, 0.5, net, face=False)
+    assert det.has_helmet is True and det.has_vest is False  # sem rede de lado: nao julga
+    net.side = 0.01
+    det = _detect(monkeypatch, 0.5, 0.5, net, face=False)
+    assert det.has_helmet is False
+
+
+def test_face_visible_requires_nose_and_both_eyes():
+    from core.detector import _face_visible
+    hidden = [(0.0, 0.0, 0.0)] * 17
+    front = [(50, 20, .9), (45, 15, .8), (55, 15, .8)] + hidden[3:]
+    one_eye = [(50, 20, .9), (45, 15, .8), (55, 15, .2)] + hidden[3:]
+    assert _face_visible(front)
+    assert not _face_visible(one_eye)
+    assert not _face_visible(None)
 
 
 def test_network_never_creates_equipment_the_color_rule_rejected(monkeypatch):

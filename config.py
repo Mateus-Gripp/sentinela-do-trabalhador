@@ -95,8 +95,14 @@ HELMET_WHITE_MAX_TEXTURE = 14.0
 # nenhum par historico mudou e os videos de teste melhoraram.
 APPEARANCE_NET = os.getenv("EPI_APPEARANCE_NET", "1") != "0"
 APPEARANCE_HEAD_WEIGHTS = ROOT / "models" / "epi_cabeca_mnv3s.pt"
+# Cabeca sem rosto de frente (lado/costas): rede treinada sem os bones do Open
+# Images, que confundiam capacete visto por tras com bone.
+APPEARANCE_HEAD_SIDE_WEIGHTS = ROOT / "models" / "epi_cabeca_lado_mnv3s.pt"
 APPEARANCE_TORSO_WEIGHTS = ROOT / "models" / "epi_tronco_mnv3s.pt"
 APPEARANCE_VETO = 0.10
+# Rosto de frente = nariz e os dois olhos acima deste valor; decide qual rede da
+# cabeca julga. Com um olho so, 11 leituras de costas no galpao iam para a errada.
+APPEARANCE_FACE_CONF = 0.5
 
 # Cobertura de capacete na calota da cabeca. Observacao pontual durante o
 # desenvolvimento: com capacete a cobertura ficou entre 0.29 e 0.82; cabeca

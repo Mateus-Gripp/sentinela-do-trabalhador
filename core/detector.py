@@ -522,8 +522,11 @@ class SentinelaDetector:
             # muito segura de que o recorte e bone/gorro/touca ou roupa comum.
             net = getattr(self, "appearance", None)
             if net is not None:
+                # Bone e capacete se distinguem pela aba e pela borda, visiveis
+                # de frente; de costas a rede que aprendeu bones confunde os
+                # dois, entao cada angulo usa a sua rede (core/appearance.py).
                 if has_helmet:
-                    p = net.helmet_prob(frame, head_geometry(box, kps))
+                    p = net.helmet_prob(frame, head_geometry(box, kps), _face_visible(kps))
                     if p is not None and p < config.APPEARANCE_VETO:
                         has_helmet = False
                 if has_vest:
@@ -543,6 +546,16 @@ class SentinelaDetector:
             ))
 
         return _drop_duplicates(found)
+
+
+def _face_visible(kps) -> bool:
+    """Nariz e os dois olhos confiaveis: a pessoa esta de frente para a camera.
+
+    So um olho nao basta: de costas, o YOLO as vezes estima nariz e um olho
+    com confianca media, e o veto derrubava capacetes vistos por tras.
+    """
+    conf = config.APPEARANCE_FACE_CONF
+    return all(keypoint(kps, i, conf) is not None for i in (NOSE, EYE_L, EYE_R))
 
 
 def _drop_duplicates(dets: list[Detection]) -> list[Detection]:
