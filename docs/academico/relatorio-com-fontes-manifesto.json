@@ -1,12 +1,12 @@
 {
   "kind": "academic_report_with_source_listings",
-  "snapshot_sha256": "8cabf71bff3235b31bea2bf10e509103d47db414cc74b63860b37fcfb790d066",
-  "generated_at": "2026-11-30T00:28:37.887276-03:00",
+  "snapshot_sha256": "87880e132e178eabfa45737307018dbea6dfc9140a50239b8a173ce73781cc18",
+  "generated_at": "2026-12-04T18:35:53.239203-03:00",
   "submission_deadline": "2026-12-04T23:57:00-03:00",
-  "git_head": "4736b4ae43ba139ab86e23ff0b69ec01f2f8dc34",
+  "git_head": "6a694cac17b403e65025ee4a9e671fabc904f010",
   "tracked_worktree_modified": true,
   "report_source": "docs/academico/relatorio.html",
-  "report_sha256": "65482a47136da37903705ad4844b598812ef01a4f4be518b1edd308c99300b3f",
+  "report_sha256": "af675decc4b77120ab98e6efeddc2494d6bf12bc0077e57dfcaa81f3831ec23b",
   "sources": [
     {
       "path": "config.py",
@@ -76,7 +76,7 @@
   "environment_at_export": {
     "ultralytics": "8.4.173",
     "opencv-python": "5.0.0.93",
-    "torch": "2.14.1+cpu",
+    "torch": "2.14.1",
     "numpy": "2.5.2",
     "flask": "3.1.3",
     "pytest": "9.1.1",

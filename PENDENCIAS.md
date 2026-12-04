@@ -27,7 +27,7 @@ referenciado no Apêndice B e na referência [10], que aponta para `entrega-eel7
       (obra), licença do site. Evidência em `docs/academico/procedencia-videos.md`.
 - [x] **Revisão final no relatório:** seções 3.8 (regras de superfície e rede de
       verificação) e 5.10 (testes com 27 vídeos novos), resumo, discussão,
-      conclusão e referências [14]–[16] (MobileNetV3, Construction Site Safety,
+      conclusão e referências [11]–[13] (MobileNetV3, Construction Site Safety,
       Open Images).
 - [x] **Proposta atualizada:** seção 4.3 e tabela de materiais.
 - [x] **Documentos regenerados** (proposta, relatório, relatório com fontes, resumo e
